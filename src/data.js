@@ -14,6 +14,12 @@ const site = {
   email: 'enocnarvaez@gmail.com',
   behance: 'https://www.behance.net/israelnarvaez',
   linkedin: 'https://www.linkedin.com/in/enarvaezl',
+  cv: '/cv/Enoc-Narvaez-CV.pdf',
+  // Presentación comercial de la portada y lo que hace hoy, al estilo de la referencia
+  pitch: 'Diseñador UX/UI que transforma procesos complejos en productos digitales claros y fáciles de usar, que conectan con las personas y mueven los resultados del negocio.',
+  now: [
+    { text: 'Diseñador de producto / AI Engineer', at: 'Grupo LAFISE' },
+  ],
   // Cloudflare Web Analytics: el token es público, va visible en cada página
   analyticsToken: '4c850b0926734289b17713874fc85c66',
   description: 'Portfolio de Enoc Narváez, diseñador visual y UX/UI en Managua, Nicaragua. Interfaces, sitios web, identidad de marca y diseño editorial.',
@@ -36,7 +42,7 @@ const site = {
     { title: 'Implementar', body: 'Trabajo junto a desarrollo, marketing y producto, y sigo iterando con feedback, pruebas y métricas.', tags: ['WordPress', 'HTML, CSS, JS', 'Google Analytics'] },
   ],
   experience: [
-    { role: 'Diseñador UX/UI', org: 'Grupo LAFISE', when: 'Jul. 2026 – Actual', points: ['Diseño de interfaces móviles para aplicaciones y productos digitales del grupo.', 'Integración de inteligencia artificial en la experiencia de producto, buscando que aporte claridad y confianza a quien la usa.', 'Aplicación de Behavior Design para entender qué motiva a las personas y facilitar la acción en cada flujo.', 'Definición de flujos, prototipos e interfaces de alta fidelidad para móvil.'] },
+    { role: 'Diseñador UX/UI', org: 'Grupo LAFISE', when: 'Jul. 2026 – Actual', points: ['Diseño de interfaces móviles para aplicaciones y productos digitales del grupo.', 'Uso de herramientas de inteligencia artificial como apoyo en el proceso de diseño.', 'Aplicación de Behavior Design para entender qué motiva a las personas y facilitar la acción en cada flujo.', 'Definición de flujos, prototipos e interfaces de alta fidelidad para móvil.'] },
     { role: 'Diseñador Gráfico', org: 'IBW Nicaragua', when: 'Sep. 2025 – Jun. 2026', where: 'Remoto', points: ['Campañas publicitarias digitales: concepto, layout, adaptación multiformato y entrega para pauta.', 'Piezas para redes sociales, banners web, carruseles, material impreso de ventas y merchandising.', 'Contribución a un aumento del 4% en ventas derivado de la publicidad y los materiales gráficos producidos.'] },
     { role: 'Diseñador Senior UX/UI', org: 'TK Analytic, España', when: 'Oct. 2025', where: 'Remoto', points: ['Wireframes de baja y alta fidelidad para plataformas web, gestores internos y aplicaciones.', 'Prototipos interactivos para validar flujos y experiencia de usuario desde temprano.', 'Rediseño de interfaces en sistemas de gestión, sitios web y aplicaciones, junto a desarrollo, marketing y producto.'] },
     { role: 'Diseñador Gráfico y Web Senior', org: 'Empresa comercial, freelance', when: 'Ene. – Jun. 2025', where: 'Managua', points: ['Rediseño completo de la identidad visual para medios impresos y digitales.', 'Nuevo sitio web con e-commerce y los primeros 6 catálogos de productos de la empresa.', 'Materiales de campaña que aumentaron las conversiones en un 15%.'] },
@@ -63,7 +69,7 @@ const CATS = { ux: 'UX/UI', web: 'Web', marca: 'Branding', grafico: 'Gráfico' }
 // fit: 'cover' llena la tarjeta; 'contain' deja flotar los mockups con fondo transparente sobre el color del proyecto
 const projects = [
   {
-    slug: 'hootver', title: 'Hootver', cats: ['ux'], year: '2025', featured: true,
+    slug: 'hootver', title: 'Hootver', cats: ['ux'], year: '2025', featured: true, chip: 'Lead UI/UX',
     kind: 'Plataforma de gestión de eventos',
     tagline: 'Un solo panel para crear eventos, vender entradas y entender el negocio.',
     accent: '#6427C4', on: '#FFFFFF', soft: '#EFE8FB',
@@ -126,7 +132,7 @@ const projects = [
     ],
   },
   {
-    slug: 'best-brand-pacas', title: 'Best Brand Pacas', cats: ['ux', 'web'], year: '2025', featured: true,
+    slug: 'best-brand-pacas', title: 'Best Brand Pacas', cats: ['ux', 'web'], year: '2025', featured: true, chip: '+15 % conversiones',
     kind: 'E-commerce y rebranding',
     tagline: 'Una tienda en línea clara para explorar productos y comprar sin fricción.',
     accent: '#1A3CB8', on: '#FFFFFF', soft: '#E6EBFA',
@@ -159,7 +165,7 @@ const projects = [
     ],
   },
   {
-    slug: 'incodegsa', title: 'INCODEGSA', cats: ['ux', 'web'], year: '2025', featured: true,
+    slug: 'incodegsa', title: 'INCODEGSA', cats: ['ux', 'web'], year: '2025', featured: true, chip: '8 semanas',
     kind: 'Sitio inmobiliario con dashboard',
     tagline: 'Un sitio que le sirve al cliente que busca y al agente que publica.',
     accent: '#10131C', on: '#FFFFFF', soft: '#FBE9E7',
@@ -240,7 +246,7 @@ const projects = [
     ],
   },
   {
-    slug: 'sport-city-club', title: 'Sport City Club', cats: ['marca'], year: '2025', featured: true,
+    slug: 'sport-city-club', title: 'Sport City Club', cats: ['marca'], year: '2025', chip: 'Manual de identidad',
     kind: 'Manual de marca',
     tagline: 'Una identidad para un club donde conviven deporte, recreación y bienestar.',
     accent: '#1D1B5E', on: '#FFFFFF', soft: '#F1E9FB',
@@ -275,7 +281,7 @@ const projects = [
     ],
   },
   {
-    slug: 'bravium', title: 'Agencia Bravium', cats: ['marca'], year: '2025', featured: true,
+    slug: 'bravium', title: 'Agencia Bravium', cats: ['marca'], year: '2025', featured: true, chip: 'Naming e identidad',
     kind: 'Manual de marca',
     tagline: 'Ideas que trascienden: identidad para una agencia con visión latinoamericana.',
     accent: '#F2B93B', on: '#2B2170', soft: '#FBF1D8',

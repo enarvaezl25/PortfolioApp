@@ -36,10 +36,10 @@ const blocks = {
   attrs: (b) => `<dl class="attrs">${b.items.map(([t, d]) => `<div data-reveal><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`,
 };
 
-const nav = (home) => `<a class="skip" href="#contenido">Saltar al contenido</a>
+const nav = (active) => `<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="nav" data-nav>
   <a class="nav__logo" href="/" aria-label="Enoc Narváez, inicio">${logoSvg()}<span>Enoc Narváez</span></a>
-  <nav aria-label="Principal"><a href="${home ? '' : '/'}#trabajo">Trabajo</a><a href="${home ? '' : '/'}#sobre-mi">Sobre mí</a><a class="nav__cta" href="#contacto">Contacto</a></nav>
+  <nav aria-label="Principal"><a href="/proyectos/"${active === 'work' ? ' aria-current="page"' : ''}>Proyectos</a><a href="/sobre-mi/"${active === 'about' ? ' aria-current="page"' : ''}>Sobre mí</a><a href="${site.cv}" target="_blank" rel="noopener">CV ${arrow}</a></nav>
 </header>`;
 
 const footer = () => `<footer class="footer" id="contacto">
@@ -50,6 +50,7 @@ const footer = () => `<footer class="footer" id="contacto">
     <ul class="footer__links">
       <li><a href="${site.behance}" rel="noopener" target="_blank">Behance ${arrow}</a></li>
       <li><a href="${site.linkedin}" rel="noopener" target="_blank">LinkedIn ${arrow}</a></li>
+      <li><a href="${site.cv}" rel="noopener" target="_blank">CV ${arrow}</a></li>
     </ul>
   </div>
   <div class="footer__base">
@@ -60,8 +61,8 @@ const footer = () => `<footer class="footer" id="contacto">
 </footer>
 <div class="toast" role="status" aria-live="polite" data-toast></div>`;
 
-const page = ({ title, desc, body, accent, on, soft, home, image }) => `<!doctype html>
-<html lang="es"${home ? ' class="is-home"' : ''}>
+const page = ({ title, desc, body, accent, on, soft, active, image }) => `<!doctype html>
+<html lang="es"${active === 'home' ? ' class="is-home"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -85,7 +86,7 @@ ${accent ? `<style>:root{--accent:${accent};--on-accent:${on};--soft:${soft}}</s
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-${nav(home)}
+${nav(active)}
 ${body}
 ${footer()}
 <div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
@@ -111,68 +112,66 @@ const coverStyle = (p) => `--tile:${p.coverBg || p.accent};--tile-on:${p.coverBg
 const cropStyle = (p) => (p.coverCrop ? `;--img-h:${100 + p.coverCrop}%;--img-y:-${(p.coverCrop / (100 + p.coverCrop) * 100).toFixed(2)}%` : '');
 const vtStyle = (p) => `view-transition-name:cover-${p.slug}`;
 
-const card = (p, i) => `<li class="card" data-cats="${p.cats.join(' ')}" data-reveal>
+// Card: la portada ocupa todo el ancho, sin fondo de color; nombre y etiquetas debajo
+const card = (p) => `<li class="card" data-cats="${p.cats.join(' ')}" data-reveal>
   <a href="/proyectos/${p.slug}/" data-case data-preview="${esc(p.cover.src)}">
-    <div class="card__tile card__tile--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}${cropStyle(p)}">${img(p.cover, { sizes: '(max-width: 900px) 100vw, 60vw' })}</div>
+    <div class="card__tile card__tile--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}${cropStyle(p)}">${img(p.cover, { sizes: '(max-width: 760px) 100vw, 50vw' })}</div>
     <div class="card__meta">
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.kind)}</p>
-      <span class="mono">${esc(catLabel(p))}</span>
-      <span class="mono">${esc(p.year)}</span>
+      <h3><span class="card__name">${esc(p.title)}</span><span class="card__kind">, ${esc(p.kind)}</span></h3>
+      <ul class="tags">${p.cats.map((c) => `<li>${CATS[c]}</li>`).join('')}${p.chip ? `<li class="tag--hi">${esc(p.chip)}</li>` : ''}<li>${esc(p.year)}</li></ul>
     </div>
   </a>
 </li>`;
 
-const row = (p, i) => `<li class="row" data-cats="${p.cats.join(' ')}">
-  <a href="/proyectos/${p.slug}/" data-preview="${esc(p.cover.src)}">
-    <span class="mono row__n">${String(i + 1).padStart(2, '0')}</span>
-    <span class="row__title">${esc(p.title)}</span>
-    <span class="row__kind">${esc(p.kind)}</span>
-    <span class="mono row__cat">${esc(catLabel(p))}</span>
-    <span class="mono row__year">${esc(p.year)}</span>
-  </a>
-</li>`;
+const filters = (list) => {
+  const counts = { all: list.length };
+  Object.keys(CATS).forEach((c) => { counts[c] = list.filter((p) => p.cats.includes(c)).length; });
+  return `<div class="filters" role="group" aria-label="Filtrar proyectos por disciplina">
+      <button type="button" data-filter="all" aria-pressed="true">Todo<sup>${counts.all}</sup></button>
+      ${Object.entries(CATS).filter(([k]) => counts[k]).map(([k, v]) => `<button type="button" data-filter="${k}" aria-pressed="false">${v}<sup>${counts[k]}</sup></button>`).join('')}
+    </div>`;
+};
 
-const letters = (word) => `<span class="word" aria-hidden="true">${[...word].map((c, i) => `<span class="ltr" style="--i:${i}">${c}</span>`).join('')}</span>`;
-
-const home = () => {
-  const counts = { all: projects.length };
-  Object.keys(CATS).forEach((c) => { counts[c] = projects.filter((p) => p.cats.includes(c)).length; });
-  const reel = projects.filter((p) => p.fit === 'cover').slice(0, 7);
-  const reelItems = (hidden) => reel.map((p) => `<a href="/proyectos/${p.slug}/" class="reel__item" style="${cropStyle(p).slice(1)}" data-case${hidden ? ' aria-hidden="true" tabindex="-1"' : ''}>${img({ ...p.cover, alt: hidden ? '' : p.cover.alt }, { sizes: '40vw' })}</a>`).join('');
-  const ordered = [...projects].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-  return `<main id="contenido">
-  <section class="hero">
-    <div class="hero__stage">
-      <h1 class="hero__name" data-hero-name aria-label="${site.name}">
-        <span class="hero__line">${letters('Enoc')}</span>
-        <span class="hero__line">${letters('Narváez')}</span>
-      </h1>
-      <div class="hero__intro"><p>${esc(site.role)}. ${esc(site.bio)}</p></div>
-    </div>
-    <div class="hero__foot">
-      <span class="mono">${site.city}</span>
-      <span class="mono"><time data-clock>--:--</time> hora local</span>
-      <a class="mono hero__down" href="#trabajo">Ver trabajo ↓</a>
+// Portada: solo los 4 casos mejor documentados (2 de UX y 2 de diseño)
+const home = () => `<main id="contenido">
+  <section class="intro">
+    <h1 class="intro__title" data-reveal>¡Hola!<br>Soy ${esc(site.name)}.</h1>
+    <div class="intro__row">
+      <p class="intro__lede" data-reveal>${esc(site.pitch)}</p>
+      <ul class="intro__now" data-reveal>${site.now.map((n) => `<li>${esc(n.text)} <b>@${esc(n.at)}</b></li>`).join('')}</ul>
     </div>
   </section>
-  <div class="reel" data-reel><div class="reel__track">${reelItems(false)}${reelItems(true)}</div></div>
 
   <section class="work" id="trabajo">
-    <div class="work__head">
-      <h2 class="display">Trabajo</h2>
-      <div class="views" role="group" aria-label="Cambiar vista">
-        <button type="button" data-view="grid" aria-pressed="true" aria-label="Ver en cuadrícula" title="Cuadrícula"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M2 2h6v6H2zM10 2h6v6h-6zM2 10h6v6H2zM10 10h6v6h-6z"/></svg></button>
-        <button type="button" data-view="list" aria-pressed="false" aria-label="Ver en lista" title="Lista"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M2 3h14v2H2zM2 8h14v2H2zM2 13h14v2H2z"/></svg></button>
-      </div>
-      <div class="filters" role="group" aria-label="Filtrar por disciplina">
-        <button type="button" data-filter="all" aria-pressed="true">Todo<sup>${counts.all}</sup></button>
-        ${Object.entries(CATS).map(([k, v]) => `<button type="button" data-filter="${k}" aria-pressed="false">${v}<sup>${counts[k]}</sup></button>`).join('')}
+    <ul class="cards">${projects.filter((p) => p.featured).map(card).join('')}</ul>
+    <a class="work__more" href="/proyectos/">Ver todos los proyectos ${arrow}</a>
+  </section>
+</main>`;
+
+// Todos los proyectos, con filtros
+const archive = () => `<main id="contenido">
+  <section class="intro intro--compact">
+    <h1 class="intro__title" data-reveal>Proyectos</h1>
+    <p class="intro__lede" data-reveal>Interfaces, sitios web, identidad de marca y piezas gráficas, de ${projects.length} proyectos para equipos en Nicaragua y el extranjero.</p>
+  </section>
+  <section class="work">
+    ${filters(projects)}
+    <ul class="cards" data-cards>${projects.map(card).join('')}</ul>
+  </section>
+</main>`;
+
+const about = () => `<main id="contenido" class="about-page">
+  <section class="about about--intro" id="sobre-mi">
+    <div class="about__intro">
+      <div class="about__photo" data-reveal>${img({ src: '/img/enoc.webp', w: 1090, h: 1280, alt: 'Retrato de Enoc Narváez' }, { sizes: '(max-width: 900px) 100vw, 35vw' })}</div>
+      <div class="about__text">
+        <h1 class="display" data-reveal>Sobre mí</h1>
+        <p class="lede" data-reveal>Ayudo a empresas a convertir ideas y procesos en productos digitales y marcas que la gente entiende, usa y recuerda.</p>
+        <p class="prose" data-reveal>Vengo de la informática educativa y enseñé diseño durante casi una década en la UNAN-Managua. Por eso me importa tanto que una interfaz se entienda como que se vea bien. Hoy soy Diseñador UX/UI en Grupo LAFISE, donde diseño interfaces móviles de productos digitales aplicando Behavior Design y apoyándome en herramientas de IA.</p>
+        <div class="intro__cta" data-reveal><a class="pill pill--dark" href="${site.cv}" target="_blank" rel="noopener">Ver CV ${arrow}</a><a class="pill" href="#contacto">Hablemos</a></div>
+        <ul class="chips" data-reveal>${site.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
     </div>
-    <ul class="cards" data-cards>${ordered.map(card).join('')}</ul>
-    <ul class="rows" data-rows hidden>${ordered.map(row).join('')}</ul>
-    <div class="preview" data-preview-float aria-hidden="true"><img alt=""></div>
   </section>
 
   <section class="impact" id="impacto">
@@ -192,16 +191,7 @@ const home = () => {
     </ol>
   </section>
 
-  <section class="about" id="sobre-mi">
-    <div class="about__intro">
-      <div class="about__photo" data-reveal>${img({ src: '/img/enoc.webp', w: 1090, h: 1280, alt: 'Retrato de Enoc Narváez' }, { sizes: '(max-width: 900px) 100vw, 35vw' })}</div>
-      <div class="about__text">
-        <h2 class="display" data-reveal>Sobre mí</h2>
-        <p class="lede" data-reveal>Soy diseñador gráfico, web y UX/UI. Me especializo en soluciones visuales funcionales, modernas y alineadas a los objetivos de cada marca.</p>
-        <p class="prose" data-reveal>Vengo de la informática educativa y enseñé diseño durante casi una década en la UNAN-Managua. Por eso me importa tanto que una interfaz se entienda como que se vea bien. Hoy soy Diseñador UX/UI en Grupo LAFISE, donde trabajo en interfaces móviles de productos digitales, con foco en inteligencia artificial y Behavior Design.</p>
-        <ul class="chips" data-reveal>${site.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      </div>
-    </div>
+  <section class="about about--more">
     <div class="marquee" aria-label="Organizaciones con las que he trabajado"><div class="marquee__track">${[0, 1].map((n) => `<span${n ? ' aria-hidden="true"' : ''}>${site.clients.map((c) => `<b>${esc(c)}</b>`).join('<i>✦</i>')}<i>✦</i></span>`).join('')}</div></div>
     <div class="about__cv">
       <div>
@@ -215,7 +205,6 @@ const home = () => {
     </div>
   </section>
 </main>`;
-};
 
 const caseBody = (p, i) => {
   const next = projects[(i + 1) % projects.length];
@@ -223,7 +212,7 @@ const caseBody = (p, i) => {
   return `<div class="progress" data-progress aria-hidden="true"></div>
 <main id="contenido" class="case">
   <section class="case__head">
-    <a class="mono case__back" href="/#trabajo">← Todos los proyectos</a>
+    <a class="mono case__back" href="/proyectos/">← Todos los proyectos</a>
     <p class="mono case__cat">${esc(catLabel(p))} · ${esc(p.year)}</p>
     <h1 class="case__title">${esc(p.title)}</h1>
     <p class="case__tag">${esc(p.tagline)}</p>
@@ -275,7 +264,23 @@ write('index.html', page({
   title: `${site.name} · ${site.role}`,
   desc: site.description,
   body: home(),
-  home: true,
+  active: 'home',
+  image: '/og/home.jpg',
+}));
+
+write('proyectos/index.html', page({
+  title: `Proyectos · ${site.name}`,
+  desc: `Todos los proyectos de ${site.name}: UX/UI, web, branding y diseño gráfico.`,
+  body: archive(),
+  active: 'work',
+  image: '/og/home.jpg',
+}));
+
+write('sobre-mi/index.html', page({
+  title: `Sobre mí · ${site.name}`,
+  desc: `${site.role} en ${site.city}. Experiencia, resultados y forma de trabajo.`,
+  body: about(),
+  active: 'about',
   image: '/og/home.jpg',
 }));
 
@@ -285,6 +290,7 @@ projects.forEach((p, i) => {
     desc: `${p.kind}. ${p.tagline}`,
     body: caseBody(p, i),
     accent: p.accent, on: p.on, soft: p.soft,
+    active: 'work',
     image: `/og/${p.slug}.jpg`,
   }));
 });
@@ -295,4 +301,4 @@ write('404.html', page({
   body: `<main id="contenido" class="notfound"><h1 class="display">Esta página no existe</h1><p class="prose">Puede que el enlace haya cambiado. El trabajo sigue en el mismo lugar.</p><a class="btn" href="/#trabajo">Ver proyectos</a></main>`,
 }));
 
-console.log(`Listo: ${projects.length + 2} páginas en dist/`);
+console.log(`Listo: ${projects.length + 4} páginas en dist/`);

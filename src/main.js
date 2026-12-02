@@ -57,83 +57,8 @@
   }, { threshold: 0.6 });
   $$('[data-count]').forEach((el) => countIO.observe(el));
 
-  /* Nombre del hero: el peso de cada letra responde al cursor */
-  const heroName = $('[data-hero-name]');
-  if (heroName && !reduced) {
-    const ltrs = $$('.ltr', heroName);
-    const REST = 340;
-    const PEAK = 800;
-    const current = ltrs.map(() => REST);
-    let target = null;
-    let centers = [];
-    const measure = () => {
-      centers = ltrs.map((l) => {
-        const r = l.getBoundingClientRect();
-        return { x: r.left + r.width / 2, y: r.top + r.height / 2 + scrollY };
-      });
-    };
-    let radius = 300;
-    const resize = () => { measure(); radius = Math.max(220, innerWidth * 0.26); };
-    addEventListener('resize', resize);
-    document.fonts && document.fonts.ready.then(resize);
-    resize();
-
-    if (finePointer) {
-      addEventListener('pointermove', (e) => { target = { x: e.clientX, y: e.clientY + scrollY }; }, { passive: true });
-      document.documentElement.addEventListener('pointerleave', () => { target = null; });
-    }
-    const t0 = performance.now();
-    const frame = (t) => {
-      const visible = scrollY < innerHeight * 1.1;
-      if (visible) {
-        ltrs.forEach((l, i) => {
-          let goal = REST;
-          if (target && centers[i]) {
-            const d = Math.hypot(target.x - centers[i].x, target.y - centers[i].y);
-            const k = clamp(1 - d / radius, 0, 1);
-            goal = REST + (PEAK - REST) * k * k;
-          } else if (!finePointer) {
-            // en táctil una ola lenta recorre las letras
-            const w = Math.sin((t - t0) / 900 - i * 0.55);
-            goal = REST + (PEAK - REST) * Math.max(0, w) * 0.75;
-          }
-          if (Math.abs(goal - current[i]) < 0.5) return;
-          current[i] += (goal - current[i]) * 0.14;
-          l.style.fontVariationSettings = `"wght" ${current[i].toFixed(0)}, "wdth" 100, "opsz" 96`;
-        });
-      }
-      requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
-  }
-
-  /* Reel: se desplaza solo y acelera con la velocidad del scroll */
-  const reel = $('[data-reel]');
-  if (reel && !reduced) {
-    const track = $('.reel__track', reel);
-    let x = 0;
-    let last = scrollY;
-    let boost = 0;
-    let half = track.scrollWidth / 2;
-    addEventListener('resize', () => { half = track.scrollWidth / 2; });
-    addEventListener('load', () => { half = track.scrollWidth / 2; });
-    const loop = () => {
-      const dy = scrollY - last;
-      last = scrollY;
-      boost += (dy * 0.5 - boost) * 0.1;
-      if (half === 0) half = track.scrollWidth / 2;
-      x -= 0.6 + boost;
-      if (x <= -half) x += half;
-      if (x > 0) x -= half;
-      track.style.transform = `translate3d(${x}px,0,0)`;
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
-
-  /* Filtros y vistas del listado */
+  /* Filtros del listado de proyectos */
   const cards = $('[data-cards]');
-  const rows = $('[data-rows]');
   if (cards) {
     const transition = (fn) => {
       if (document.startViewTransition && !reduced) {
@@ -145,14 +70,10 @@
     let filter = 'all';
     const apply = () => {
       const match = (el) => filter === 'all' || el.dataset.cats.split(' ').includes(filter);
-      [...$$('li', cards), ...$$('li', rows)].forEach((el) => {
+      // solo los proyectos: las etiquetas de cada card también son <li>
+      $$(':scope > li', cards).forEach((el) => {
         el.hidden = !match(el);
         if (filter !== 'all') el.classList.add('is-in');
-      });
-      // ritmo asimétrico recalculado sobre lo que queda visible
-      $$('.card', cards).filter((c) => !c.hidden).forEach((c, i) => {
-        const pos = i % 4;
-        c.dataset.span = pos === 0 || pos === 3 ? 'wide' : 'narrow';
       });
     };
     apply();
@@ -161,29 +82,6 @@
       $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       transition(apply);
     }));
-    $$('[data-view]').forEach((btn) => btn.addEventListener('click', () => {
-      const list = btn.dataset.view === 'list';
-      $$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      transition(() => { cards.hidden = list; rows.hidden = !list; });
-    }));
-  }
-
-  /* Vista previa flotante de la lista */
-  const float = $('[data-preview-float]');
-  if (float && finePointer) {
-    const im = $('img', float);
-    let tx = 0, ty = 0, cx = 0, cy = 0, on = false;
-    $$('.row a').forEach((a) => {
-      a.addEventListener('pointerenter', () => { im.src = a.dataset.preview; float.classList.add('is-on'); on = true; });
-      a.addEventListener('pointerleave', () => { float.classList.remove('is-on'); on = false; });
-    });
-    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    const move = () => {
-      cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14;
-      if (on) float.style.transform = `translate3d(${cx + 28}px,${cy - 120}px,0)`;
-      requestAnimationFrame(move);
-    };
-    move();
   }
 
   /* Indicador que sigue al puntero sobre las portadas de la cuadrícula */

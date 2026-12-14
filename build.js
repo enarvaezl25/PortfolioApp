@@ -31,15 +31,23 @@ const blocks = {
     const id = `${ctx.slug}-tabs`;
     return `<div class="tabs" data-tabs data-reveal><div class="tabs__list" role="tablist" aria-label="Pantallas">${b.tabs.map(([n], i) => `<button role="tab" type="button" id="${id}-t${i}" aria-selected="${i === 0}" aria-controls="${id}-p${i}"${i ? ' tabindex="-1"' : ''}>${esc(n)}</button>`).join('')}</div><div class="tabs__stage">${b.tabs.map(([, im], i) => `<div role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}"${i ? ' hidden' : ''}>${fig(im)}</div>`).join('')}</div></div>`;
   },
+  // Problema → decisión: la lista de problemas queda fija y cada decisión se activa al llegar a ella
+  decisions: (b) => `<div class="dec" data-dec>
+    <ol class="dec__list" aria-hidden="true">${b.items.map(([problem], i) => `<li><button type="button" tabindex="-1" data-dec-tab="${i}"><span class="mono">0${i + 1}</span><span>${esc(problem)}</span></button></li>`).join('')}</ol>
+    <div class="dec__cards">${b.items.map(([problem, decision], i) => `<article class="dec__card" data-dec-card="${i}"><p class="eyebrow">Problema 0${i + 1}</p><p class="dec__problem">${esc(problem)}</p><p class="eyebrow dec__label">Decisión</p><p class="dec__answer">${esc(decision)}</p></article>`).join('')}</div>
+  </div>`,
+  // Dos páginas completas lado a lado, cada una desplazable dentro de su ventana
+  browsers: (b) => `<figure class="figure" data-reveal><div class="grid grid--2 grid--pair">${b.items.map((it) => `<div class="browser-pair"><p class="mono browser-pair__label">${esc(it.label)}</p><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>${esc(it.url)}</span></div><div class="browser__view" tabindex="0" aria-label="Vista desplazable: ${esc(it.label)}">${img(it.image, { sizes: '(max-width: 760px) 100vw, 35vw' })}</div></div></div>`).join('')}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
   browser: (b) => `<figure class="figure" data-reveal><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>${esc(b.url)}</span></div><div class="browser__view" tabindex="0" aria-label="Vista desplazable de la página completa">${img(b.image, { sizes: '(max-width: 900px) 100vw, 70vw' })}</div></div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
-  steps: (b) => `<ol class="steps" style="--count:${b.items.length}">${b.items.map(([t, d], i) => `<li data-reveal><span class="mono">0${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`,
+  steps: (b) => `<ol class="steps" data-steps style="--count:${b.items.length}">${b.items.map(([t, d], i) => `<li><i class="steps__dot" aria-hidden="true"></i><span class="mono">0${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`,
   attrs: (b) => `<dl class="attrs">${b.items.map(([t, d]) => `<div data-reveal><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`,
 };
 
 const nav = (active) => `<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="nav" data-nav>
   <a class="nav__logo" href="/" aria-label="Enoc Narváez, inicio">${logoSvg()}<span>Enoc Narváez</span></a>
-  <nav aria-label="Principal"><a href="/proyectos/"${active === 'work' ? ' aria-current="page"' : ''}>Proyectos</a><a href="/sobre-mi/"${active === 'about' ? ' aria-current="page"' : ''}>Sobre mí</a><a href="${site.cv}" target="_blank" rel="noopener">CV ${arrow}</a></nav>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle><span></span><span></span><span class="sr">Menú</span></button>
+  <nav id="menu" aria-label="Principal"><a href="/proyectos/"${active === 'work' ? ' aria-current="page"' : ''}>Proyectos</a><a href="/sobre-mi/"${active === 'about' ? ' aria-current="page"' : ''}>Sobre mí</a><a href="${site.cv}" target="_blank" rel="noopener">CV ${arrow}</a></nav>
 </header>`;
 
 const footer = () => `<footer class="footer" id="contacto">
@@ -206,21 +214,36 @@ const about = () => `<main id="contenido" class="about-page">
   </section>
 </main>`;
 
+// Cierre del caso: conclusión destacada, cifras y lecciones aprendidas
+const outro = (p) => {
+  const o = p.outro;
+  return `<section class="outro chapter" id="conclusiones" data-chapter>
+    <div class="outro__head">
+      <p class="mono outro__n">0${p.sections.length + 1} / Conclusiones</p>
+      <h2 class="outro__statement" data-reveal>${esc(o.statement)}</h2>
+      ${o.text ? `<p class="outro__text" data-reveal>${esc(o.text)}</p>` : ''}
+    </div>
+    ${o.stats ? `<ul class="outro__stats">${o.stats.map((s, i) => `<li data-reveal style="--d:${i * 120}ms"><span class="outro__num" data-count="${s.n}" data-pre="${esc(s.pre || '')}" data-suf="${esc(s.suf)}">${esc(s.pre || '')}${s.n}${esc(s.suf)}</span><span class="outro__label">${esc(s.label)}</span></li>`).join('')}</ul>` : ''}
+    <div class="outro__lessons-head"><h3 class="eyebrow">Lecciones aprendidas</h3></div>
+    <ol class="outro__lessons">${o.lessons.map(([t, txt], i) => `<li data-reveal style="--d:${i * 140}ms"><span class="outro__ln">0${i + 1}</span><h4>${esc(t)}</h4><p>${esc(txt)}</p></li>`).join('')}</ol>
+  </section>`;
+};
+
 const caseBody = (p, i) => {
   const next = projects[(i + 1) % projects.length];
   const ctx = { slug: p.slug };
   return `<div class="progress" data-progress aria-hidden="true"></div>
 <main id="contenido" class="case">
   <section class="case__head">
-    <a class="mono case__back" href="/proyectos/">← Todos los proyectos</a>
-    <p class="mono case__cat">${esc(catLabel(p))} · ${esc(p.year)}</p>
+    <a class="mono case__back" href="/proyectos/">← Proyectos</a>
     <h1 class="case__title">${esc(p.title)}</h1>
     <p class="case__tag">${esc(p.tagline)}</p>
-    <dl class="facts">${p.facts.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <ul class="tags case__tags">${[['Año', p.year], ['Disciplina', catLabel(p)], ...p.facts].map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>
   </section>
   <div class="case__cover case__cover--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}">${img(p.cover, { eager: true })}</div>
+  ${p.hook ? `<p class="hook" data-reveal>${esc(p.hook)}</p>` : ''}
   <div class="case__layout">
-    <nav class="rail" aria-label="Secciones del proyecto" data-rail><ol>${p.sections.map((s, n) => `<li><a href="#${s.id}"><span class="mono">0${n + 1}</span>${esc(s.label)}</a></li>`).join('')}</ol></nav>
+    <nav class="rail" aria-label="Secciones del proyecto" data-rail><ol>${p.sections.map((s, n) => `<li><a href="#${s.id}"><span class="mono">0${n + 1}</span>${esc(s.label)}</a></li>`).join('')}${p.outro ? `<li><a href="#conclusiones"><span class="mono">0${p.sections.length + 1}</span>Conclusiones</a></li>` : ''}</ol></nav>
     <div class="case__content">
       ${p.sections.map((s, n) => `<section class="chapter" id="${s.id}" data-chapter>
         <p class="mono chapter__n">0${n + 1} / ${esc(s.label)}</p>
@@ -230,11 +253,11 @@ const caseBody = (p, i) => {
       ${p.behance ? `<a class="behance" href="${p.behance}" rel="noopener" target="_blank">Ver la presentación completa en Behance ${arrow}</a>` : ''}
     </div>
   </div>
-  <a class="next" href="/proyectos/${next.slug}/" style="--tile:${next.accent};--tile-on:${next.on}">
-    <span class="mono">Siguiente proyecto</span>
-    <span class="next__title">${esc(next.title)} ${arrow}</span>
-    <span class="next__kind">${esc(next.kind)}</span>
-  </a>
+  ${p.outro ? outro(p) : ''}
+  <section class="next">
+    <p class="mono">Siguientes proyectos</p>
+    <ul class="cards">${[next, projects[(i + 2) % projects.length]].map(card).join('')}</ul>
+  </section>
 </main>`;
 };
 

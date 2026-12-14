@@ -28,6 +28,52 @@
     navLinks.forEach((a) => navSpy.observe($(a.hash)));
   }
 
+  /* Menú móvil */
+  const toggle = $('[data-menu-toggle]');
+  if (toggle) {
+    const setMenu = (open) => {
+      document.documentElement.classList.toggle('menu-open', open);
+      document.documentElement.classList.toggle('no-scroll', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    $$('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+    matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+  }
+
+  /* Decisiones: la decisión que cruza el centro de la pantalla activa su problema en la lista */
+  $$('[data-dec]').forEach((box) => {
+    const tabs = $$('[data-dec-tab]', box);
+    const cards = $$('[data-dec-card]', box);
+    const set = (i) => {
+      tabs.forEach((t, n) => t.classList.toggle('is-active', n === i));
+      cards.forEach((c, n) => c.classList.toggle('is-active', n === i));
+      box.style.setProperty('--dec-p', ((i + 1) / cards.length).toFixed(3));
+    };
+    set(0);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) set(cards.indexOf(e.target)); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    cards.forEach((c) => io.observe(c));
+    tabs.forEach((t, i) => t.addEventListener('click', () => cards[i].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' })));
+  });
+
+  /* Proceso: la línea avanza con el scroll y enciende cada etapa */
+  const stepLists = $$('[data-steps]');
+  if (stepLists.length) {
+    const update = () => stepLists.forEach((list) => {
+      const r = list.getBoundingClientRect();
+      const p = reduced ? 1 : clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.5), 0, 1);
+      list.style.setProperty('--p', p.toFixed(3));
+      const items = $$(':scope > li', list);
+      items.forEach((li, i) => li.classList.toggle('is-on', p >= i / items.length));
+    });
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
   /* Aparición al hacer scroll */
   const revealIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {

@@ -5,6 +5,9 @@ const local = require('./local-images.json');
 // Imágenes de Behance alojadas en public/img/behance; la clave conserva la ruta original del proyecto
 const b = (key, w, h, alt = '') => ({ src: `/img/behance/${path.basename(key).replace(/\.[a-z]+$/i, '')}.webp`, w, h, alt });
 const l = (name, alt = '') => ({ src: `/img/${name}.webp`, w: local[name].w, h: local[name].h, alt });
+// Wireframes en gris trazados a partir de los diseños finales (scripts/make-wireframes.py)
+const wf = (name, w, h, alt) => ({ src: `/img/wireframes/${name}.svg`, w, h, alt });
+const WF_NOTE = 'Wireframe en baja fidelidad, trazado a partir del diseño final.';
 
 const site = {
   name: 'Enoc Narváez',
@@ -72,10 +75,24 @@ const projects = [
     slug: 'hootver', title: 'Hootver', cats: ['ux'], year: '2025', featured: true, chip: 'Lead UI/UX',
     kind: 'Plataforma de gestión de eventos',
     tagline: 'Un solo panel para crear eventos, vender entradas y entender el negocio.',
+    hook: 'Crear eventos, vender entradas y facturar dependía de procesos manuales y herramientas dispersas.',
     accent: '#6427C4', on: '#FFFFFF', soft: '#EFE8FB',
     cover: b('fs_webp/439c7a249338503.6a056b5d9f228.png', 1400, 913, 'Pantalla de bienvenida de Hootver con su mascota, un búho morado'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/249338503/Hootver-UXUI',
     facts: [['Rol', 'Lead UI/UX Designer'], ['Duración', '2 meses'], ['Equipo', '1 diseñador'], ['Herramientas', 'Figma, Adobe CC']],
+    outro: {
+      statement: 'Una plataforma robusta no tiene por qué sentirse compleja.',
+      text: 'El diseño dejó la base de una plataforma escalable que integra los procesos operativos en un solo sistema, con más control de asistentes, entradas y pedidos, y mejor trazabilidad en promociones y balance financiero.',
+      stats: [
+        { n: 24, pre: '−', suf: '%', label: 'Tiempo operativo manual, impacto estimado en el diseño' },
+        { n: 2, suf: ' meses', label: 'Del problema al sistema de diseño y las pantallas' },
+      ],
+      lessons: [
+        ['Simplificar también es diseñar', 'La solución no estuvo en sumar pantallas, sino en simplificar procesos críticos con una arquitectura clara, jerarquía visual y componentes consistentes.'],
+        ['Primero el negocio, después la interfaz', 'Un dashboard exige entender qué decisiones toma cada administrador antes de decidir qué datos mostrar.'],
+        ['Menos fricción, no más funciones', 'Trabajar sobre flujos reales mostró que la mejora más importante era reducir la fricción operativa y facilitar las decisiones.'],
+      ],
+    },
     sections: [
       { id: 'problema', label: 'Problema', title: 'Eventos gestionados con procesos manuales y herramientas dispersas', blocks: [
         { type: 'lede', text: 'Controlar asistentes, entradas vendidas, pedidos y facturación dependía de procesos manuales. Sin un dashboard centralizado había poca visibilidad operativa, errores repetidos y una experiencia ineficiente para los administradores.' },
@@ -89,9 +106,9 @@ const projects = [
         ] },
       ] },
       { id: 'decisiones', label: 'Decisiones', title: 'Decisiones estratégicas', blocks: [
-        { type: 'cols', items: [
-          { title: 'Centralizar en un dashboard', body: 'Prioricé un dashboard administrativo modular sobre varias herramientas separadas, para reducir tiempos operativos y reunir los procesos clave en una sola plataforma.' },
-          { title: 'Web-first, no mobile-first', body: 'El usuario final puede consultar desde el móvil, pero las tareas complejas como facturación, pedidos y gestión de eventos ocurren en escritorio. Por eso diseñé primero una experiencia web robusta y después la adaptación móvil.' },
+        { type: 'decisions', items: [
+          ['Los procesos clave estaban repartidos en varias herramientas separadas.', 'Prioricé un dashboard administrativo modular que reúne esos procesos en una sola plataforma y reduce los tiempos operativos.'],
+          ['Facturación, pedidos y gestión de eventos son tareas complejas que ocurren en escritorio, aunque el usuario final consulte desde el móvil.', 'Diseñé primero una experiencia web robusta y después la adaptación móvil para revisar, validar y dar seguimiento.'],
         ] },
         { type: 'grid', cols: 2, images: [
           b('fs_webp/b1d1bf249338503.6a056b5da0a1e.png', 1400, 1511, 'Wireframe del panel de control de Hootver'),
@@ -121,24 +138,30 @@ const projects = [
           ['Crear entradas', b('fs_webp/059da8249338503.6a056b5da37f5.png', 1400, 1103, 'Asistente por pasos para crear entradas')],
         ] },
       ] },
-      { id: 'resultado', label: 'Resultado', title: 'Resultado y aprendizajes', blocks: [
-        { type: 'stats', note: 'Impacto esperado, estimado en el diseño.', items: [{ n: 24, pre: '−', suf: '%', label: 'Reducción estimada en tiempos operativos manuales' }] },
-        { type: 'text', text: 'El diseño dejó la base de una plataforma escalable que integra los procesos operativos en un solo sistema, con mayor control de asistentes, entradas y pedidos, y mejor trazabilidad en promociones y balance financiero.' },
-        { type: 'cols', items: [
-          { title: 'Complejidad vs. simplicidad', body: 'Una plataforma robusta no tiene que ser una experiencia compleja. La solución estuvo en simplificar procesos críticos con arquitectura clara, jerarquía visual y componentes consistentes.' },
-          { title: 'Ciclos de feedback', body: 'La mejora más importante no estaba en agregar funciones, sino en reducir fricción y facilitar decisiones. Un dashboard exige pensar primero en el negocio y luego en la interfaz.' },
-        ] },
-      ] },
     ],
   },
   {
     slug: 'best-brand-pacas', title: 'Best Brand Pacas', cats: ['ux', 'web'], year: '2025', featured: true, chip: '+15 % conversiones',
     kind: 'E-commerce y rebranding',
     tagline: 'Una tienda en línea clara para explorar productos y comprar sin fricción.',
+    hook: 'Best Brand Pacas necesitaba un e-commerce que impulsara sus ventas en línea y transmitiera confianza.',
     accent: '#1A3CB8', on: '#FFFFFF', soft: '#E6EBFA',
     cover: b('max_3840_webp/5f034b233352713.68adefcfc6a33.png', 2160, 1560, 'Sitio de Best Brand Pacas en un monitor sobre fondo oscuro'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/233352713/Web-Design-UXUI',
     facts: [['Rol', 'Diseño UX/UI e implementación'], ['Duración', 'Menos de 2 meses'], ['Ubicación', 'Nicaragua'], ['Herramientas', 'Figma']],
+    outro: {
+      statement: 'La confianza también se diseña: estructura clara, compra simple y una marca coherente.',
+      stats: [
+        { n: 15, pre: '+', suf: '%', label: 'Conversiones digitales' },
+        { n: 100, pre: '+', suf: '%', label: 'Tráfico móvil' },
+        { n: 6, suf: '', label: 'Primeros catálogos de la empresa' },
+      ],
+      lessons: [
+        ['La claridad vende', 'Una cuadrícula estricta y titulares directos reducen la carga cognitiva y aceleran la decisión de compra.'],
+        ['El móvil no es una versión menor', 'Mejorar la estructura UX y la navegación responsiva duplicó el tráfico desde el teléfono.'],
+        ['Validar antes de pintar', 'Acordar la arquitectura con wireframes permitió iterar rápido y completar el proyecto en menos de dos meses.'],
+      ],
+    },
     sections: [
       { id: 'contexto', label: 'Contexto', title: 'Una marca que necesitaba vender en línea', blocks: [
         { type: 'lede', text: 'Best Brand Pacas necesitaba un sitio que impulsara sus ventas en línea y posicionara la marca en el mercado digital. El reto fue diseñar un e-commerce claro y funcional, que facilitara la exploración y la compra transmitiendo confianza en cada interacción.' },
@@ -147,6 +170,14 @@ const projects = [
       ] },
       { id: 'proceso', label: 'Proceso', title: 'Proceso de diseño', blocks: [
         { type: 'steps', items: [['Research', 'Mejores prácticas de e-commerce y referentes.'], ['Ideating', 'Estructura de categorías y recorrido de compra.'], ['Copywriting', 'Titulares claros y llamadas a la acción.'], ['Design', 'Cuadrícula estricta, módulos y alto contraste.'], ['Development', 'Implementación e iteraciones rápidas.']] },
+      ] },
+      { id: 'decisiones', label: 'Decisiones', title: 'Problemas que resolvimos', blocks: [
+        { type: 'decisions', items: [
+          ['Una tienda con muchas categorías puede saturar a quien la visita.', 'Prioricé los productos en la portada, seguidos por categorías destacadas, en una cuadrícula de columnas estricta.'],
+          ['Comprar en línea exige confianza en la tienda.', 'Agregué secciones de confianza (testimonios, misión y valores) y espacio para dar visibilidad a los distribuidores.'],
+          ['Un proceso de compra largo aumenta el abandono.', 'Diseñé un flujo con pasos básicos y un carrito accesible en todo momento.'],
+          ['La experiencia en el teléfono debía estar a la altura de la de escritorio.', 'Mejoré la estructura UX y la navegación responsiva; el tráfico móvil se duplicó (+100 %).'],
+        ] },
       ] },
       { id: 'wireframes', label: 'Wireframes', title: 'Validar la arquitectura antes del diseño visual', blocks: [
         { type: 'text', text: 'Los wireframes organizaron la información con una jerarquía clara. Prioricé los productos en la página principal, seguidos por categorías destacadas, secciones de confianza como testimonios, misión y valores, y un carrito accesible en todo momento.' },
@@ -168,17 +199,45 @@ const projects = [
     slug: 'incodegsa', title: 'INCODEGSA', cats: ['ux', 'web'], year: '2025', featured: true, chip: '8 semanas',
     kind: 'Sitio inmobiliario con dashboard',
     tagline: 'Un sitio que le sirve al cliente que busca y al agente que publica.',
+    hook: 'Un mismo sitio para dos públicos: clientes que buscan propiedades y agentes que las publican.',
     accent: '#10131C', on: '#FFFFFF', soft: '#FBE9E7',
     cover: b('fs_webp/55a264234783823.68ca4f7473f1d.png', 1500, 1125, 'Sitio de INCODEGSA en una laptop bajo un foco de luz'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/234783823/Real-State-Web-Design',
     facts: [['Rol', 'Diseño UI/UX y desarrollo'], ['Duración', '8 semanas'], ['Sector', 'Bienes raíces'], ['Herramientas', 'Figma, WordPress, Elementor Pro']],
+    outro: {
+      statement: 'Un buen sitio inmobiliario sirve a quien busca casa y a quien la vende.',
+      stats: [
+        { n: 8, suf: ' semanas', label: 'De la investigación a las pruebas de usabilidad' },
+        { n: 4, suf: '', label: 'Etapas: investigación, diseño, desarrollo y testing' },
+      ],
+      lessons: [
+        ['Diseñar para dos públicos', 'Separar la experiencia del cliente de la del agente permite que cada uno complete su tarea sin estorbar al otro.'],
+        ['La búsqueda es la portada', 'Poner el buscador en la primera pantalla lleva directo a la acción más importante del sitio.'],
+        ['Probar con tareas reales', 'Las pruebas de usabilidad en la navegación y la gestión de propiedades guiaron los ajustes finales.'],
+      ],
+    },
     sections: [
       { id: 'reto', label: 'Reto', title: 'Diseñar y desarrollar desde cero', blocks: [
         { type: 'lede', text: 'INCODEGSA busca ofrecer confianza y eficiencia en la gestión de propiedades. El reto fue crear un sitio funcional y moderno que mejorara la experiencia de los clientes y facilitara la gestión de inmuebles a los agentes.' },
         { type: 'image', image: b('1400_webp/7a3e3a234783823.68cb0b62c1067.jpg', 1400, 980, 'Varias páginas del sitio de INCODEGSA en perspectiva') },
       ] },
+      { id: 'decisiones', label: 'Decisiones', title: 'Problemas que resolvimos', blocks: [
+        { type: 'decisions', items: [
+          ['El sitio tenía dos públicos: clientes que buscan propiedades y agentes que las publican.', 'Diseñé el sitio público y un dashboard personalizado para que los agentes suban y administren sus propiedades.'],
+          ['Quien llega quiere encontrar una propiedad rápido.', 'Puse el buscador en la portada, con filtros por tipo de operación, propiedad, ubicación y cuartos.'],
+          ['Una inmobiliaria necesita transmitir confianza.', 'Prioricé una jerarquía visual limpia, un estilo confiable y una sección con los agentes del equipo.'],
+          ['El catálogo de propiedades debía mantenerse al día.', 'Implementé la carga dinámica de propiedades en WordPress con Elementor y la validé con pruebas de usabilidad.'],
+        ] },
+      ] },
       { id: 'proceso', label: 'Proceso', title: 'Ocho semanas, cuatro etapas', blocks: [
         { type: 'steps', items: [['Investigación', 'Referentes del sector inmobiliario y necesidades de clientes y agentes.'], ['Prototipo y diseño', 'Wireframes y UI en Figma, con navegación clara y jerarquía limpia.'], ['Desarrollo', 'Sitio en WordPress con Elementor, dashboard para agentes y carga dinámica de propiedades.'], ['Testing', 'Pruebas de usabilidad y ajustes visuales y funcionales.']] },
+      ] },
+      { id: 'wireframe', label: 'Wireframe', title: 'Del wireframe al diseño final', blocks: [
+        { type: 'text', text: 'Página de propiedades: búsqueda avanzada y últimas propiedades a la izquierda, resultados en tarjetas a la derecha.' },
+        { type: 'browsers', items: [
+          { label: 'Wireframe', url: 'Wireframe', image: wf('incodegsa', 1440, 1958, 'Wireframe en gris de la página de propiedades de INCODEGSA') },
+          { label: 'Diseño final', url: 'incodegsa.com/propiedades', image: l('incodegsa-propiedades', 'Página de propiedades de INCODEGSA con búsqueda avanzada y tarjetas de resultados') },
+        ], caption: `${WF_NOTE} Desliza dentro de cada ventana para recorrerlas.` },
       ] },
       { id: 'sitio', label: 'El sitio', title: 'Del buscador a la ficha de propiedad', blocks: [
         { type: 'image', image: b('1400_webp/e5803e234783823.68ca4f74747c2.png', 1400, 853, 'Portada del sitio con buscador de propiedades'), caption: 'El buscador es lo primero: tipo de operación, propiedad, ubicación y cuartos.' },
@@ -197,17 +256,46 @@ const projects = [
     slug: 'biblioteca-unan', title: 'Biblioteca UNAN-Managua', cats: ['web', 'ux'], year: '2024',
     kind: 'Sitio web institucional',
     tagline: 'Más visibilidad para los servicios y la actividad académica de la biblioteca.',
+    hook: 'Los servicios, las estadísticas y las actividades de la biblioteca necesitaban más visibilidad.',
     accent: '#12305A', on: '#FFFFFF', soft: '#E7ECF3',
     cover: l('web-biblioteca', 'Sitio del Sistema Bibliotecario de la UNAN-Managua en una laptop'), fit: 'contain',
     facts: [['Rol', 'Diseñador gráfico y web, webmaster'], ['Periodo', 'Abr. – Dic. 2024'], ['Institución', 'Biblioteca Central “Salomón de la Selva”']],
+    outro: {
+      statement: 'Ordenar la información también es abrir el acceso al conocimiento.',
+      stats: [
+        { n: 60, pre: '+', suf: '%', label: 'Tráfico frente al sitio anterior' },
+      ],
+      lessons: [
+        ['La visibilidad es un problema de estructura', 'Organizar la portada por bloques claros le dio a cada servicio un lugar donde encontrarlo.'],
+        ['La arquitectura se nota en los números', 'Una navegación más directa elevó el tráfico un 60 % frente al sitio anterior.'],
+        ['Lanzar es solo el comienzo', 'Como webmaster, mantener los contenidos al día fue tan importante como el diseño inicial.'],
+      ],
+    },
     sections: [
       { id: 'proyecto', label: 'Proyecto', title: 'Un sitio alineado a la identidad de la universidad', blocks: [
         { type: 'lede', text: 'Diseñé y desarrollé el sitio institucional de la biblioteca, alineado a la identidad visual de la UNAN-Managua, para dar visibilidad a sus servicios, estadísticas y actividades académicas.' },
         { type: 'stats', items: [{ n: 60, pre: '+', suf: '%', label: 'Tráfico frente al sitio anterior' }] },
         { type: 'image', image: l('web-biblioteca', 'Página de inicio del Sistema Bibliotecario'), bg: true },
       ] },
-      { id: 'operacion', label: 'Operación', title: 'Más que el lanzamiento', blocks: [
-        { type: 'text', text: 'Como webmaster mantuve el sitio, actualicé contenidos y mejoré la experiencia de usuario de forma continua. La nueva arquitectura hizo más eficiente la navegación y sumó un sistema de donación funcional, además de boletines informativos para la comunicación interna y externa.' },
+      { id: 'decisiones', label: 'Decisiones', title: 'Problemas que resolvimos', blocks: [
+        { type: 'decisions', items: [
+          ['Los servicios, las estadísticas y las actividades de la biblioteca tenían poca visibilidad.', 'Organicé la portada por bloques: accesos rápidos, servicios, formación, cifras y publicaciones, cada uno con su propio espacio.'],
+          ['La navegación del sitio anterior era poco eficiente.', 'Rediseñé la arquitectura de información para una navegación más directa. El tráfico creció un 60 % frente al sitio anterior.'],
+          ['El sitio debía sentirse parte de la universidad.', 'Alineé colores, tipografía y elementos gráficos a la identidad visual de la UNAN-Managua.'],
+          ['Un sitio institucional necesita cuidado después del lanzamiento.', 'Como webmaster mantuve los contenidos al día y sumé un sistema de donación funcional y boletines informativos.'],
+        ] },
+      ] },
+      { id: 'estructura', label: 'Estructura', title: 'La portada, sección por sección', blocks: [
+        { type: 'browsers', items: [
+          { label: 'Wireframe', url: 'Wireframe', image: wf('biblioteca', 1320, 4524, 'Wireframe en gris de la página de inicio de la biblioteca') },
+          { label: 'Diseño final', url: 'biblioteca.unan.edu.ni', image: l('biblioteca-inicio', 'Página de inicio completa del Sistema Bibliotecario de la UNAN-Managua') },
+        ], caption: `${WF_NOTE} Desliza dentro de cada ventana para recorrerlas.` },
+        { type: 'attrs', items: [
+          ['Accesos rápidos', 'Base de datos, análisis referencial, análisis documental y club de lectura.'],
+          ['Nuestros servicios', 'Sala TIC, hemeroteca, catálogo y préstamos.'],
+          ['Biblioteca en números', 'Sedes, préstamos, visitas y descargas de revistas y del repositorio.'],
+          ['Publicaciones', 'Reglamentos, políticas del repositorio y boletín informativo para descargar.'],
+        ] },
       ] },
     ],
   },
@@ -215,14 +303,45 @@ const projects = [
     slug: 'revistas-unan', title: 'Portal de Revistas', cats: ['web', 'ux'], year: '2024',
     kind: 'Portal académico, UNAN-Managua',
     tagline: 'Las 10 revistas académicas de la universidad en un solo lugar.',
+    hook: '10 revistas académicas, cada una con su propio estilo, reunidas en una lista continua.',
     accent: '#E9B949', on: '#14202E', soft: '#FBF3DD',
     cover: l('web-revistas', 'Portal de Revistas Académicas de la UNAN-Managua en una laptop'), fit: 'contain',
-    facts: [['Rol', 'Diseño y desarrollo web'], ['Periodo', '2024'], ['Institución', 'UNAN-Managua']],
+    facts: [['Rol', 'Diseño y desarrollo web'], ['Periodo', '2024'], ['Institución', 'UNAN-Managua'], ['Tecnología', 'HTML5, CSS3, JavaScript']],
+    outro: {
+      statement: 'Una identidad común hizo que 10 revistas se leyeran como un solo portal.',
+      stats: [
+        { n: 10, suf: '', label: 'Revistas académicas en un mismo portal' },
+        { n: 4, suf: '', label: 'Sedes para filtrar las revistas' },
+      ],
+      lessons: [
+        ['La consistencia da credibilidad', 'Una línea gráfica común para portadas y banners fortaleció la presencia digital de las revistas de la universidad.'],
+        ['Organizar como piensa el lector', 'Agrupar por sede y separar las revistas indexadas de las no indexadas facilita encontrar la indicada.'],
+        ['Código propio, mantenimiento simple', 'Desarrollar con HTML5, CSS3 y JavaScript dio un portal responsive y fácil de mantener.'],
+      ],
+    },
     sections: [
       { id: 'proyecto', label: 'Proyecto', title: 'Divulgación científica centralizada', blocks: [
         { type: 'lede', text: 'Creé el portal que centraliza la publicación digital de las 10 revistas gestionadas por las bibliotecas de la universidad. Este espacio ayudó a ampliar el alcance de la divulgación científica dentro y fuera de la comunidad académica.' },
         { type: 'stats', items: [{ n: 10, suf: '', label: 'Revistas científicas reunidas en un portal' }] },
         { type: 'image', image: l('web-revistas', 'Página de inicio del Portal de Revistas'), bg: true },
+      ] },
+      { id: 'antes-despues', label: 'Antes y después', title: 'De una lista larga a un portal con identidad', blocks: [
+        { type: 'text', text: 'El portal anterior mostraba las revistas en una lista continua, cada una con una portada de estilo distinto. El rediseño las reúne bajo una misma línea gráfica, apegada a la marca institucional.' },
+        { type: 'browsers', items: [
+          { label: 'Antes', url: 'Portal anterior', image: l('revistas-antes', 'Portal de revistas anterior: lista de revistas con portadas de estilos distintos') },
+          { label: 'Después', url: 'Portal actual', image: l('revistas-despues', 'Portal de revistas rediseñado, con portadas unificadas y filtros por sede') },
+        ], caption: 'Desliza dentro de cada ventana para recorrer la página completa.' },
+      ] },
+      { id: 'decisiones', label: 'Decisiones', title: 'Problemas que resolvimos', blocks: [
+        { type: 'decisions', items: [
+          ['Cada revista tenía una portada con un estilo diferente.', 'Definí una línea gráfica común (paleta, tipografía e iconos) y rediseñé portadas y banners con la misma estructura.'],
+          ['Las revistas pertenecen a distintas sedes de la universidad.', 'Las agrupé con pestañas por sede: RURD, CUR-Estelí, CUR-Carazo y CUR-Matagalpa.'],
+          ['Lectores y autores necesitan distinguir qué revistas están indexadas.', 'Separé las revistas indexadas de las no indexadas en dos bloques.'],
+          ['El portal debía verse bien en cualquier dispositivo y ser fácil de mantener.', 'Lo desarrollé con HTML5, CSS3 y JavaScript: diseño responsive, overlay en las portadas y ventana emergente para iniciar sesión.'],
+        ] },
+      ] },
+      { id: 'wireframe', label: 'Wireframe', title: 'La estructura en baja fidelidad', blocks: [
+        { type: 'browser', image: wf('revistas', 1400, 2028, 'Wireframe en gris de la portada del Portal de Revistas'), url: 'Wireframe', caption: `${WF_NOTE} Desliza dentro de la ventana para recorrerlo.` },
       ] },
     ],
   },

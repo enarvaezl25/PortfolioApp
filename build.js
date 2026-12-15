@@ -28,8 +28,20 @@ const blocks = {
   image: (b) => `<figure class="figure" data-reveal>${fig(b.image, { bg: b.bg })}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
   grid: (b) => `<figure class="figure" data-reveal><div class="grid grid--${b.cols}">${b.images.map((im) => fig(im, { bg: b.bg, sizes: `(max-width: 900px) 100vw, ${Math.round(70 / b.cols)}vw` })).join('')}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
   tabs: (b, ctx) => {
-    const id = `${ctx.slug}-tabs`;
+    const id = `${ctx.slug}-${b.id || 'tabs'}`;
     return `<div class="tabs" data-tabs data-reveal><div class="tabs__list" role="tablist" aria-label="Pantallas">${b.tabs.map(([n], i) => `<button role="tab" type="button" id="${id}-t${i}" aria-selected="${i === 0}" aria-controls="${id}-p${i}"${i ? ' tabindex="-1"' : ''}>${esc(n)}</button>`).join('')}</div><div class="tabs__stage">${b.tabs.map(([, im], i) => `<div role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}"${i ? ' hidden' : ''}>${fig(im)}</div>`).join('')}</div></div>`;
+  },
+  // Comparador: un deslizador entre el wireframe (o skeleton) y el diseño final; con pestañas si hay varias pantallas.
+  // Las páginas largas se recorren con scroll dentro de la ventana y ambas capas se mueven juntas.
+  compare: (b, ctx) => {
+    const id = `${ctx.slug}-${b.id || 'compare'}`;
+    const multi = b.items.length > 1;
+    const view = (it) => {
+      const tall = it.after.h / it.after.w > 0.8;
+      return `<div class="compare${tall ? ' compare--tall' : ''}" data-compare style="--pos:50%"><div class="compare__view"><div class="compare__inner">${img(it.after, { sizes: '(max-width: 900px) 100vw, 70vw' })}<div class="compare__before">${img(it.before, { sizes: '(max-width: 900px) 100vw, 70vw' })}</div><span class="compare__line" aria-hidden="true"></span></div></div><span class="compare__knob" aria-hidden="true"></span><span class="compare__tag compare__tag--before mono" aria-hidden="true">${esc(b.labels[0])}</span><span class="compare__tag compare__tag--after mono" aria-hidden="true">${esc(b.labels[1])}</span><input class="compare__range" type="range" min="0" max="100" value="50" aria-label="${esc(`${it.label || b.labels.join(' y ')}: comparar ${b.labels[0].toLowerCase()} y ${b.labels[1].toLowerCase()}`)}"></div>`;
+    };
+    const tabs = multi ? `<div class="tabs__list" role="tablist" aria-label="Pantallas">${b.items.map((it, i) => `<button role="tab" type="button" id="${id}-t${i}" aria-selected="${i === 0}" aria-controls="${id}-p${i}"${i ? ' tabindex="-1"' : ''}>${esc(it.label)}</button>`).join('')}</div>` : '';
+    return `<figure class="figure" data-reveal><div class="tabs"${multi ? ' data-tabs' : ''}>${tabs}<div class="tabs__stage">${b.items.map((it, i) => `<div${multi ? ` role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}"${i ? ' hidden' : ''}` : ''}>${view(it)}</div>`).join('')}</div></div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
   },
   // Problema → decisión: la lista de problemas queda fija y cada decisión se activa al llegar a ella
   decisions: (b) => `<div class="dec" data-dec>

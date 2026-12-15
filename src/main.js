@@ -180,6 +180,35 @@
     }
   }));
 
+  /* Comparador wireframe ↔ diseño final: arrastrar con mouse o dedo (horizontal), flechas con teclado */
+  $$('[data-compare]').forEach((box) => {
+    const range = $('.compare__range', box);
+    const view = $('.compare__view', box);
+    const set = (v) => {
+      const pos = Math.max(0, Math.min(100, Math.round(v)));
+      range.value = pos;
+      box.style.setProperty('--pos', `${pos}%`);
+    };
+    const at = (e) => {
+      const r = view.getBoundingClientRect();
+      set(((e.clientX - r.left) / view.clientWidth) * 100);
+    };
+    let dragging = false;
+    range.addEventListener('input', () => set(+range.value));
+    view.addEventListener('pointerdown', (e) => {
+      if (e.button > 0 || e.clientX - view.getBoundingClientRect().left > view.clientWidth) return; // la barra de scroll no mueve el control
+      dragging = true;
+      if (e.pointerType !== 'touch') { // en táctil, el gesto vertical sigue siendo scroll
+        view.setPointerCapture(e.pointerId);
+        e.preventDefault();
+        at(e);
+      }
+    });
+    view.addEventListener('pointermove', (e) => { if (dragging) at(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => view.addEventListener(t, () => { dragging = false; }));
+    set(+range.value);
+  });
+
   /* Pestañas de pantallas */
   $$('[data-tabs]').forEach((box) => {
     const tabs = $$('[role=tab]', box);

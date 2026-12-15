@@ -45,9 +45,9 @@ const site = {
     { title: 'Implementar', body: 'Trabajo junto a desarrollo, marketing y producto, y sigo iterando con feedback, pruebas y métricas.', tags: ['WordPress', 'HTML, CSS, JS', 'Google Analytics'] },
   ],
   experience: [
-    { role: 'Diseñador UX/UI', org: 'Grupo LAFISE', when: 'Jul. 2026 – Actual', points: ['Diseño de interfaces móviles para aplicaciones y productos digitales del grupo.', 'Uso de herramientas de inteligencia artificial como apoyo en el proceso de diseño.', 'Aplicación de Behavior Design para entender qué motiva a las personas y facilitar la acción en cada flujo.', 'Definición de flujos, prototipos e interfaces de alta fidelidad para móvil.'] },
+    { role: 'Diseñador Semi Senior UX/UI', org: 'Grupo LAFISE', when: 'Jul. 2026 – Actual', points: ['Diseño de interfaces móviles para aplicaciones y productos digitales del grupo.', 'Uso de herramientas de inteligencia artificial como apoyo en el proceso de diseño.', 'Aplicación de Behavior Design para entender qué motiva a las personas y facilitar la acción en cada flujo.', 'Definición de flujos, prototipos e interfaces de alta fidelidad para móvil.'] },
     { role: 'Diseñador Gráfico', org: 'IBW Nicaragua', when: 'Sep. 2025 – Jun. 2026', where: 'Remoto', points: ['Campañas publicitarias digitales: concepto, layout, adaptación multiformato y entrega para pauta.', 'Piezas para redes sociales, banners web, carruseles, material impreso de ventas y merchandising.', 'Contribución a un aumento del 4% en ventas derivado de la publicidad y los materiales gráficos producidos.'] },
-    { role: 'Diseñador Senior UX/UI', org: 'TK Analytic, España', when: 'Oct. 2025', where: 'Remoto', points: ['Wireframes de baja y alta fidelidad para plataformas web, gestores internos y aplicaciones.', 'Prototipos interactivos para validar flujos y experiencia de usuario desde temprano.', 'Rediseño de interfaces en sistemas de gestión, sitios web y aplicaciones, junto a desarrollo, marketing y producto.'] },
+    { role: 'Diseñador Semi Senior UX/UI', org: 'TK Analytic, España', when: 'Oct. 2025 – May. 2026', where: 'Remoto', points: ['Wireframes de baja y alta fidelidad para plataformas web, gestores internos y aplicaciones.', 'Prototipos interactivos para validar flujos y experiencia de usuario desde temprano.', 'Rediseño de interfaces en sistemas de gestión, sitios web y aplicaciones, junto a desarrollo, marketing y producto.'] },
     { role: 'Diseñador Gráfico y Web Senior', org: 'Empresa comercial, freelance', when: 'Ene. – Jun. 2025', where: 'Managua', points: ['Rediseño completo de la identidad visual para medios impresos y digitales.', 'Nuevo sitio web con e-commerce y los primeros 6 catálogos de productos de la empresa.', 'Materiales de campaña que aumentaron las conversiones en un 15%.'] },
     { role: 'Diseñador Gráfico y Web', org: 'Biblioteca Central “Salomón de la Selva”, UNAN-Managua', when: 'Abr. – Dic. 2024', where: 'Managua', points: ['Sitio web institucional y portal que centraliza las 10 revistas académicas de la universidad.', 'Diseño y diagramación de boletines informativos.', 'Como webmaster, la nueva arquitectura incrementó el tráfico en un 60% frente al sitio anterior.'] },
     { role: 'Diseñador UI/UX y Web, freelance', org: 'All Florida Marketing, Miami', when: 'Jul. – Sep. 2023', where: 'Remoto', points: ['Sitios para construcción, servicios automotrices, turismo y venta de materiales metálicos.', 'Soluciones a medida en WordPress con APIs, CSS, JavaScript y PHP.', 'Diseño UX/UI adaptativo para móvil y escritorio.'] },
@@ -71,6 +71,115 @@ const CATS = { ux: 'UX/UI', web: 'Web', marca: 'Branding', grafico: 'Gráfico' }
 
 // fit: 'cover' llena la tarjeta; 'contain' deja flotar los mockups con fondo transparente sobre el color del proyecto
 const projects = [
+  {
+    slug: 'trust-correduria', title: 'Trust Correduría de Seguros', cats: ['ux', 'web'], year: '2026', featured: true, chip: 'CRM + design system',
+    kind: 'CRM, design system y sitio web',
+    tagline: 'De un sistema de modales a un CRM con dashboard operativo, portal del cliente y un design system en Figma y en código.',
+    hook: 'La plataforma de Trust funcionaba, pero casi todo el trabajo ocurría dentro de modales gigantes y el inicio no decía qué atender primero.',
+    accent: '#207C46', on: '#FFFFFF', soft: '#E7F5EE',
+    cover: l('trust-cover', 'Dashboard del CRM de Trust en una laptop y el portal del cliente en un celular, sobre fondo verde'), fit: 'cover',
+    facts: [['Cliente', 'Trust Correduría de Seguros, Nicaragua'], ['Rol', 'Lead Designer · Design System'], ['Metodología', 'Scrum'], ['Alcance', 'CRM, portal del cliente, design system y sitio web'], ['Duración', '4 meses'], ['Herramientas', 'Figma, Storybook, Style Dictionary, HTML, CSS y JS']],
+    outro: {
+      statement: 'Ordenar la operación de una correduría también es diseñar confianza.',
+      text: 'Trust pasó de un sistema basado en modales a una plataforma con dashboard operativo, fichas como páginas, permisos por perfil y un portal para sus asegurados, todo sobre un design system que comparten el CRM y el sitio web.',
+      stats: [
+        { n: 27, suf: '', label: 'Hallazgos priorizados que guiaron el rediseño' },
+        { n: 44, suf: '', label: 'Componentes reutilizables, en Figma y en código' },
+        { n: 85, suf: ' págs.', label: 'De evidencias en la revisión final con el equipo de Trust' },
+      ],
+      lessons: [
+        ['Auditar antes de rediseñar', 'Partir de 27 hallazgos documentados en el sistema real evitó rediseñar por gusto y le dio al equipo de Trust un lenguaje común para priorizar.'],
+        ['La navegación pesa más que el estilo', 'El mayor salto no vino de los colores, sino de sacar las fichas de los modales y darle a cada registro su propia página.'],
+        ['Un sistema se termina en código', 'Llevar los tokens de Figma a Style Dictionary y Storybook hizo que desarrollo usara los mismos valores y que la accesibilidad se corrigiera una sola vez, en los primitivos.'],
+      ],
+    },
+    sections: [
+      { id: 'reto', label: 'Reto', title: 'Un sistema que funcionaba, pero costaba usar', blocks: [
+        { type: 'lede', text: 'Trust es una correduría de seguros en Nicaragua: une a sus clientes con varias aseguradoras y los acompaña en pólizas, cobros, trámites y siniestros. Su plataforma interna hacía todo eso sobre datos reales, pero casi todo el trabajo ocurría dentro de ventanas modales y el inicio no decía qué atender primero.' },
+        { type: 'text', text: 'Al mismo tiempo, el sitio web debía explicar sus seguros con claridad y llevar a las personas a cotizar o a hablar con un asesor.' },
+        { type: 'quote', text: '¿Cómo ordenar la operación diaria de una correduría para que el equipo sepa qué atender, encuentre la información y dé seguimiento sin pelear con el sistema?' },
+        { type: 'grid', cols: 2, images: [
+          l('trust-antes-inicio', 'Inicio del sistema anterior: un calendario mensual y dos gráficos, sin indicadores de trabajo'),
+          l('trust-antes-clientes', 'Listado de clientes del sistema anterior, con los datos difuminados'),
+        ], caption: 'El sistema anterior: un inicio con calendario y gráficos, y listados con la cédula visible en cada fila. Los datos de clientes están difuminados.' },
+      ] },
+      { id: 'auditoria', label: 'Auditoría', title: 'Auditoría: 82 pantallas, 27 hallazgos', blocks: [
+        { type: 'text', text: 'Antes de diseñar, recorrí los nueve módulos de la plataforma en uso real y evalué 82 pantallas con las heurísticas de Nielsen y las pautas WCAG 2.1 AA. El resultado fue un informe de 27 hallazgos, priorizados por impacto y esfuerzo.' },
+        { type: 'stats', items: [{ n: 82, suf: '', label: 'Pantallas evaluadas en uso real' }, { n: 27, suf: '', label: 'Hallazgos priorizados' }, { n: 9, suf: '', label: 'Módulos recorridos' }] },
+        { type: 'cols', items: [
+          { title: 'Los tres frentes urgentes', list: ['Abuso de modales: fichas de 7 y 8 pestañas montadas sobre la pantalla anterior, sin dirección propia', 'Sin dashboard: el inicio era un calendario vacío y dos gráficos', 'Datos personales expuestos: cédulas y RUC en texto plano en listados de miles de registros'] },
+          { title: 'Otros hallazgos', list: ['Tablas de hasta 13 columnas y sin columna de acciones', 'Tres colores de botón sin una jerarquía definida', 'Un CAPTCHA distorsionado en cada inicio de sesión', 'Estados vacíos y mensajes poco claros'] },
+        ] },
+      ] },
+      { id: 'decisiones', label: 'Decisiones', title: 'De los hallazgos a las decisiones', blocks: [
+        { type: 'decisions', items: [
+          ['Ver o editar un cliente, una póliza o un siniestro abría un modal de 7 u 8 pestañas sin dirección propia.', 'Convertí cada ficha en una página con dirección, pestañas y edición en línea: se puede abrir en otra pestaña, volver atrás y no perder el trabajo.'],
+          ['El inicio no mostraba vencimientos, cobros ni trámites pendientes.', 'Diseñé un dashboard operativo con indicadores, próximos vencimientos, alertas críticas y acciones rápidas, para saber qué atender al entrar.'],
+          ['Cédulas y RUC aparecían completos en listados de miles de registros.', 'Enmascaré los datos sensibles en los listados y definí perfiles con permisos por módulo: total, parcial, lectura o solo lo propio.'],
+          ['Tablas saturadas, botones sin jerarquía y acciones repartidas en íconos por fila.', 'Tablas enfocadas, con indicadores, filtros y estados de color; una sola acción principal por pantalla y el resto en un menú de acciones.'],
+          ['Los asegurados no tenían un acceso propio para consultar sus seguros.', 'Agregué un portal del cliente, de solo lectura, con sus pólizas, pagos, siniestros y documentos.'],
+        ] },
+        { type: 'grid', cols: 2, images: [
+          l('trust-antes-poliza', 'Antes: la ficha de una póliza dentro de un modal con siete pestañas, con los datos difuminados'),
+          l('trust-crm-ficha', 'Después: la ficha de un cliente como página, con pestañas, alertas y sus pólizas a la derecha'),
+        ], caption: 'Antes y después: la ficha deja el modal y pasa a ser una página con pestañas y edición en línea.' },
+      ] },
+      { id: 'crm', label: 'CRM', title: 'La plataforma, módulo por módulo', blocks: [
+        { type: 'text', text: 'El CRM cubre la cartera completa: dashboard, clientes de persona natural y jurídica, pólizas, cobranza, siniestros, trámites, usuarios con roles y el portal del cliente. Todos los módulos comparten la misma estructura: listado con indicadores, ficha como página y la acción principal en el encabezado.' },
+        { type: 'image', image: l('trust-mockup-crm-ventanas', 'Listado de clientes y ficha de un cliente del CRM en dos ventanas superpuestas'), caption: 'Del listado a la ficha: cada cliente tiene su propia página, con dirección y pestañas.' },
+        { type: 'text', text: 'Todas las pantallas se arman sobre la misma estructura: barra lateral, encabezado con búsqueda y la acción principal, indicadores arriba y el contenido en tarjetas. El skeleton deja a la vista esa estructura sin colores ni datos, y muestra cómo los componentes del design system la completan.' },
+        { type: 'compare', id: 'skeleton', labels: ['Skeleton', 'Diseño final'], items: [
+          { label: 'Dashboard', before: wf('trust-crm-dashboard', 1440, 900, 'Skeleton del dashboard: indicadores, gráfico, acciones rápidas y alertas en gris'), after: l('trust-crm-dashboard', 'Dashboard final con indicadores, prima emitida, acciones rápidas y alertas críticas') },
+          { label: 'Clientes', before: wf('trust-crm-lista', 1440, 900, 'Skeleton del listado de clientes: pestañas, filtros y tabla en gris'), after: l('trust-crm-lista', 'Listado final de clientes con pestañas por tipo, filtros y estados') },
+          { label: 'Ficha del cliente', before: wf('trust-crm-ficha', 1440, 900, 'Skeleton de la ficha del cliente: encabezado con acciones, pestañas y datos en gris'), after: l('trust-crm-ficha', 'Ficha final del cliente con acciones, pestañas, datos personales y contacto') },
+        ], caption: `${WF_NOTE.replace('Wireframe en baja fidelidad', 'Skeleton')} Arrastra el control para comparar.` },
+        { type: 'tabs', id: 'crm', tabs: [
+          ['Nuevo cliente', l('trust-crm-formulario', 'Alta guiada de un cliente en cuatro pasos: identificación, contacto, perfil y revisión')],
+          ['Pólizas', l('trust-crm-polizas', 'Listado de pólizas con indicadores, filtros por aseguradora y días para el vencimiento')],
+          ['Siniestro', l('trust-crm-siniestro', 'Ficha de un siniestro de gastos médicos con sus datos y las acciones de seguimiento')],
+          ['Portal del cliente', l('trust-crm-portal', 'Portal del cliente con sus pólizas, próximo pago y siniestros abiertos')],
+        ] },
+        { type: 'text', text: 'Las pantallas son del prototipo del CRM. Los nombres, documentos, números de póliza y totales se reemplazaron por datos de ejemplo.' },
+      ] },
+      { id: 'sistema', label: 'Design system', title: 'TrusDS: el mismo sistema en Figma y en código', blocks: [
+        { type: 'text', text: 'Para que el CRM y el sitio hablaran el mismo idioma, construí TrusDS en Figma: variables en tres niveles (primitivos, semánticos para tema claro y oscuro, y espaciado, radios y tipografía) y componentes con auto layout enlazados a esos tokens.' },
+        { type: 'image', image: l('trust-ds-lamina', 'Lámina de TrusDS: primitivos de color, semánticos, tipografía Inter, espaciado y radios junto a indicadores, botones, estados, campos, selección, pestañas, pasos, avisos y paginación'), caption: 'Tokens y componentes de TrusDS en una sola vista, renderizados con el CSS del paquete.' },
+        { type: 'text', text: 'Después lo llevé a un repositorio para el equipo de desarrollo: los tokens se exportan de Figma y Style Dictionary genera CSS, SCSS y JavaScript. Cada componente tiene su documentación en Storybook y plantillas listas para el CRM en Django.' },
+        { type: 'stats', items: [{ n: 112, suf: '', label: 'Variables exportadas de Figma' }, { n: 44, suf: '', label: 'Componentes en código, documentados en Storybook' }, { n: 0, suf: '', label: 'Errores de accesibilidad en 71 historias, en tema claro y oscuro' }] },
+        { type: 'cols', items: [
+          { title: 'Accesibilidad desde los primitivos', body: 'El verde de marca con texto blanco tenía un contraste de 3,05:1. En lugar de corregir componente por componente, ajusté cinco colores primitivos y todo el sistema pasó a cumplir AA en los dos temas.' },
+          { title: 'Tema claro y oscuro', body: 'Los colores semánticos apuntan a primitivos distintos según el tema, así que cambiar de modo no obliga a rediseñar los componentes.' },
+        ] },
+        { type: 'grid', cols: 2, images: [
+          l('trust-ds-boton', 'Documentación del componente Botón en Storybook, con controles y variantes'),
+          l('trust-ds-colores', 'Tokens de color de fondo en tema oscuro, documentados en Storybook'),
+        ], caption: 'Storybook: cada componente con controles, variantes y código, y los tokens de color en tema oscuro.' },
+      ] },
+      { id: 'sitio', label: 'Sitio web', title: 'Un sitio que explica y lleva a cotizar', blocks: [
+        { type: 'text', text: 'El sitio presenta 27 seguros para personas y empresas, con un cambio de segmento en la cabecera, una plantilla de detalle por seguro y un cotizador de tres pasos que pregunta solo lo necesario según el seguro elegido.' },
+        { type: 'steps', items: [['Auditoría', 'Revisión del sitio anterior y de referentes del sector.'], ['Arquitectura', 'Siete páginas y un catálogo ordenado por personas y empresas.'], ['Wireframes', 'Estructura de escritorio y móvil, del inicio al cotizador.'], ['Alta fidelidad', 'Diseño con la marca de Trust y validación con su equipo.']] },
+        { type: 'browsers', items: [
+          { label: 'Wireframe', url: 'Wireframe', image: wf('trust-inicio', 1440, 3892, 'Wireframe de la portada del sitio de Trust') },
+          { label: 'Diseño final', url: 'Propuesta · Inicio', image: l('trust-web-inicio-full', 'Portada del sitio de Trust: héroe con una familia al atardecer, beneficios, seguros y testimonios') },
+        ], caption: 'Wireframe original y diseño final de la portada. Desliza dentro de cada ventana para recorrerlas.' },
+        { type: 'image', image: l('trust-mockup-web', 'Portada del sitio de Trust en una laptop y en un celular'), caption: 'La misma portada en escritorio y en el celular.' },
+        { type: 'tabs', id: 'web', tabs: [
+          ['Inicio', l('trust-web-inicio', 'Portada del sitio con el mensaje principal y los botones para cotizar o hablar con un asesor')],
+          ['Líneas de negocio', l('trust-web-lineas', 'Catálogo de líneas de negocio para personas, empresas y programas masivos')],
+          ['Detalle de seguro', l('trust-web-seguro', 'Página de detalle del seguro de vida con coberturas y solicitud de asesoría')],
+          ['Cotizador', l('trust-web-cotizar', 'Primer paso del cotizador: elegir qué asegurar, con el resumen de la solicitud al lado')],
+          ['Plataforma', l('trust-web-plataforma', 'Página que presenta el portal de asegurados')],
+          ['Contacto', l('trust-web-contacto', 'Página de contacto con canales por área y aviso para siniestros')],
+        ] },
+        { type: 'image', image: l('trust-mockup-movil', 'Catálogo de seguros, cotizador y detalle del seguro de vida del sitio de Trust en tres celulares'), caption: 'En el celular: el catálogo por segmento, el cotizador paso a paso y el detalle de cada seguro.' },
+      ] },
+      { id: 'validacion', label: 'Validación', title: 'Validación con el equipo de Trust', blocks: [
+        { type: 'text', text: 'Trabajé con Scrum como líder de diseño: cada módulo se diseñó, se revisó con el equipo de Trust y se ajustó por sprints antes de pasar al siguiente.' },
+        { type: 'text', text: 'Al cierre, el equipo de Sistemas y los revisores de Trust probaron el CRM y enviaron sus observaciones finales. Las implementé y las documenté en un informe de evidencias de 85 páginas, con el antes y el después de cada cambio.' },
+        { type: 'text', text: 'El design system quedó en el repositorio de la empresa, con sus pruebas de accesibilidad automáticas, listo para que desarrollo lo integre en el CRM.' },
+      ] },
+    ],
+  },
   {
     slug: 'hootver', title: 'Hootver', cats: ['ux'], year: '2025', featured: true, chip: 'Lead UI/UX',
     kind: 'Plataforma de gestión de eventos',
@@ -114,6 +223,10 @@ const projects = [
           b('fs_webp/b1d1bf249338503.6a056b5da0a1e.png', 1400, 1511, 'Wireframe del panel de control de Hootver'),
           b('fs_webp/fbb5d4249338503.6a056b5da10a5.png', 1400, 1511, 'Wireframes de listado de eventos y mapa de asientos'),
         ], caption: 'Wireframes de baja fidelidad: primero la estructura, después la interfaz.' },
+        { type: 'compare', id: 'wireframe', labels: ['Wireframe', 'Diseño final'], items: [
+          { label: 'Panel de control', before: l('hootver-wf-panel', 'Wireframe del panel de control de Hootver'), after: l('hootver-panel', 'Panel de control de Hootver con indicadores, gráfico de eventos y ventas') },
+          { label: 'Resumen del evento', before: l('hootver-wf-resumen', 'Wireframe del resumen de un evento'), after: l('hootver-resumen', 'Resumen de un evento con recaudación, mapa de calor y mapa de asistentes') },
+        ], caption: 'Arrastra el control para pasar del wireframe a la interfaz final.' },
       ] },
       { id: 'sistema', label: 'Design system', title: 'Un sistema basado en tokens', blocks: [
         { type: 'text', text: 'Establecí tokens reutilizables para colores, espaciados, tipografía y componentes, para garantizar consistencia y eficiencia en toda la plataforma.' },
@@ -234,10 +347,9 @@ const projects = [
       ] },
       { id: 'wireframe', label: 'Wireframe', title: 'Del wireframe al diseño final', blocks: [
         { type: 'text', text: 'Página de propiedades: búsqueda avanzada y últimas propiedades a la izquierda, resultados en tarjetas a la derecha.' },
-        { type: 'browsers', items: [
-          { label: 'Wireframe', url: 'Wireframe', image: wf('incodegsa', 1440, 1958, 'Wireframe en gris de la página de propiedades de INCODEGSA') },
-          { label: 'Diseño final', url: 'incodegsa.com/propiedades', image: l('incodegsa-propiedades', 'Página de propiedades de INCODEGSA con búsqueda avanzada y tarjetas de resultados') },
-        ], caption: `${WF_NOTE} Desliza dentro de cada ventana para recorrerlas.` },
+        { type: 'compare', id: 'wireframe', labels: ['Wireframe', 'Diseño final'], items: [
+          { label: 'Propiedades', before: wf('incodegsa', 1440, 1958, 'Wireframe en gris de la página de propiedades de INCODEGSA'), after: l('incodegsa-propiedades', 'Página de propiedades de INCODEGSA con búsqueda avanzada y tarjetas de resultados') },
+        ], caption: `${WF_NOTE} Arrastra el control para comparar y desliza dentro de la ventana para recorrer la página.` },
       ] },
       { id: 'sitio', label: 'El sitio', title: 'Del buscador a la ficha de propiedad', blocks: [
         { type: 'image', image: b('1400_webp/e5803e234783823.68ca4f74747c2.png', 1400, 853, 'Portada del sitio con buscador de propiedades'), caption: 'El buscador es lo primero: tipo de operación, propiedad, ubicación y cuartos.' },
@@ -286,16 +398,16 @@ const projects = [
         ] },
       ] },
       { id: 'estructura', label: 'Estructura', title: 'La portada, sección por sección', blocks: [
-        { type: 'browsers', items: [
-          { label: 'Wireframe', url: 'Wireframe', image: wf('biblioteca', 1320, 4524, 'Wireframe en gris de la página de inicio de la biblioteca') },
-          { label: 'Diseño final', url: 'biblioteca.unan.edu.ni', image: l('biblioteca-inicio', 'Página de inicio completa del Sistema Bibliotecario de la UNAN-Managua') },
-        ], caption: `${WF_NOTE} Desliza dentro de cada ventana para recorrerlas.` },
+        { type: 'compare', id: 'wireframe', labels: ['Wireframe', 'Diseño final'], items: [
+          { label: 'Inicio', before: wf('biblioteca', 1320, 4524, 'Wireframe en gris de la página de inicio de la biblioteca'), after: l('biblioteca-inicio', 'Página de inicio completa del Sistema Bibliotecario de la UNAN-Managua') },
+        ], caption: `${WF_NOTE} Arrastra el control para comparar y desliza dentro de la ventana para recorrer la página.` },
         { type: 'attrs', items: [
           ['Accesos rápidos', 'Base de datos, análisis referencial, análisis documental y club de lectura.'],
           ['Nuestros servicios', 'Sala TIC, hemeroteca, catálogo y préstamos.'],
           ['Biblioteca en números', 'Sedes, préstamos, visitas y descargas de revistas y del repositorio.'],
           ['Publicaciones', 'Reglamentos, políticas del repositorio y boletín informativo para descargar.'],
         ] },
+        { type: 'image', image: l('biblioteca-mockup', 'Portada de la biblioteca en una laptop y la sección Biblioteca en números en una ventana del navegador'), caption: 'La portada y la sección «Biblioteca en números», con las cifras del sistema bibliotecario.' },
       ] },
     ],
   },
@@ -331,6 +443,7 @@ const projects = [
           { label: 'Antes', url: 'Portal anterior', image: l('revistas-antes', 'Portal de revistas anterior: lista de revistas con portadas de estilos distintos') },
           { label: 'Después', url: 'Portal actual', image: l('revistas-despues', 'Portal de revistas rediseñado, con portadas unificadas y filtros por sede') },
         ], caption: 'Desliza dentro de cada ventana para recorrer la página completa.' },
+        { type: 'image', image: l('revistas-mockup', 'Portada del Portal de Revistas en una laptop y la sección de revistas no indexadas en una ventana del navegador'), caption: 'La portada del portal y, más abajo, las revistas no indexadas en su propio bloque.' },
       ] },
       { id: 'decisiones', label: 'Decisiones', title: 'Problemas que resolvimos', blocks: [
         { type: 'decisions', items: [
@@ -341,7 +454,9 @@ const projects = [
         ] },
       ] },
       { id: 'wireframe', label: 'Wireframe', title: 'La estructura en baja fidelidad', blocks: [
-        { type: 'browser', image: wf('revistas', 1400, 2028, 'Wireframe en gris de la portada del Portal de Revistas'), url: 'Wireframe', caption: `${WF_NOTE} Desliza dentro de la ventana para recorrerlo.` },
+        { type: 'compare', id: 'wireframe', labels: ['Wireframe', 'Diseño final'], items: [
+          { label: 'Portada', before: wf('revistas', 1400, 2028, 'Wireframe en gris de la portada del Portal de Revistas'), after: l('revistas-despues', 'Portada final del Portal de Revistas, con portadas unificadas y filtros por sede') },
+        ], caption: `${WF_NOTE} Arrastra el control para comparar y desliza dentro de la ventana para recorrer la página.` },
       ] },
     ],
   },
@@ -400,7 +515,7 @@ const projects = [
     ],
   },
   {
-    slug: 'bravium', title: 'Agencia Bravium', cats: ['marca'], year: '2025', featured: true, chip: 'Naming e identidad',
+    slug: 'bravium', title: 'Agencia Bravium', cats: ['marca'], year: '2025', chip: 'Naming e identidad',
     kind: 'Manual de marca',
     tagline: 'Ideas que trascienden: identidad para una agencia con visión latinoamericana.',
     accent: '#F2B93B', on: '#2B2170', soft: '#FBF1D8',

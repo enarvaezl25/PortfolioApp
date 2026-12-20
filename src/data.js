@@ -27,13 +27,13 @@ const site = {
   analyticsToken: '4c850b0926734289b17713874fc85c66',
   description: 'Portfolio de Enoc Narváez, diseñador visual y UX/UI en Managua, Nicaragua. Interfaces, sitios web, identidad de marca y diseño editorial.',
   bio: 'Diseño interfaces, marcas y piezas gráficas con más de 5 años de experiencia en proyectos institucionales, educativos y comerciales, en Nicaragua y a nivel internacional.',
-  clients: ['Grupo LAFISE', 'IBW Nicaragua', 'TK Analytic', 'UNAN-Managua', 'All Florida Marketing', 'Tecnocomp', 'INATEC', 'Best Brand Pacas', 'INCODEGSA', 'Children Believe'],
+  clients: ['Grupo LAFISE', 'IBW Nicaragua', 'TK Analytic', 'UNAN‑Managua', 'All Florida Marketing', 'Tecnocomp', 'INATEC', 'Best Brand Pacas', 'INCODEGSA', 'Children Believe'],
   // Tarjetas de cifras: tag es la categoría, label el resultado y source el proyecto
   impact: [
-    { tag: 'Tráfico web', n: 60, pre: '+', suf: '%', label: 'de visitas frente al sitio anterior', source: 'Biblioteca Central UNAN-Managua', slug: 'biblioteca-unan' },
+    { tag: 'Tráfico web', n: 60, pre: '+', suf: '%', label: 'de visitas frente al sitio anterior', source: 'Biblioteca Central UNAN‑Managua', slug: 'biblioteca-unan' },
     { tag: 'Tráfico móvil', n: 100, pre: '+', suf: '%', label: 'de visitas desde el móvil con la nueva estructura UX', source: 'Best Brand Pacas', slug: 'best-brand-pacas' },
     { tag: 'Conversión', n: 15, pre: '+', suf: '%', label: 'de conversiones digitales', source: 'Best Brand Pacas', slug: 'best-brand-pacas' },
-    { tag: 'Participación', n: 35, pre: '+', suf: '%', label: 'de participación estudiantil en entornos virtuales', source: 'Cursos e-learning, UNAN-Managua' },
+    { tag: 'Participación', n: 35, pre: '+', suf: '%', label: 'de participación estudiantil en entornos virtuales', source: 'Cursos e-learning, UNAN‑Managua' },
     { tag: 'Entrega', n: 40, pre: '−', suf: '%', label: 'en tiempos de entrega editorial, como máximo', source: 'Revistas, boletines y catálogos', slug: 'editorial' },
     { tag: 'Ventas', n: 4, pre: '+', suf: '%', label: 'en ventas con publicidad y material gráfico', source: 'IBW Nicaragua', slug: 'ibw-nicaragua' },
   ],
@@ -49,17 +49,17 @@ const site = {
     { role: 'Diseñador Gráfico', org: 'IBW Nicaragua', when: 'Sep. 2025 – Jun. 2026', where: 'Remoto', points: ['Campañas publicitarias digitales: concepto, layout, adaptación multiformato y entrega para pauta.', 'Piezas para redes sociales, banners web, carruseles, material impreso de ventas y merchandising.', 'Contribución a un aumento del 4% en ventas derivado de la publicidad y los materiales gráficos producidos.'] },
     { role: 'Diseñador Semi Senior UX/UI', org: 'TK Analytic, España', when: 'Oct. 2025 – May. 2026', where: 'Remoto', points: ['Wireframes de baja y alta fidelidad para plataformas web, gestores internos y aplicaciones.', 'Prototipos interactivos para validar flujos y experiencia de usuario desde temprano.', 'Rediseño de interfaces en sistemas de gestión, sitios web y aplicaciones, junto a desarrollo, marketing y producto.'] },
     { role: 'Diseñador Gráfico y Web Senior', org: 'Empresa comercial, freelance', when: 'Ene. – Jun. 2025', where: 'Managua', points: ['Rediseño completo de la identidad visual para medios impresos y digitales.', 'Nuevo sitio web con e-commerce y los primeros 6 catálogos de productos de la empresa.', 'Materiales de campaña que aumentaron las conversiones en un 15%.'] },
-    { role: 'Diseñador Gráfico y Web', org: 'Biblioteca Central “Salomón de la Selva”, UNAN-Managua', when: 'Abr. – Dic. 2024', where: 'Managua', points: ['Sitio web institucional y portal que centraliza las 10 revistas académicas de la universidad.', 'Diseño y diagramación de boletines informativos.', 'Como webmaster, la nueva arquitectura incrementó el tráfico en un 60% frente al sitio anterior.'] },
+    { role: 'Diseñador Gráfico y Web', org: 'Biblioteca Central “Salomón de la Selva”, UNAN‑Managua', when: 'Abr. – Dic. 2024', where: 'Managua', points: ['Sitio web institucional y portal que centraliza las 10 revistas académicas de la universidad.', 'Diseño y diagramación de boletines informativos.', 'Como webmaster, la nueva arquitectura incrementó el tráfico en un 60% frente al sitio anterior.'] },
     { role: 'Diseñador UI/UX y Web, freelance', org: 'All Florida Marketing, Miami', when: 'Jul. – Sep. 2023', where: 'Remoto', points: ['Sitios para construcción, servicios automotrices, turismo y venta de materiales metálicos.', 'Soluciones a medida en WordPress con APIs, CSS, JavaScript y PHP.', 'Diseño UX/UI adaptativo para móvil y escritorio.'] },
     { role: 'Diseñador UI/UX y Web, freelance', org: 'Tecnocomp, Servicios Computarizados S.A.', when: '2020 – 2023', where: 'Managua', points: ['Sitios corporativos y plataformas e-commerce para empresas nacionales e internacionales.', 'Investigación de usuarios y definición de flujos de navegación para móvil y escritorio.'] },
     { role: 'Consultor en Diseño Gráfico y e-Learning', org: 'Tecnocomp · INATEC · Children Believe / MEFCCA', when: '2020 – 2023', where: 'Managua', points: ['Manuales, guías y recursos interactivos para programas de formación virtual.', 'Contenidos SCORM con Articulate 360 integrados en plataformas LMS.'] },
-    { role: 'Docente de Diseño Gráfico y Multimedia', org: 'UNAN-Managua', when: 'Ene. 2016 – Ene. 2025', where: 'Managua', points: ['Asignaturas de Diseño Gráfico, Web, UX/UI, Proyectos Multimedia y Base de Datos.', 'Materiales e-learning con Articulate 360, Moodle y plataformas LMS.'] },
+    { role: 'Docente de Diseño Gráfico y Multimedia', org: 'UNAN‑Managua', when: 'Ene. 2016 – Ene. 2025', where: 'Managua', points: ['Asignaturas de Diseño Gráfico, Web, UX/UI, Proyectos Multimedia y Base de Datos.', 'Materiales e-learning con Articulate 360, Moodle y plataformas LMS.'] },
     { role: 'Docente de Diseño Integral de Comunicaciones', org: 'UNP', when: 'Sep. – Dic. 2024', where: 'Managua', points: ['Animación Digital y Diseño de Aplicaciones Móviles.', 'Prototipos con Figma y Adobe XD, Scrum, Kanban, Design Thinking y User Journey Mapping.'] },
   ],
   education: [
-    { title: 'Maestría en Diseño Gráfico Digital', org: 'UNIR México y UNAN-Managua', when: '2024 – 2025' },
-    { title: 'Maestría en Administración de Tecnologías de la Información', org: 'UNAN-Managua', when: '2017 – 2020' },
-    { title: 'Licenciatura en Informática Educativa', org: 'UNAN-Managua', when: '2011 – 2016' },
+    { title: 'Maestría en Diseño Gráfico Digital', org: 'UNIR México y UNAN‑Managua', when: '2024 – 2025' },
+    { title: 'Maestría en Administración de Tecnologías de la Información', org: 'UNAN‑Managua', when: '2017 – 2020' },
+    { title: 'Licenciatura en Informática Educativa', org: 'UNAN‑Managua', when: '2011 – 2016' },
     { title: 'Técnico en Diseño Gráfico', org: 'INATEC', when: '2023' },
     { title: 'Diseñador de Experiencia de Usuario (UX)', org: 'Fundación Carlos Slim', when: '2021' },
     { title: 'Scrum Foundation (SPFC)', org: 'Certiprof', when: '2022' },
@@ -365,12 +365,12 @@ const projects = [
     ],
   },
   {
-    slug: 'biblioteca-unan', title: 'Biblioteca UNAN-Managua', cats: ['web', 'ux'], year: '2024',
+    slug: 'biblioteca-unan', title: 'Biblioteca UNAN‑Managua', cats: ['web', 'ux'], year: '2024',
     kind: 'Sitio web institucional',
     tagline: 'Más visibilidad para los servicios y la actividad académica de la biblioteca.',
     hook: 'Los servicios, las estadísticas y las actividades de la biblioteca necesitaban más visibilidad.',
     accent: '#12305A', on: '#FFFFFF', soft: '#E7ECF3',
-    cover: l('web-biblioteca', 'Sitio del Sistema Bibliotecario de la UNAN-Managua en una laptop'), fit: 'contain',
+    cover: l('web-biblioteca', 'Sitio del Sistema Bibliotecario de la UNAN‑Managua en una laptop'), fit: 'contain',
     facts: [['Rol', 'Diseñador gráfico y web, webmaster'], ['Periodo', 'Abr. – Dic. 2024'], ['Institución', 'Biblioteca Central “Salomón de la Selva”']],
     outro: {
       statement: 'Ordenar la información también es abrir el acceso al conocimiento.',
@@ -385,7 +385,7 @@ const projects = [
     },
     sections: [
       { id: 'proyecto', label: 'Proyecto', title: 'Un sitio alineado a la identidad de la universidad', blocks: [
-        { type: 'lede', text: 'Diseñé y desarrollé el sitio institucional de la biblioteca, alineado a la identidad visual de la UNAN-Managua, para dar visibilidad a sus servicios, estadísticas y actividades académicas.' },
+        { type: 'lede', text: 'Diseñé y desarrollé el sitio institucional de la biblioteca, alineado a la identidad visual de la UNAN‑Managua, para dar visibilidad a sus servicios, estadísticas y actividades académicas.' },
         { type: 'stats', items: [{ n: 60, pre: '+', suf: '%', label: 'Tráfico frente al sitio anterior' }] },
         { type: 'image', image: l('web-biblioteca', 'Página de inicio del Sistema Bibliotecario'), bg: true },
       ] },
@@ -393,13 +393,13 @@ const projects = [
         { type: 'decisions', items: [
           ['Los servicios, las estadísticas y las actividades de la biblioteca tenían poca visibilidad.', 'Organicé la portada por bloques: accesos rápidos, servicios, formación, cifras y publicaciones, cada uno con su propio espacio.'],
           ['La navegación del sitio anterior era poco eficiente.', 'Rediseñé la arquitectura de información para una navegación más directa. El tráfico creció un 60 % frente al sitio anterior.'],
-          ['El sitio debía sentirse parte de la universidad.', 'Alineé colores, tipografía y elementos gráficos a la identidad visual de la UNAN-Managua.'],
+          ['El sitio debía sentirse parte de la universidad.', 'Alineé colores, tipografía y elementos gráficos a la identidad visual de la UNAN‑Managua.'],
           ['Un sitio institucional necesita cuidado después del lanzamiento.', 'Como webmaster mantuve los contenidos al día y sumé un sistema de donación funcional y boletines informativos.'],
         ] },
       ] },
       { id: 'estructura', label: 'Estructura', title: 'La portada, sección por sección', blocks: [
         { type: 'compare', id: 'wireframe', labels: ['Wireframe', 'Diseño final'], items: [
-          { label: 'Inicio', before: wf('biblioteca', 1320, 4524, 'Wireframe en gris de la página de inicio de la biblioteca'), after: l('biblioteca-inicio', 'Página de inicio completa del Sistema Bibliotecario de la UNAN-Managua') },
+          { label: 'Inicio', before: wf('biblioteca', 1320, 4524, 'Wireframe en gris de la página de inicio de la biblioteca'), after: l('biblioteca-inicio', 'Página de inicio completa del Sistema Bibliotecario de la UNAN‑Managua') },
         ], caption: `${WF_NOTE} Arrastra el control para comparar y desliza dentro de la ventana para recorrer la página.` },
         { type: 'attrs', items: [
           ['Accesos rápidos', 'Base de datos, análisis referencial, análisis documental y club de lectura.'],
@@ -413,12 +413,12 @@ const projects = [
   },
   {
     slug: 'revistas-unan', title: 'Portal de Revistas', cats: ['web', 'ux'], year: '2024',
-    kind: 'Portal académico, UNAN-Managua',
+    kind: 'Portal académico, UNAN‑Managua',
     tagline: 'Las 10 revistas académicas de la universidad en un solo lugar.',
     hook: '10 revistas académicas, cada una con su propio estilo, reunidas en una lista continua.',
     accent: '#E9B949', on: '#14202E', soft: '#FBF3DD',
-    cover: l('web-revistas', 'Portal de Revistas Académicas de la UNAN-Managua en una laptop'), fit: 'contain',
-    facts: [['Rol', 'Diseño y desarrollo web'], ['Periodo', '2024'], ['Institución', 'UNAN-Managua'], ['Tecnología', 'HTML5, CSS3, JavaScript']],
+    cover: l('web-revistas', 'Portal de Revistas Académicas de la UNAN‑Managua en una laptop'), fit: 'contain',
+    facts: [['Rol', 'Diseño y desarrollo web'], ['Periodo', '2024'], ['Institución', 'UNAN‑Managua'], ['Tecnología', 'HTML5, CSS3, JavaScript']],
     outro: {
       statement: 'Una identidad común hizo que 10 revistas se leyeran como un solo portal.',
       stats: [
@@ -581,11 +581,11 @@ const projects = [
   },
   {
     slug: 'congreso-cientifico', title: 'Congreso Científico', cats: ['marca'], year: '2023',
-    kind: 'Identidad de evento, UNAN-Managua',
+    kind: 'Identidad de evento, UNAN‑Managua',
     tagline: 'Una identidad para el congreso, de la papelería a los materiales del asistente.',
     accent: '#B71C2E', on: '#FFFFFF', soft: '#F8E7E9',
     cover: l('congreso-1', 'Carpeta, papelería y tarjetas del Congreso Científico'), fit: 'cover',
-    facts: [['Entregable', 'Logo, papelería y merchandising'], ['Institución', 'UNAN-Managua'], ['Año', '2023']],
+    facts: [['Entregable', 'Logo, papelería y merchandising'], ['Institución', 'UNAN‑Managua'], ['Año', '2023']],
     sections: [
       { id: 'aplicaciones', label: 'Aplicaciones', title: 'Un sistema para todo el evento', blocks: [
         { type: 'image', image: l('congreso-1', 'Carpeta institucional, tarjetas y papelería') },
@@ -671,7 +671,7 @@ const projects = [
         { type: 'image', image: l('catalogo-1', 'Doble página del catálogo'), bg: true },
       ] },
       { id: 'informe', label: 'Informe', title: 'Boletín Biblioteca Informa', blocks: [
-        { type: 'text', text: 'Diseño y diagramación del boletín de la Biblioteca Central de la UNAN-Managua, para fortalecer su comunicación interna y externa.' },
+        { type: 'text', text: 'Diseño y diagramación del boletín de la Biblioteca Central de la UNAN‑Managua, para fortalecer su comunicación interna y externa.' },
         { type: 'grid', cols: 2, bg: true, images: [l('informe-1', 'Portada del boletín 2024'), l('informe-2', 'Páginas interiores del boletín')] },
       ] },
     ],

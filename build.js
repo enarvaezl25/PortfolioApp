@@ -64,7 +64,7 @@ const nav = (active) => `<a class="skip" href="#contenido">Saltar al contenido</
 
 const footer = () => `<footer class="footer" id="contacto">
   <p class="eyebrow">Contacto</p>
-  <button class="footer__mail" type="button" data-copy="${site.email}" title="Copiar correo" aria-label="Hablemos: copiar el correo ${site.email}">Hablemos</button>
+  <a class="footer__mail" href="mailto:${site.email}" data-contact aria-haspopup="dialog">Hablemos</a>
   <div class="footer__row">
     <a class="footer__address" href="mailto:${site.email}">${site.email} ${arrow}</a>
     <ul class="footer__links">
@@ -80,6 +80,65 @@ const footer = () => `<footer class="footer" id="contacto">
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite" data-toast></div>`;
+
+// Formulario de contacto en un modal. Netlify detecta el formulario en el HTML publicado (data-netlify),
+// guarda cada mensaje y avisa por correo; «email» queda como Reply-to y «subject» arma el asunto.
+const MOTIVOS = [
+  ['Proyecto', 'Un proyecto', 'Cuéntame del proyecto: qué es, para quién y para cuándo lo necesitas.'],
+  ['Vacante', 'Una vacante', 'Empresa, puesto y enlace a la oferta, si lo tienes.'],
+  ['Consultoría', 'Una consultoría', '¿Qué quieres revisar o mejorar? Un producto, un flujo, un design system…'],
+  ['Otro', 'Otra cosa', 'Cuéntame en qué te puedo ayudar.'],
+];
+const contact = () => `<dialog class="contact" data-contact-dialog aria-labelledby="contact-title" aria-describedby="contact-desc">
+  <div class="contact__panel">
+    <button class="contact__close" type="button" data-contact-close aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <div class="contact__view" data-contact-form-view>
+      <p class="eyebrow">Contacto</p>
+      <h2 class="contact__title" id="contact-title" tabindex="-1">Hablemos</h2>
+      <p class="contact__desc" id="contact-desc">Cuéntame qué necesitas y te respondo a tu correo.</p>
+      <form class="contact__form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="contacto">
+        <input type="hidden" name="subject" value="Portfolio · Nuevo mensaje" data-remove-prefix>
+        <p hidden><label>No llenar este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <fieldset class="contact__field">
+          <legend class="contact__label">¿Sobre qué quieres hablar?</legend>
+          <div class="contact__chips">${MOTIVOS.map(([v, t, ph]) => `<label class="contact__chip"><input type="radio" name="motivo" value="${esc(v)}" data-placeholder="${esc(ph)}"><span>${esc(t)}</span></label>`).join('')}</div>
+        </fieldset>
+        <div class="contact__pair">
+          <div class="contact__field">
+            <label class="contact__label" for="c-nombre">Nombre</label>
+            <input class="contact__input" id="c-nombre" name="nombre" type="text" autocomplete="name" required maxlength="80" aria-describedby="c-nombre-e">
+            <p class="contact__error" id="c-nombre-e" data-msg="Escribe tu nombre."></p>
+          </div>
+          <div class="contact__field">
+            <label class="contact__label" for="c-email">Correo</label>
+            <input class="contact__input" id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="c-email-e">
+            <p class="contact__error" id="c-email-e" data-msg="Escribe un correo válido."></p>
+          </div>
+        </div>
+        <div class="contact__field">
+          <label class="contact__label" for="c-mensaje">Mensaje</label>
+          <textarea class="contact__input" id="c-mensaje" name="mensaje" rows="4" required minlength="10" maxlength="3000" placeholder="${esc(MOTIVOS[0][2])}" aria-describedby="c-mensaje-e"></textarea>
+          <p class="contact__error" id="c-mensaje-e" data-msg="Cuéntame un poco más (mínimo 10 caracteres)."></p>
+        </div>
+        <button class="contact__submit" type="submit"><span data-label>Enviar mensaje</span> ${arrow}</button>
+        <p class="contact__note">Uso tus datos solo para responderte.</p>
+      </form>
+      <p class="contact__alt">¿Prefieres el correo? <a href="mailto:${site.email}">${site.email}</a> <button type="button" data-copy="${site.email}">Copiar</button></p>
+    </div>
+    <div class="contact__view contact__done" data-contact-done hidden>
+      <span class="contact__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="contact__title" tabindex="-1" data-done-title>¡Gracias!</h2>
+      <p class="contact__desc" data-done-text>Tu mensaje llegó. Te respondo a tu correo.</p>
+      <button class="contact__submit" type="button" data-contact-close>Cerrar</button>
+    </div>
+    <div class="contact__view contact__done" data-contact-fail hidden>
+      <h2 class="contact__title" tabindex="-1">No se pudo enviar</h2>
+      <p class="contact__desc">Algo falló en la conexión. Tu mensaje sigue aquí: puedes reintentar o mandarlo desde tu correo.</p>
+      <div class="contact__actions"><a class="contact__submit" href="mailto:${site.email}" data-contact-mailto>Enviar por correo ${arrow}</a><button class="contact__ghost" type="button" data-contact-retry>Reintentar</button></div>
+    </div>
+  </div>
+</dialog>`;
 
 const page = ({ title, desc, body, accent, on, soft, active, image }) => `<!doctype html>
 <html lang="es"${active === 'home' ? ' class="is-home"' : ''}>
@@ -100,7 +159,7 @@ ${image && process.env.URL ? `<meta property="og:image" content="${esc(process.e
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wght@400..600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Open+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 ${accent ? `<style>:root{--accent:${accent};--on-accent:${on};--soft:${soft}}</style>` : ''}
 <script>document.documentElement.classList.add('js')</script>
@@ -109,6 +168,7 @@ ${accent ? `<style>:root{--accent:${accent};--on-accent:${on};--soft:${soft}}</s
 ${nav(active)}
 ${body}
 ${footer()}
+${contact()}
 <div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
   <button class="lightbox__close" type="button" aria-label="Cerrar">Cerrar</button>
   <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Imagen anterior">←</button>
@@ -187,8 +247,8 @@ const about = () => `<main id="contenido" class="about-page">
       <div class="about__text">
         <h1 class="display" data-reveal>Sobre mí</h1>
         <p class="lede" data-reveal>Ayudo a empresas a convertir ideas y procesos en productos digitales y marcas que la gente entiende, usa y recuerda.</p>
-        <p class="prose" data-reveal>Vengo de la informática educativa y enseñé diseño durante casi una década en la UNAN-Managua. Por eso me importa tanto que una interfaz se entienda como que se vea bien. Hoy soy Diseñador UX/UI en Grupo LAFISE, donde diseño interfaces móviles de productos digitales aplicando Behavior Design y apoyándome en herramientas de IA.</p>
-        <div class="intro__cta" data-reveal><a class="pill pill--dark" href="${site.cv}" target="_blank" rel="noopener">Ver CV ${arrow}</a><a class="pill" href="#contacto">Hablemos</a></div>
+        <p class="prose" data-reveal>Vengo de la informática educativa y enseñé diseño durante casi una década en la UNAN‑Managua. Por eso me importa tanto que una interfaz se entienda como que se vea bien. Hoy soy Diseñador UX/UI en Grupo LAFISE, donde diseño interfaces móviles de productos digitales aplicando Behavior Design y apoyándome en herramientas de IA.</p>
+        <div class="intro__cta" data-reveal><a class="pill pill--dark" href="${site.cv}" target="_blank" rel="noopener">Ver CV ${arrow}</a><a class="pill" href="mailto:${site.email}" data-contact aria-haspopup="dialog">Hablemos</a></div>
         <ul class="chips" data-reveal>${site.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
     </div>
@@ -235,9 +295,9 @@ const outro = (p) => {
       <h2 class="outro__statement" data-reveal>${esc(o.statement)}</h2>
       ${o.text ? `<p class="outro__text" data-reveal>${esc(o.text)}</p>` : ''}
     </div>
-    ${o.stats ? `<ul class="outro__stats">${o.stats.map((s, i) => `<li data-reveal style="--d:${i * 120}ms"><span class="outro__num" data-count="${s.n}" data-pre="${esc(s.pre || '')}" data-suf="${esc(s.suf)}">${esc(s.pre || '')}${s.n}${esc(s.suf)}</span><span class="outro__label">${esc(s.label)}</span></li>`).join('')}</ul>` : ''}
+    ${o.stats ? `<ul class="outro__stats">${o.stats.map((s, i) => `<li data-reveal style="--d:${Math.min(i, 5) * 90}ms"><span class="outro__num" data-count="${s.n}" data-pre="${esc(s.pre || '')}" data-suf="${esc(s.suf)}">${esc(s.pre || '')}${s.n}${esc(s.suf)}</span><span class="outro__label">${esc(s.label)}</span></li>`).join('')}</ul>` : ''}
     <div class="outro__lessons-head"><h3 class="eyebrow">Lecciones aprendidas</h3></div>
-    <ol class="outro__lessons">${o.lessons.map(([t, txt], i) => `<li data-reveal style="--d:${i * 140}ms"><span class="outro__ln">0${i + 1}</span><h4>${esc(t)}</h4><p>${esc(txt)}</p></li>`).join('')}</ol>
+    <ol class="outro__lessons">${o.lessons.map(([t, txt], i) => `<li data-reveal style="--d:${Math.min(i, 5) * 90}ms"><span class="outro__ln">0${i + 1}</span><h4>${esc(t)}</h4><p>${esc(txt)}</p></li>`).join('')}</ol>
   </section>`;
 };
 

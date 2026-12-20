@@ -91,10 +91,10 @@
       const end = Number(count);
       if (reduced) return;
       const t0 = performance.now();
-      const dur = 1100;
+      const dur = 1400;
       const step = (t) => {
         const k = clamp((t - t0) / dur, 0, 1);
-        const eased = 1 - Math.pow(1 - k, 3);
+        const eased = 1 - Math.pow(1 - k, 4);
         e.target.textContent = `${pre}${Math.round(end * eased)}${suf}`;
         if (k < 1) requestAnimationFrame(step);
       };
@@ -174,11 +174,134 @@
   $$('[data-copy]').forEach((el) => el.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(el.dataset.copy);
-      say(`Copiado: ${el.dataset.copy}`);
+      // dentro del modal el aviso quedaría detrás del fondo: el propio botón confirma
+      if (el.closest('dialog')) {
+        const text = el.dataset.label || (el.dataset.label = el.textContent);
+        el.textContent = 'Copiado';
+        setTimeout(() => { el.textContent = text; }, 1600);
+      } else say(`Copiado: ${el.dataset.copy}`);
     } catch {
-      say(el.dataset.copy);
+      if (!el.closest('dialog')) say(el.dataset.copy);
     }
   }));
+
+  /* Contacto: «Hablemos» abre el modal con el formulario. Netlify Forms guarda cada mensaje y avisa por correo.
+     Sin soporte de <dialog> el enlace sigue siendo un mailto. */
+  const dlg = $('[data-contact-dialog]');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const form = $('form', dlg);
+    const views = { form: $('[data-contact-form-view]', dlg), done: $('[data-contact-done]', dlg), fail: $('[data-contact-fail]', dlg) };
+    const submit = $('[type=submit]', form);
+    const label = $('[data-label]', submit);
+    const msg = form.elements.mensaje;
+    const fields = $$('.contact__input', form);
+    const mailto = $('[data-contact-mailto]', dlg);
+    const mailBase = mailto.getAttribute('href');
+    // en la vista local no hay Netlify: el servidor respondería 200 a todo, así que no se envía nada
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    let opener = null;
+    let tried = false;
+    let pressedOn = null;
+
+    const show = (name, focus = true) => {
+      Object.entries(views).forEach(([k, v]) => { v.hidden = k !== name; });
+      if (focus) $('.contact__title', views[name]).focus({ preventScroll: true });
+    };
+    const rules = {
+      nombre: (v) => v.trim().length > 0,
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+      mensaje: (v) => v.trim().length >= 10,
+    };
+    const check = (el) => {
+      const ok = rules[el.name](el.value);
+      const err = $(`#${el.id}-e`, form);
+      el.setAttribute('aria-invalid', String(!ok));
+      err.textContent = ok ? '' : err.dataset.msg;
+      return ok;
+    };
+    const clearErrors = () => fields.forEach((el) => { el.removeAttribute('aria-invalid'); $(`#${el.id}-e`, form).textContent = ''; });
+
+    const finish = () => {
+      dlg.classList.remove('is-closing');
+      dlg.close();
+      document.documentElement.classList.remove('no-scroll');
+      if (!views.done.hidden) { // mensaje enviado: la próxima vez arranca en blanco
+        form.reset();
+        msg.placeholder = $('[name=motivo]', form).dataset.placeholder;
+        clearErrors();
+        tried = false;
+        show('form', false);
+      }
+      opener && opener.focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (!dlg.open || dlg.classList.contains('is-closing')) return;
+      if (reduced) return finish();
+      dlg.classList.add('is-closing');
+      let ended = false;
+      const end = () => { if (!ended) { ended = true; finish(); } };
+      dlg.addEventListener('animationend', end, { once: true });
+      setTimeout(end, 400);
+    };
+
+    $$('[data-contact]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      opener = a;
+      if (!views.fail.hidden) show('form', false); // tras un error, vuelve al formulario con lo escrito
+      dlg.showModal();
+      document.documentElement.classList.add('no-scroll');
+      $('.contact__title', views.form.hidden ? views.done : views.form).focus({ preventScroll: true });
+    }));
+    $$('[data-contact-close]', dlg).forEach((b) => b.addEventListener('click', close));
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); // Esc
+    dlg.addEventListener('pointerdown', (e) => { pressedOn = e.target; });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg && pressedOn === dlg) close(); }); // clic en el fondo
+
+    // cada motivo sugiere qué contar en el mensaje
+    $$('[name=motivo]', form).forEach((r) => r.addEventListener('change', () => { msg.placeholder = r.dataset.placeholder; }));
+    fields.forEach((el) => el.addEventListener('input', () => { if (tried) check(el); }));
+
+    const send = async () => {
+      const nombre = form.elements.nombre.value.trim();
+      const email = form.elements.email.value.trim();
+      const motivo = (form.elements.motivo.value || 'Mensaje');
+      const subject = `Portfolio · ${motivo} · ${nombre}`;
+      form.elements.subject.value = subject;
+      submit.setAttribute('aria-busy', 'true');
+      label.textContent = 'Enviando…';
+      try {
+        if (form.elements['bot-field'].value) { /* bot: no se envía, pero no se le avisa */ }
+        else if (local) await new Promise((r) => setTimeout(r, 700));
+        else {
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(new FormData(form)).toString(),
+          });
+          if (!res.ok) throw new Error(String(res.status));
+        }
+        $('[data-done-title]', dlg).textContent = `¡Gracias, ${nombre.split(/\s+/)[0]}!`;
+        $('[data-done-text]', dlg).textContent = local
+          ? 'Vista local: el mensaje no se envió. En el sitio publicado llega a mi correo.'
+          : `Tu mensaje llegó. Te respondo a ${email}.`;
+        show('done');
+      } catch {
+        mailto.href = `${mailBase}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${msg.value.trim()}\n\n${nombre}`)}`;
+        show('fail');
+      } finally {
+        submit.removeAttribute('aria-busy');
+        label.textContent = 'Enviar mensaje';
+      }
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      tried = true;
+      const bad = fields.filter((el) => !check(el));
+      if (bad.length) return bad[0].focus();
+      send();
+    });
+    $('[data-contact-retry]', dlg).addEventListener('click', () => { show('form', false); send(); });
+  }
 
   /* Comparador wireframe ↔ diseño final: arrastrar con mouse o dedo (horizontal), flechas con teclado */
   $$('[data-compare]').forEach((box) => {
@@ -267,14 +390,19 @@
     const show = (i) => {
       at = (i + list.length) % list.length;
       const im = $('img', list[at]);
+      if (!box.hidden && !reduced) view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.25, 1, .5, 1)' });
       view.src = im.currentSrc || im.src;
       view.alt = im.alt;
       count.textContent = `${at + 1} / ${list.length}`;
     };
     const close = () => {
-      box.hidden = true;
-      document.documentElement.classList.remove('no-scroll');
-      opener && opener.focus();
+      const done = () => {
+        box.hidden = true;
+        document.documentElement.classList.remove('no-scroll');
+        opener && opener.focus();
+      };
+      if (reduced) return done();
+      box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: 'cubic-bezier(.65, 0, .35, 1)' }).finished.then(done, done);
     };
     shots.forEach((s) => s.addEventListener('click', () => {
       list = visibleShots();

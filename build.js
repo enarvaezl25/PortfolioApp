@@ -301,6 +301,13 @@ const outro = (p) => {
   </section>`;
 };
 
+// Ficha del proyecto: sin datos repetidos y con filas completas (5 en una fila, 6 en 3 + 3, 7 u 8 en filas de 4)
+const facts = (p) => {
+  const list = [['Año', p.year], ['Disciplina', catLabel(p)], ...p.facts].filter(([k], n, all) => all.findIndex(([x]) => x === k) === n);
+  const cols = list.length <= 5 ? list.length : list.length === 6 ? 3 : 4;
+  return `<dl class="facts" style="--cols:${cols}">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+};
+
 const caseBody = (p, i) => {
   const next = projects[(i + 1) % projects.length];
   const ctx = { slug: p.slug };
@@ -310,10 +317,9 @@ const caseBody = (p, i) => {
     <a class="mono case__back" href="/proyectos/">← Proyectos</a>
     <h1 class="case__title">${esc(p.title)}</h1>
     <p class="case__tag">${esc(p.tagline)}</p>
-    <ul class="tags case__tags">${[['Año', p.year], ['Disciplina', catLabel(p)], ...p.facts].map(([k, v]) => `<li><span>${esc(k)}</span> ${esc(v)}</li>`).join('')}</ul>
+    ${facts(p)}
   </section>
   <div class="case__cover case__cover--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}">${img(p.cover, { eager: true })}</div>
-  ${p.hook ? `<p class="hook" data-reveal>${esc(p.hook)}</p>` : ''}
   <div class="case__layout">
     <nav class="rail" aria-label="Secciones del proyecto" data-rail><ol>${p.sections.map((s, n) => `<li><a href="#${s.id}"><span class="mono">0${n + 1}</span>${esc(s.label)}</a></li>`).join('')}${p.outro ? `<li><a href="#conclusiones"><span class="mono">0${p.sections.length + 1}</span>Conclusiones</a></li>` : ''}</ol></nav>
     <div class="case__content">

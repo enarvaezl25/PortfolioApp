@@ -8,6 +8,8 @@ const l = (name, alt = '') => ({ src: `/img/${name}.webp`, w: local[name].w, h: 
 // Wireframes en gris trazados a partir de los diseños finales (scripts/make-wireframes.py)
 const wf = (name, w, h, alt) => ({ src: `/img/wireframes/${name}.svg`, w, h, alt });
 const WF_NOTE = 'Wireframe en baja fidelidad, trazado a partir del diseño final.';
+// Flujos de la app: wireframe de media fidelidad y diseño final con la misma composición. Arranca con la primera pantalla en wireframe
+const flow = (id, label, wfAlt, alt, caption) => ({ type: 'compare', id, pos: 35, labels: ['Wireframe', 'Diseño final'], items: [{ label, before: l(`kronos-app-${id}-wf`, wfAlt), after: l(`kronos-app-${id}`, alt) }], caption });
 
 const site = {
   name: 'Enoc Narváez',
@@ -252,7 +254,153 @@ const projects = [
     ],
   },
   {
-    slug: 'best-brand-pacas', title: 'Best Brand Pacas', cats: ['ux', 'web'], year: '2025', featured: true, chip: '+15 % conversiones',
+    slug: 'kronoswork', title: 'KronosWork', cats: ['ux', 'web'], year: '2025', featured: true, chip: 'Lead UI',
+    kind: 'Plataforma de Recursos Humanos',
+    tagline: 'Fichar, pedir un permiso o revisar la nómina desde una misma plataforma, con un sitio que la explica y una app para usarla cada día.',
+    accent: '#1A3584', on: '#FFFFFF', soft: '#E3EAFF',
+    cover: l('kronos-cover', 'Portada del sitio de KronosWork en una laptop y pantalla de inicio de la app en un celular'), fit: 'cover',
+    facts: [['Cliente', 'KronosWork, España'], ['Sector', 'Recursos Humanos'], ['Rol', 'Lead UI Designer'], ['Equipo', 'Con producto y desarrollo'], ['Alcance', 'Sitio web, panel y app móvil'], ['Herramientas', 'Figma']],
+    outro: {
+      statement: 'Lo que se hace todos los días tiene que sentirse fácil.',
+      text: 'KronosWork quedó con una sola identidad para el sitio, el panel y la app: el sitio explica qué resuelve cada módulo y la app deja a mano lo que una persona necesita durante su jornada.',
+      stats: [
+        { n: 12, suf: '', label: 'Páginas diseñadas para el sitio' },
+        { n: 31, suf: '', label: 'Pantallas y estados de la app móvil' },
+        { n: 5, suf: '', label: 'Flujos: fichajes, ausencias, nóminas, incidencias y notificaciones' },
+      ],
+      lessons: [
+        ['Un estado, un color', 'Usar siempre el mismo color para el mismo estado permite entender la pantalla antes de leerla.'],
+        ['Los estados vacíos también guían', 'Una pantalla sin datos puede explicar cuál es el primer paso, como empezar a fichar.'],
+        ['Diseñar con desarrollo', 'Revisar juntos las microinteracciones ayudó a definir estados y avisos posibles de construir.'],
+      ],
+    },
+    sections: [
+      { id: 'contexto', label: 'Contexto', title: 'Toda la jornada laboral en un solo lugar', blocks: [
+        { type: 'lede', text: 'KronosWork es una plataforma web de Recursos Humanos. Combina un sitio corporativo con un sistema por suscripción de módulos: control horario, ausencias, turnos, nóminas y documentación. La misma identidad tenía que servir para presentar el producto y para usarlo todos los días.' },
+        { type: 'quote', text: '¿Cómo lograr que fichar, pedir un permiso y revisar la nómina se sientan igual de simples?' },
+        { type: 'cols', items: [
+          { title: 'Mi parte: diseño UI', list: ['Wireframes de baja y alta fidelidad', 'Interfaz visual del sitio y de la plataforma', 'Prototipos interactivos y microinteracciones', 'Diseño y rediseño de los módulos clave'] },
+          { title: 'En equipo', list: ['Feedback del equipo de producto en cada iteración', 'Reuniones constantes con desarrollo', 'Validación de decisiones y ajustes antes de implementar'] },
+        ] },
+      ] },
+      { id: 'sitio', label: 'Sitio web', title: 'Primero el beneficio, después los módulos', blocks: [
+        { type: 'text', text: 'La portada abre con una promesa corta y el producto a la vista. Después baja por las funciones, la demostración, los tres pasos para empezar y la integración con otras herramientas.' },
+        { type: 'compare', id: 'portada', labels: ['Wireframe', 'Diseño final'], items: [
+          { label: 'Portada', before: { src: '/img/wireframes/kronos-home.svg', w: 1920, h: 9646, alt: 'Wireframe de la portada de KronosWork' }, after: l('kronos-home', 'Portada completa de KronosWork: mensaje principal, funciones, demostración, tres pasos, integraciones y accesos por área') },
+        ], caption: `${WF_NOTE} Arrastra el control para comparar y desliza para recorrer la página. Las cifras son contenido de KronosWork.` },
+        { type: 'grid', cols: 2, images: [
+          l('kronos-detalle-pasos', 'Sección con tres pasos para empezar: cargar el equipo, activar módulos y automatizar procesos'),
+          l('kronos-detalle-integraciones', 'Diagrama de la integración de KronosWork con otras herramientas de trabajo'),
+        ], caption: 'Dos secciones de la portada: cómo empezar y cómo se conecta con otras herramientas.' },
+        { type: 'text', text: 'Las páginas interiores profundizan en un tema cada una y terminan siempre en la misma acción: pedir una demo.' },
+        { type: 'browsers', items: [
+          { label: 'Por qué KronosWork', url: 'KronosWork · Por qué KronosWork', image: l('kronos-por-que', 'Página Por qué KronosWork con las razones para elegir la plataforma') },
+          { label: 'Sector oficinas', url: 'KronosWork · Sector oficinas', image: l('kronos-oficinas', 'Página del sector oficinas con las funciones clave para ese tipo de empresa') },
+        ], caption: 'Desliza dentro de cada ventana para recorrerlas. Las cifras son contenido de KronosWork.' },
+      ] },
+      { id: 'app', label: 'App móvil', title: 'Fichar en un toque', blocks: [
+        { type: 'text', text: 'Los wireframes dejan ver la estructura sin color: qué va primero, qué se puede tocar y qué responde la app. En el diseño final, el color marca el estado de cada cosa.' },
+        { type: 'text', text: 'El botón de la jornada es lo primero que se ve. Al tocarlo pasa de azul a coral y muestra el tiempo trabajado; desde ahí se puede pausar o terminar la sesión, con un aviso claro de lo que se notifica.' },
+        flow('fichar', 'Fichar', 'Wireframes de media fidelidad de fichar: comenzar la jornada, jornada activa y pausa', 'Tres pantallas de la app: botón para comenzar la jornada, jornada activa con cronómetro y aviso para pausar o terminar', 'Antes de empezar, jornada activa y pausa. Wireframes de media fidelidad, trazados a partir del diseño final; arrastra el control para comparar.'),
+        { type: 'text', text: 'Pedir una ausencia toma tres pasos: elegir el tipo, completar la fecha y el motivo, y recibir la confirmación. El flujo de incidencias repite la misma lógica.' },
+        flow('ausencia', 'Solicitar una ausencia', 'Wireframes de media fidelidad para solicitar una ausencia', 'Flujo para solicitar una ausencia: elegir el tipo, indicar fecha y motivo, y confirmación de envío', 'Solicitar una ausencia, de la elección a la confirmación.'),
+        { type: 'text', text: 'La nómina, las incidencias y las notificaciones comparten las mismas tarjetas, para que el estado de cada solicitud se reconozca de un vistazo.' },
+        flow('consulta', 'Nómina, incidencias y notificaciones', 'Wireframes de media fidelidad de nómina, incidencias y notificaciones', 'Detalle de una nómina, lista de incidencias y notificaciones de la app', 'Detalle de nómina, incidencias y notificaciones, con datos de ejemplo.'),
+      ] },
+      { id: 'interfaz', label: 'Interfaz', title: 'El color dice qué está pasando', blocks: [
+        { type: 'cols', items: [
+          { title: 'Estados que se reconocen', body: 'El turquesa inicia y confirma, el coral acompaña lo que está en curso o por enviar, y el rojo queda solo para lo rechazado.' },
+          { title: 'Una microinteracción con sentido', body: 'El aro del cronómetro está pensado para girar mientras la jornada está activa, así se nota que el tiempo corre.' },
+        ] },
+        { type: 'palette', hint: 'Toca un color para copiar su valor', colors: [['Primary Blue', '#1A3584'], ['Accent', '#0ABCC9'], ['Coral', '#FF8955'], ['Off Blue', '#93AEFF']] },
+      ] },
+      { id: 'plataforma', label: 'Plataforma', title: 'La misma jornada, en pantalla grande', blocks: [
+        { type: 'text', text: 'El panel de escritorio conserva el botón de la jornada y suma lo que conviene ver en conjunto: el equipo en tiempo real, las próximas ausencias y los accesos a cada módulo.' },
+        { type: 'tabs', id: 'plataforma', tabs: [
+          ['Panel del empleado', l('kronos-panel', 'Panel de escritorio con botón para comenzar la jornada, empleados en tiempo real, ausencias futuras y accesos rápidos')],
+          ['Exploración en oscuro', l('kronos-panel-oscuro', 'Exploración previa del panel con navegación oscura, tabla de ausencias y línea de tiempo de la jornada')],
+        ] },
+      ] },
+    ],
+  },
+  {
+    slug: 'exum', title: 'EXUM', cats: ['web', 'ux'], year: '2025', featured: true, chip: 'Lead UI',
+    kind: 'Sitio web y plataforma para restaurantes',
+    tagline: 'Un sitio que explica una plataforma completa para restaurantes: portada, dos landings y una página por módulo.',
+    accent: '#0F6D74', on: '#FFFFFF', soft: '#EAF5F6',
+    cover: l('exum-cover', 'Portada del sitio de EXUM en una laptop, con el mensaje “Tu restaurante, en piloto automático”'), fit: 'cover',
+    facts: [['Cliente', 'EXUM, España'], ['Sector', 'Hostelería y restauración'], ['Rol', 'Lead UI Designer'], ['Equipo', 'Con dirección, producto y desarrollo'], ['Alcance', 'Sitio web y pantallas de la plataforma'], ['Herramientas', 'Figma']],
+    outro: {
+      statement: 'Un producto con muchas funciones se entiende mejor una pantalla a la vez.',
+      text: 'EXUM quedó con un sitio que va de lo general a lo específico: una portada con el beneficio principal, landings para profundizar y una página propia para cada módulo, con la misma identidad que la plataforma.',
+      stats: [
+        { n: 7, suf: '', label: 'Páginas del sitio diseñadas en alta fidelidad' },
+        { n: 4, suf: '', label: 'Módulos explicados con una misma plantilla' },
+        { n: 7, suf: '', label: 'Estilos de carta digital para que cada restaurante elija el suyo' },
+      ],
+      lessons: [
+        ['Mostrar antes que describir', 'Un fragmento de la interfaz junto a cada beneficio explica más rápido que un párrafo largo.'],
+        ['Una plantilla también guía', 'Repetir la misma estructura en los cuatro módulos permite compararlos sin volver a aprender cada página.'],
+        ['El feedback afina la interfaz', 'Iterar con producto y desarrollo ayudó a que lo diseñado fuera claro para el usuario y posible de construir.'],
+      ],
+    },
+    sections: [
+      { id: 'contexto', label: 'Contexto', title: 'Muchas funciones y poco tiempo para explicarlas', blocks: [
+        { type: 'lede', text: 'EXUM es una plataforma web para restaurantes. Reúne en un solo entorno las cartas digitales, los productos y sus precios, las compras a proveedores y la información del negocio. El sitio tenía que explicar todo eso con claridad y llevar a cada visitante a pedir una demo.' },
+        { type: 'quote', text: '¿Cómo mostrar todo lo que hace la plataforma sin que el sitio se sienta tan complejo como el trabajo que resuelve?' },
+        { type: 'cols', items: [
+          { title: 'Mi parte: diseño UI', list: ['Wireframes de baja y alta fidelidad', 'Interfaz visual de las páginas del sitio', 'Prototipos interactivos y microinteracciones', 'Pantallas de la plataforma de gestión'] },
+          { title: 'En equipo', list: ['Trabajo conjunto con dirección, producto y desarrollo', 'Sesiones de feedback e iteraciones continuas', 'Validaciones de diseño antes de pasar a desarrollo'] },
+        ] },
+      ] },
+      { id: 'sitio', label: 'Sitio web', title: 'De lo general a lo específico', blocks: [
+        { type: 'text', text: 'La portada abre con el beneficio principal y baja por funciones, problemas frecuentes, testimonios e integraciones, siempre con una llamada a la acción cerca.' },
+        { type: 'compare', id: 'portada', labels: ['Wireframe', 'Diseño final'], items: [
+          { label: 'Portada', before: wf('exum-home', 1920, 15479, 'Wireframe de la portada de EXUM'), after: l('exum-home', 'Portada completa de EXUM: mensaje principal, funciones, problemas frecuentes, testimonios, integraciones y oferta') },
+        ], caption: `${WF_NOTE} Arrastra el control para comparar y desliza para recorrer la página.` },
+        { type: 'text', text: 'Dos landings profundizan en un tema cada una: qué hace la inteligencia artificial por el restaurante, y qué incluye cada módulo, con sus planes.' },
+        { type: 'image', image: l('exum-mockup-landings', 'Landings de inteligencia artificial y de funcionalidades de EXUM en dos ventanas superpuestas'), caption: 'Landing de IA y landing de Funcionalidades.' },
+        { type: 'browsers', items: [
+          { label: 'Landing IA', url: 'EXUM · IA', image: l('exum-ia', 'Landing de IA completa: mensaje principal, control de stock, cómo funciona y ventajas') },
+          { label: 'Landing Funcionalidades', url: 'EXUM · Funcionalidades', image: l('exum-funcionalidades', 'Landing de Funcionalidades completa: los cuatro módulos, razones para elegir EXUM y planes') },
+        ], caption: 'Desliza dentro de cada ventana para recorrerlas. Las cifras y los testimonios son contenido de EXUM.' },
+      ] },
+      { id: 'modulos', label: 'Módulos', title: 'Cuatro módulos, una misma plantilla', blocks: [
+        { type: 'text', text: 'Oficina, Cocina, Sala y Marketing tienen su propia página. Las cuatro siguen el mismo orden: qué ventajas aporta, qué incluye, una llamada a la acción y el acceso a los demás módulos.' },
+        { type: 'browsers', items: [
+          { label: 'Oficina', url: 'EXUM · Módulo de Oficina', image: l('exum-oficina', 'Página del módulo de Oficina de EXUM') },
+          { label: 'Cocina', url: 'EXUM · Módulo de Cocina', image: l('exum-cocina', 'Página del módulo de Cocina de EXUM') },
+          { label: 'Sala', url: 'EXUM · Módulo de Sala', image: l('exum-sala', 'Página del módulo de Sala de EXUM') },
+          { label: 'Marketing', url: 'EXUM · Módulo de Marketing', image: l('exum-marketing', 'Página del módulo de Marketing de EXUM') },
+        ] },
+      ] },
+      { id: 'interfaz', label: 'Interfaz', title: 'Cada beneficio se ve, no solo se lee', blocks: [
+        { type: 'cols', items: [
+          { title: 'Tarjetas con la interfaz', body: 'Cada función se presenta con un titular corto y un fragmento de la pantalla que la resuelve.' },
+          { title: 'El color marca el momento', body: 'El naranja sobre fondo oscuro aparece solo cuando se habla del problema; el verde de EXUM señala la solución y la acción.' },
+        ] },
+        { type: 'grid', cols: 2, images: [
+          l('exum-detalle-tarjetas', 'Tarjetas de la portada con fragmentos de la app: fidelización, reseñas y pedidos'),
+          l('exum-detalle-alertas', 'Sección oscura con tres problemas frecuentes de un restaurante en tarjetas con borde naranja'),
+        ], caption: 'Dos momentos de la portada: las funciones y los problemas que resuelven.' },
+        { type: 'text', text: 'Para explicar la reposición con IA usé un diagrama: el sistema detecta que falta un producto, avisa y prepara el pedido al proveedor.' },
+        { type: 'image', image: l('exum-detalle-ia', 'Diagrama del control de stock con IA: detección automática, notificación al usuario y pedido al proveedor favorito'), caption: 'El flujo de reposición, de la alerta de stock al pedido.' },
+        { type: 'palette', hint: 'Toca un color para copiar su valor', colors: [['Green EXUM', '#55E2CB'], ['Dark Green', '#168088'], ['Verde profundo', '#072720'], ['Fondo claro', '#EAF5F6']] },
+      ] },
+      { id: 'plataforma', label: 'Plataforma', title: 'Del sitio al producto', blocks: [
+        { type: 'text', text: 'También diseñé pantallas de la plataforma de gestión que presenta el sitio. Comparten una misma estructura: navegación lateral oscura, contenido sobre una superficie clara y el verde de EXUM para la acción principal.' },
+        { type: 'tabs', id: 'plataforma', tabs: [
+          ['Carta digital', l('exum-app-carta', 'Gestión de la carta: elección del estilo visual con vista previa y acceso al código QR')],
+          ['Fidelización', l('exum-app-fidelizacion', 'Panel de fidelización con usuarios, puntos, premios y clientes')],
+          ['Mercado', l('exum-app-mercado', 'Mercado de proveedores con filtros por categoría, precio y disponibilidad')],
+          ['Integraciones', l('exum-app-integraciones', 'Integraciones disponibles con otras herramientas y su estado')],
+        ] },
+        { type: 'text', text: 'Es una muestra de los módulos. Los datos son de ejemplo y las marcas de otros restaurantes están difuminadas.' },
+      ] },
+    ],
+  },
+  {
+    slug: 'best-brand-pacas', title: 'Best Brand Pacas', cats: ['ux', 'web'], year: '2025', chip: '+15 % conversiones',
     kind: 'E-commerce y rebranding',
     tagline: 'Una tienda en línea clara para explorar productos y comprar sin fricción.',
     accent: '#1A3CB8', on: '#FFFFFF', soft: '#E6EBFA',
@@ -306,7 +454,7 @@ const projects = [
     ],
   },
   {
-    slug: 'incodegsa', title: 'INCODEGSA', cats: ['ux', 'web'], year: '2025', featured: true, chip: '8 semanas',
+    slug: 'incodegsa', title: 'INCODEGSA', cats: ['ux', 'web'], year: '2025', chip: '8 semanas',
     kind: 'Sitio inmobiliario con dashboard',
     tagline: 'Un sitio que le sirve al cliente que busca y al agente que publica.',
     accent: '#10131C', on: '#FFFFFF', soft: '#FBE9E7',

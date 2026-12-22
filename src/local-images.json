@@ -393,5 +393,155 @@
 "w": 1220,
 "h": 814,
 "alpha": false
+},
+"exum-cover": {
+"w": 1600,
+"h": 1040,
+"alpha": false
+},
+"exum-mockup-landings": {
+"w": 1600,
+"h": 1040,
+"alpha": false
+},
+"exum-home": {
+"w": 1000,
+"h": 8062,
+"alpha": false
+},
+"exum-ia": {
+"w": 900,
+"h": 7166,
+"alpha": false
+},
+"exum-funcionalidades": {
+"w": 900,
+"h": 3708,
+"alpha": false
+},
+"exum-oficina": {
+"w": 900,
+"h": 4722,
+"alpha": false
+},
+"exum-cocina": {
+"w": 900,
+"h": 4188,
+"alpha": false
+},
+"exum-sala": {
+"w": 900,
+"h": 4188,
+"alpha": false
+},
+"exum-marketing": {
+"w": 900,
+"h": 4043,
+"alpha": false
+},
+"exum-detalle-tarjetas": {
+"w": 1400,
+"h": 1138,
+"alpha": false
+},
+"exum-detalle-alertas": {
+"w": 1400,
+"h": 1138,
+"alpha": false
+},
+"exum-detalle-ia": {
+"w": 1600,
+"h": 900,
+"alpha": false
+},
+"exum-app-carta": {
+"w": 1600,
+"h": 971,
+"alpha": false
+},
+"exum-app-fidelizacion": {
+"w": 1600,
+"h": 971,
+"alpha": false
+},
+"exum-app-mercado": {
+"w": 1600,
+"h": 971,
+"alpha": false
+},
+"exum-app-integraciones": {
+"w": 1600,
+"h": 971,
+"alpha": false
+},
+"kronos-cover": {
+"w": 1600,
+"h": 1040,
+"alpha": false
+},
+"kronos-detalle-integraciones": {
+"w": 1400,
+"h": 933,
+"alpha": false
+},
+"kronos-detalle-pasos": {
+"w": 1400,
+"h": 933,
+"alpha": false
+},
+"kronos-home": {
+"w": 1000,
+"h": 5024,
+"alpha": false
+},
+"kronos-oficinas": {
+"w": 900,
+"h": 2707,
+"alpha": false
+},
+"kronos-panel": {
+"w": 1600,
+"h": 1000,
+"alpha": false
+},
+"kronos-panel-oscuro": {
+"w": 1440,
+"h": 900,
+"alpha": false
+},
+"kronos-por-que": {
+"w": 900,
+"h": 2658,
+"alpha": false
+},
+"kronos-app-fichar": {
+"w": 1600,
+"h": 1000,
+"alpha": false
+},
+"kronos-app-fichar-wf": {
+"w": 1600,
+"h": 1000,
+"alpha": false
+},
+"kronos-app-ausencia": {
+"w": 1600,
+"h": 1000,
+"alpha": false
+},
+"kronos-app-ausencia-wf": {
+"w": 1600,
+"h": 1000,
+"alpha": false
+},
+"kronos-app-consulta": {
+"w": 1600,
+"h": 1000,
+"alpha": false
+},
+"kronos-app-consulta-wf": {
+"w": 1600,
+"h": 1000,
+"alpha": false
 }
 }

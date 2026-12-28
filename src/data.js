@@ -23,7 +23,7 @@ const site = {
   // Presentación comercial de la portada y lo que hace hoy, al estilo de la referencia
   pitch: 'Diseñador SSr UX/UI | Diseñador gráfico que transforma procesos complejos en productos digitales claros y fáciles de usar, que conectan con las personas y mueven los resultados del negocio.',
   now: [
-    { text: 'Diseñador de producto / AI Engineer', at: 'Grupo LAFISE' },
+    { text: 'Diseñador Semi Senior UX/UI', at: 'Grupo LAFISE' },
   ],
   // Cloudflare Web Analytics: el token es público, va visible en cada página
   analyticsToken: '4c850b0926734289b17713874fc85c66',

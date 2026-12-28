@@ -67,11 +67,22 @@ a:hover > .arrow { transform: translate(2px, -2px); }
 .nav.is-scrolled { border-bottom-color: var(--line); }
 .nav__logo { display: flex; align-items: center; gap: 10px; flex: none; font: 600 16px/1 var(--display); color: var(--brand); }
 .nav__logo svg { width: 32px; height: auto; }
-.nav nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 32px); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.nav nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 32px); margin-left: auto; font-size: 15px; font-weight: 500; white-space: nowrap; }
 .nav nav a:not(.nav__cta) { position: relative; padding: 8px 0; }
 .nav nav a:not(.nav__cta)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 1.5px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform var(--t-base) var(--ease); }
 .nav nav a:not(.nav__cta):hover::after, .nav nav a[aria-current]::after { transform: scaleX(1); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Switch de idioma: el botón oscuro marca el idioma actual */
+.lang { flex: none; margin-left: clamp(4px, 1.2vw, 16px); padding: 6px 0; border-radius: 99px; -webkit-tap-highlight-color: transparent; }
+.lang__track { position: relative; display: grid; grid-template-columns: 36px 36px; padding: 3px; border-radius: 99px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); font: 600 13px/26px var(--body); text-align: center; transition: box-shadow var(--t-fast); }
+.lang__track::before { content: ''; position: absolute; top: 3px; left: 3px; width: 36px; height: 26px; border-radius: 99px; background: var(--ink); transition: transform var(--t-fast) var(--ease-in-out); }
+.lang__track span { position: relative; color: var(--ink-2); transition: color var(--t-fast); }
+.lang--es .lang__track span:first-child, .lang--en .lang__track span:last-child { color: #fff; }
+.lang--en .lang__track::before, .lang--es.is-switching .lang__track::before { transform: translateX(36px); }
+.lang--en.is-switching .lang__track::before { transform: none; }
+.lang--es.is-switching .lang__track span:first-child, .lang--en.is-switching .lang__track span:last-child { color: var(--ink-2); }
+.lang--es.is-switching .lang__track span:last-child, .lang--en.is-switching .lang__track span:first-child { color: #fff; }
+.lang:hover .lang__track { box-shadow: inset 0 0 0 1px var(--ink-2); }
 .nav__toggle { display: none; place-content: center; gap: 6px; width: 44px; height: 44px; margin-right: -10px; }
 .nav__toggle span:not(.sr) { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: transform var(--t-base) var(--ease-in-out); }
 .menu-open .nav__toggle span:first-child { transform: translateY(4px) rotate(45deg); }
@@ -214,6 +225,7 @@ a:hover > .arrow { transform: translate(2px, -2px); }
 .footer .eyebrow { color: rgb(255 255 255 / .72); }
 .footer__mail { display: block; width: 100%; text-align: left; margin: 12px 0 clamp(24px, 3vw, 44px); font: 600 min(18.4vw, 30svh)/1 var(--body); letter-spacing: -.045em; transition: color var(--t-fast); }
 .footer__mail:hover { color: var(--orange); }
+:lang(en) .footer__mail { letter-spacing: -.025em; }
 .footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; padding-block: 18px; border-top: 1px solid rgb(255 255 255 / .25); font: 600 clamp(17px, 1.8vw, 25px)/1.25 var(--body); letter-spacing: -.01em; }
 .footer__address { overflow-wrap: anywhere; }
 .footer__links { display: flex; gap: 24px; }
@@ -464,7 +476,8 @@ textarea.contact__input { min-height: 116px; resize: vertical; }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .nav__logo span { display: none; }
-  .nav__toggle { display: grid; }
+  .nav__toggle { display: grid; order: 2; }
+  .lang { order: 1; margin-left: auto; }
   /* el encabezado tiene backdrop-filter, así que el menú se posiciona respecto a él */
   .nav nav { position: absolute; top: 100%; left: 0; right: 0; height: calc(100svh - var(--nav-h)); flex-direction: column; align-items: flex-start; gap: 6px; padding: 28px var(--gutter); background: var(--paper); font: 600 clamp(28px, 8vw, 36px)/1.2 var(--body); letter-spacing: -.015em; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity var(--t-fast), transform var(--t-base) var(--ease), visibility 0s var(--t-base); }
   .menu-open .nav nav { opacity: 1; visibility: visible; transform: none; transition: opacity var(--t-base) var(--ease-soft), transform var(--t-base) var(--ease); }

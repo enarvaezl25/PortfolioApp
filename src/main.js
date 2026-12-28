@@ -5,8 +5,33 @@
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+  /* Textos que se escriben desde aquí, en el idioma de la página */
+  const english = document.documentElement.lang === 'en';
+  const T = english ? {
+    locale: 'en-US', copied: 'Copied', message: 'Message', sending: 'Sending…', send: 'Send message',
+    thanks: (n) => `Thank you, ${n}!`,
+    done: (e) => `Your message got through. I’ll reply to ${e}.`,
+    local: 'Local preview: the message was not sent. On the live site it reaches my inbox.',
+  } : {
+    locale: 'es-NI', copied: 'Copiado', message: 'Mensaje', sending: 'Enviando…', send: 'Enviar mensaje',
+    thanks: (n) => `¡Gracias, ${n}!`,
+    done: (e) => `Tu mensaje llegó. Te respondo a ${e}.`,
+    local: 'Vista local: el mensaje no se envió. En el sitio publicado llega a mi correo.',
+  };
+
+  /* Switch de idioma: desliza el botón y abre la misma página en el otro idioma, en la misma sección del caso */
+  $$('[data-lang-link]').forEach((a) => a.addEventListener('click', (e) => {
+    const here = $$('[data-chapter]').filter((c) => c.getBoundingClientRect().top < innerHeight * 0.5).pop();
+    a.hash = here ? here.id : '';
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    a.classList.add('is-switching');
+    setTimeout(() => { location.href = a.href; }, 260);
+  }));
+  addEventListener('pageshow', () => $$('.lang.is-switching').forEach((a) => a.classList.remove('is-switching')));
+
   /* Hora local de Managua */
-  const clockFmt = new Intl.DateTimeFormat('es-NI', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Managua' });
+  const clockFmt = new Intl.DateTimeFormat(T.locale, { hour: '2-digit', minute: '2-digit', timeZone: 'America/Managua' });
   const tick = () => $$('[data-clock]').forEach((el) => { el.textContent = clockFmt.format(new Date()); });
   tick();
   setInterval(tick, 20000);
@@ -177,15 +202,15 @@
       // dentro del modal el aviso quedaría detrás del fondo: el propio botón confirma
       if (el.closest('dialog')) {
         const text = el.dataset.label || (el.dataset.label = el.textContent);
-        el.textContent = 'Copiado';
+        el.textContent = T.copied;
         setTimeout(() => { el.textContent = text; }, 1600);
-      } else say(`Copiado: ${el.dataset.copy}`);
+      } else say(`${T.copied}: ${el.dataset.copy}`);
     } catch {
       if (!el.closest('dialog')) say(el.dataset.copy);
     }
   }));
 
-  /* Contacto: «Hablemos» abre el modal con el formulario. Netlify Forms guarda cada mensaje y avisa por correo.
+  /* Contacto: "Hablemos" abre el modal con el formulario. Netlify Forms guarda cada mensaje y avisa por correo.
      Sin soporte de <dialog> el enlace sigue siendo un mailto. */
   const dlg = $('[data-contact-dialog]');
   if (dlg && typeof dlg.showModal === 'function') {
@@ -264,11 +289,11 @@
     const send = async () => {
       const nombre = form.elements.nombre.value.trim();
       const email = form.elements.email.value.trim();
-      const motivo = (form.elements.motivo.value || 'Mensaje');
-      const subject = `Portfolio · ${motivo} · ${nombre}`;
+      const motivo = (form.elements.motivo.value || T.message);
+      const subject = `Portfolio${english ? ' (inglés)' : ''} · ${motivo} · ${nombre}`;
       form.elements.subject.value = subject;
       submit.setAttribute('aria-busy', 'true');
-      label.textContent = 'Enviando…';
+      label.textContent = T.sending;
       try {
         if (form.elements['bot-field'].value) { /* bot: no se envía, pero no se le avisa */ }
         else if (local) await new Promise((r) => setTimeout(r, 700));
@@ -280,17 +305,15 @@
           });
           if (!res.ok) throw new Error(String(res.status));
         }
-        $('[data-done-title]', dlg).textContent = `¡Gracias, ${nombre.split(/\s+/)[0]}!`;
-        $('[data-done-text]', dlg).textContent = local
-          ? 'Vista local: el mensaje no se envió. En el sitio publicado llega a mi correo.'
-          : `Tu mensaje llegó. Te respondo a ${email}.`;
+        $('[data-done-title]', dlg).textContent = T.thanks(nombre.split(/\s+/)[0]);
+        $('[data-done-text]', dlg).textContent = local ? T.local : T.done(email);
         show('done');
       } catch {
         mailto.href = `${mailBase}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${msg.value.trim()}\n\n${nombre}`)}`;
         show('fail');
       } finally {
         submit.removeAttribute('aria-busy');
-        label.textContent = 'Enviar mensaje';
+        label.textContent = T.send;
       }
     };
     form.addEventListener('submit', (e) => {

@@ -20,6 +20,7 @@ const site = {
   behance: 'https://www.behance.net/israelnarvaez',
   linkedin: 'https://www.linkedin.com/in/enarvaezl',
   cv: '/cv/Enoc-Narvaez-CV.pdf',
+  cvEn: '/cv/Enoc-Narvaez-CV-EN.pdf', // se usa en la versión en inglés cuando el archivo exista en public/cv
   // Presentación comercial de la portada y lo que hace hoy, al estilo de la referencia
   pitch: 'Diseñador SSr UX/UI | Diseñador gráfico que transforma procesos complejos en productos digitales claros y fáciles de usar, que conectan con las personas y mueven los resultados del negocio.',
   // Texto corto que las apps ponen debajo de la imagen al compartir el sitio
@@ -552,7 +553,7 @@ const projects = [
           ['Biblioteca en números', 'Sedes, préstamos, visitas y descargas de revistas y del repositorio.'],
           ['Publicaciones', 'Reglamentos, políticas del repositorio y boletín informativo para descargar.'],
         ] },
-        { type: 'image', image: l('biblioteca-mockup', 'Portada de la biblioteca en una laptop y la sección Biblioteca en números en una ventana del navegador'), caption: 'La portada y la sección «Biblioteca en números», con las cifras del sistema bibliotecario.' },
+        { type: 'image', image: l('biblioteca-mockup', 'Portada de la biblioteca en una laptop y la sección Biblioteca en números en una ventana del navegador'), caption: 'La portada y la sección “Biblioteca en números”, con las cifras del sistema bibliotecario.' },
       ] },
     ],
   },

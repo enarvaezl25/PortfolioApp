@@ -1,8 +1,40 @@
 // Genera el sitio estático en dist/. Uso: node build.js
 const fs = require('fs');
 const path = require('path');
-const { site, projects, CATS } = require('./src/data');
+const data = require('./src/data');
+const { en, same } = require('./src/en');
 const logo = require('./src/logo.json');
+
+// Idiomas: el español vive en la raíz y el inglés en /en/. Todo se escribe en español (data.js y este archivo)
+// y src/en.js tiene su versión en inglés; tx() traduce un texto y localize() todo el contenido de data.js.
+const LANGS = {
+  es: { home: '/', projects: '/proyectos/', about: '/sobre-mi/', locale: 'es_LA' },
+  en: { home: '/en/', projects: '/en/projects/', about: '/en/about/', locale: 'en_US' },
+};
+// Direcciones en inglés de los proyectos cuyo nombre está en español
+const EN_SLUGS = { 'biblioteca-unan': 'unan-library', 'revistas-unan': 'unan-journals', 'sitios-corporativos': 'corporate-websites', 'congreso-cientifico': 'scientific-congress' };
+const NOT_TEXT = new Set(['src', 'slug', 'id', 'type', 'fit', 'cats', 'accent', 'on', 'soft', 'coverBg', 'email', 'behance', 'linkedin', 'cv', 'cvEn', 'analyticsToken', 'pre', 'suf']);
+const missing = new Set();
+let lang = 'es';
+let { site, projects, CATS } = data;
+const tx = (s) => {
+  if (lang === 'es' || !s) return s;
+  if (en[s] !== undefined) return en[s];
+  if (!same.has(s) && /\p{L}/u.test(s) && !/^(#[0-9a-f]{3,8}|[\w-]+(\.[\w-]+)+(\/\S*)?)$/i.test(s)) missing.add(s);
+  return s;
+};
+const localize = (v, k) => {
+  if (typeof v === 'string') return NOT_TEXT.has(k) ? v : tx(v);
+  if (Array.isArray(v)) return v.map((x) => localize(x, k));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([key, x]) => [key, localize(x, key)]));
+  return v;
+};
+const useLang = (l) => { lang = l; site = localize(data.site); projects = localize(data.projects); CATS = localize(data.CATS); };
+const to = () => LANGS[lang];
+const casePath = (slug, l = lang) => `${LANGS[l].projects}${(l === 'en' && EN_SLUGS[slug]) || slug}/`;
+// Mientras no exista el CV en inglés, la versión en inglés avisa que el PDF está en español
+const hasCvEn = !!data.site.cvEn && fs.existsSync(path.join(__dirname, 'public', data.site.cvEn));
+const cv = () => (lang === 'en' && hasCvEn ? { href: site.cvEn, note: '' } : { href: site.cv, note: lang === 'en' ? ' (Spanish)' : '' });
 
 const DIST = path.join(__dirname, 'dist');
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -15,7 +47,7 @@ const img = (im, { cls = '', eager = false, sizes = '100vw', zoom = false } = {}
 
 const statBlock = (s) => `<div class="stat"><div class="stat__n" data-count="${s.n}" data-pre="${esc(s.pre || '')}" data-suf="${esc(s.suf)}">${esc(s.pre || '')}${s.n}${esc(s.suf)}</div><p>${esc(s.label)}</p></div>`;
 
-const fig = (im, opts = {}) => `<button class="shot${opts.bg ? ' shot--bg' : ''}" type="button" aria-label="Ampliar: ${esc(im.alt)}">${img(im, { zoom: true, sizes: opts.sizes || '(max-width: 900px) 100vw, 70vw' })}</button>`;
+const fig = (im, opts = {}) => `<button class="shot${opts.bg ? ' shot--bg' : ''}" type="button" aria-label="${tx('Ampliar: ')}${esc(im.alt)}">${img(im, { zoom: true, sizes: opts.sizes || '(max-width: 900px) 100vw, 70vw' })}</button>`;
 
 const blocks = {
   lede: (b) => `<p class="lede" data-reveal>${esc(b.text)}</p>`,
@@ -23,15 +55,15 @@ const blocks = {
   quote: (b) => `<blockquote class="quote" data-reveal>${esc(b.text)}</blockquote>`,
   cols: (b) => `<div class="cols">${b.items.map((c) => `<div class="col" data-reveal><h3>${esc(c.title)}</h3>${c.body ? `<p>${esc(c.body)}</p>` : ''}${c.list ? `<ul>${c.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`,
   stats: (b) => `<div class="stats" data-reveal>${b.items.map(statBlock).join('')}${b.note ? `<p class="stats__note">${esc(b.note)}</p>` : ''}</div>`,
-  palette: (b) => `<div class="palette" data-reveal>${b.colors.map(([n, h]) => `<button class="swatch" type="button" data-copy="${h}" aria-label="Copiar ${esc(n)} ${h}"><span class="swatch__chip" style="background:${h}"></span><span class="swatch__name">${esc(n)}</span><span class="swatch__hex">${h}</span></button>`).join('')}</div><p class="hint">${esc(b.hint)}</p>`,
+  palette: (b) => `<div class="palette" data-reveal>${b.colors.map(([n, h]) => `<button class="swatch" type="button" data-copy="${h}" aria-label="${tx('Copiar ')}${esc(n)} ${h}"><span class="swatch__chip" style="background:${h}"></span><span class="swatch__name">${esc(n)}</span><span class="swatch__hex">${h}</span></button>`).join('')}</div><p class="hint">${esc(b.hint)}</p>`,
   spacing: (b) => `<div class="spacing" data-reveal><h3>${esc(b.title)}</h3><div class="spacing__bars">${b.values.map((v) => `<div class="spacing__row"><span class="mono">${v}</span><span class="spacing__bar" style="--v:${v}"></span></div>`).join('')}</div><p>${esc(b.note)}</p></div>`,
   image: (b) => `<figure class="figure" data-reveal>${fig(b.image, { bg: b.bg })}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
   grid: (b) => `<figure class="figure" data-reveal><div class="grid grid--${b.cols}">${b.images.map((im) => fig(im, { bg: b.bg, sizes: `(max-width: 900px) 100vw, ${Math.round(70 / b.cols)}vw` })).join('')}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
   // Publicaciones de una campaña: tres en fila en escritorio, carrusel deslizable en celular
-  posts: (b) => `<section class="posts" data-reveal><div class="posts__head"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div><div class="posts__row" tabindex="0" role="group" aria-label="Publicaciones: ${esc(b.title)}">${b.images.map((im) => fig(im, { sizes: '(max-width: 760px) 72vw, 24vw' })).join('')}</div></section>`,
+  posts: (b) => `<section class="posts" data-reveal><div class="posts__head"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div><div class="posts__row" tabindex="0" role="group" aria-label="${tx('Publicaciones: ')}${esc(b.title)}">${b.images.map((im) => fig(im, { sizes: '(max-width: 760px) 72vw, 24vw' })).join('')}</div></section>`,
   tabs: (b, ctx) => {
     const id = `${ctx.slug}-${b.id || 'tabs'}`;
-    return `<div class="tabs" data-tabs data-reveal><div class="tabs__list" role="tablist" aria-label="Pantallas">${b.tabs.map(([n], i) => `<button role="tab" type="button" id="${id}-t${i}" aria-selected="${i === 0}" aria-controls="${id}-p${i}"${i ? ' tabindex="-1"' : ''}>${esc(n)}</button>`).join('')}</div><div class="tabs__stage">${b.tabs.map(([, im], i) => `<div role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}"${i ? ' hidden' : ''}>${fig(im)}</div>`).join('')}</div></div>`;
+    return `<div class="tabs" data-tabs data-reveal><div class="tabs__list" role="tablist" aria-label="${tx('Pantallas')}">${b.tabs.map(([n], i) => `<button role="tab" type="button" id="${id}-t${i}" aria-selected="${i === 0}" aria-controls="${id}-p${i}"${i ? ' tabindex="-1"' : ''}>${esc(n)}</button>`).join('')}</div><div class="tabs__stage">${b.tabs.map(([, im], i) => `<div role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}"${i ? ' hidden' : ''}>${fig(im)}</div>`).join('')}</div></div>`;
   },
   // Comparador: un deslizador entre el wireframe (o skeleton) y el diseño final; con pestañas si hay varias pantallas.
   // Las páginas largas se recorren con scroll dentro de la ventana y ambas capas se mueven juntas.
@@ -40,51 +72,59 @@ const blocks = {
     const multi = b.items.length > 1;
     const view = (it) => {
       const tall = it.after.h / it.after.w > 0.8;
-      return `<div class="compare${tall ? ' compare--tall' : ''}" data-compare style="--pos:${b.pos || 50}%"><div class="compare__view"><div class="compare__inner">${img(it.after, { sizes: '(max-width: 900px) 100vw, 70vw' })}<div class="compare__before">${img(it.before, { sizes: '(max-width: 900px) 100vw, 70vw' })}</div><span class="compare__line" aria-hidden="true"></span></div></div><span class="compare__knob" aria-hidden="true"></span><span class="compare__tag compare__tag--before mono" aria-hidden="true">${esc(b.labels[0])}</span><span class="compare__tag compare__tag--after mono" aria-hidden="true">${esc(b.labels[1])}</span><input class="compare__range" type="range" min="0" max="100" value="${b.pos || 50}" aria-label="${esc(`${it.label || b.labels.join(' y ')}: comparar ${b.labels[0].toLowerCase()} y ${b.labels[1].toLowerCase()}`)}"></div>`;
+      return `<div class="compare${tall ? ' compare--tall' : ''}" data-compare style="--pos:${b.pos || 50}%"><div class="compare__view"><div class="compare__inner">${img(it.after, { sizes: '(max-width: 900px) 100vw, 70vw' })}<div class="compare__before">${img(it.before, { sizes: '(max-width: 900px) 100vw, 70vw' })}</div><span class="compare__line" aria-hidden="true"></span></div></div><span class="compare__knob" aria-hidden="true"></span><span class="compare__tag compare__tag--before mono" aria-hidden="true">${esc(b.labels[0])}</span><span class="compare__tag compare__tag--after mono" aria-hidden="true">${esc(b.labels[1])}</span><input class="compare__range" type="range" min="0" max="100" value="${b.pos || 50}" aria-label="${esc(tx('{label}: comparar {a} y {b}').replace('{label}', it.label || tx('{a} y {b}').replace('{a}', b.labels[0]).replace('{b}', b.labels[1])).replace('{a}', b.labels[0].toLowerCase()).replace('{b}', b.labels[1].toLowerCase()))}"></div>`;
     };
-    const tabs = multi ? `<div class="tabs__list" role="tablist" aria-label="Pantallas">${b.items.map((it, i) => `<button role="tab" type="button" id="${id}-t${i}" aria-selected="${i === 0}" aria-controls="${id}-p${i}"${i ? ' tabindex="-1"' : ''}>${esc(it.label)}</button>`).join('')}</div>` : '';
+    const tabs = multi ? `<div class="tabs__list" role="tablist" aria-label="${tx('Pantallas')}">${b.items.map((it, i) => `<button role="tab" type="button" id="${id}-t${i}" aria-selected="${i === 0}" aria-controls="${id}-p${i}"${i ? ' tabindex="-1"' : ''}>${esc(it.label)}</button>`).join('')}</div>` : '';
     return `<figure class="figure" data-reveal><div class="tabs"${multi ? ' data-tabs' : ''}>${tabs}<div class="tabs__stage">${b.items.map((it, i) => `<div${multi ? ` role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}"${i ? ' hidden' : ''}` : ''}>${view(it)}</div>`).join('')}</div></div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
   },
   // Problema → decisión: la lista de problemas queda fija y cada decisión se activa al llegar a ella
   decisions: (b) => `<div class="dec" data-dec>
     <ol class="dec__list" aria-hidden="true">${b.items.map(([problem], i) => `<li><button type="button" tabindex="-1" data-dec-tab="${i}"><span class="mono">0${i + 1}</span><span>${esc(problem)}</span></button></li>`).join('')}</ol>
-    <div class="dec__cards">${b.items.map(([problem, decision], i) => `<article class="dec__card" data-dec-card="${i}"><p class="eyebrow">Problema 0${i + 1}</p><p class="dec__problem">${esc(problem)}</p><p class="eyebrow dec__label">Decisión</p><p class="dec__answer">${esc(decision)}</p></article>`).join('')}</div>
+    <div class="dec__cards">${b.items.map(([problem, decision], i) => `<article class="dec__card" data-dec-card="${i}"><p class="eyebrow">${tx('Problema')} 0${i + 1}</p><p class="dec__problem">${esc(problem)}</p><p class="eyebrow dec__label">${tx('Decisión')}</p><p class="dec__answer">${esc(decision)}</p></article>`).join('')}</div>
   </div>`,
   // Dos páginas completas lado a lado, cada una desplazable dentro de su ventana
-  browsers: (b) => `<figure class="figure" data-reveal><div class="grid grid--2 grid--pair">${b.items.map((it) => `<div class="browser-pair"><p class="mono browser-pair__label">${esc(it.label)}</p><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>${esc(it.url)}</span></div><div class="browser__view" tabindex="0" aria-label="Vista desplazable: ${esc(it.label)}">${img(it.image, { sizes: '(max-width: 760px) 100vw, 35vw' })}</div></div></div>`).join('')}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
-  browser: (b) => `<figure class="figure" data-reveal><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>${esc(b.url)}</span></div><div class="browser__view" tabindex="0" aria-label="Vista desplazable de la página completa">${img(b.image, { sizes: '(max-width: 900px) 100vw, 70vw' })}</div></div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
+  browsers: (b) => `<figure class="figure" data-reveal><div class="grid grid--2 grid--pair">${b.items.map((it) => `<div class="browser-pair"><p class="mono browser-pair__label">${esc(it.label)}</p><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>${esc(it.url)}</span></div><div class="browser__view" tabindex="0" aria-label="${tx('Vista desplazable: ')}${esc(it.label)}">${img(it.image, { sizes: '(max-width: 760px) 100vw, 35vw' })}</div></div></div>`).join('')}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
+  browser: (b) => `<figure class="figure" data-reveal><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>${esc(b.url)}</span></div><div class="browser__view" tabindex="0" aria-label="${tx('Vista desplazable de la página completa')}">${img(b.image, { sizes: '(max-width: 900px) 100vw, 70vw' })}</div></div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
   steps: (b) => `<ol class="steps" data-steps style="--count:${b.items.length}">${b.items.map(([t, d], i) => `<li><i class="steps__dot" aria-hidden="true"></i><span class="mono">0${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`,
   attrs: (b) => `<dl class="attrs">${b.items.map(([t, d]) => `<div data-reveal><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`,
 };
 
-const nav = (active) => `<a class="skip" href="#contenido">Saltar al contenido</a>
+// Switch de idioma: un solo control; al tocarlo, el botón se desliza y abre la misma página en el otro idioma
+const langSwitch = (paths) => {
+  const other = lang === 'es' ? 'en' : 'es';
+  return `<a class="lang lang--${lang}" href="${paths[other]}" hreflang="${other}" lang="${other}" data-lang-link aria-label="${other === 'en' ? 'Switch to English' : 'Cambiar a español'}"><span class="lang__track" aria-hidden="true"><span>ES</span><span>EN</span></span></a>`;
+};
+
+const nav = (active, paths) => `<a class="skip" href="#contenido">${tx('Saltar al contenido')}</a>
 <header class="nav" data-nav>
-  <a class="nav__logo" href="/" aria-label="Enoc Narváez, inicio">${logoSvg()}<span>Enoc Narváez</span></a>
-  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle><span></span><span></span><span class="sr">Menú</span></button>
-  <nav id="menu" aria-label="Principal"><a href="/proyectos/"${active === 'work' ? ' aria-current="page"' : ''}>Proyectos</a><a href="/sobre-mi/"${active === 'about' ? ' aria-current="page"' : ''}>Sobre mí</a><a href="${site.cv}" target="_blank" rel="noopener">CV ${arrow}</a></nav>
+  <a class="nav__logo" href="${to().home}" aria-label="${tx('Enoc Narváez, inicio')}">${logoSvg()}<span>Enoc Narváez</span></a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle><span></span><span></span><span class="sr">${tx('Menú')}</span></button>
+  <nav id="menu" aria-label="${tx('Principal')}"><a href="${to().projects}"${active === 'work' ? ' aria-current="page"' : ''}>${tx('Proyectos')}</a><a href="${to().about}"${active === 'about' ? ' aria-current="page"' : ''}>${tx('Sobre mí')}</a><a href="${cv().href}" target="_blank" rel="noopener">CV${cv().note} ${arrow}</a></nav>
+  ${langSwitch(paths)}
 </header>`;
 
 const footer = () => `<footer class="footer" id="contacto">
-  <p class="eyebrow">Contacto</p>
-  <a class="footer__mail" href="mailto:${site.email}" data-contact aria-haspopup="dialog">Hablemos</a>
+  <p class="eyebrow">${tx('Contacto')}</p>
+  <a class="footer__mail" href="mailto:${site.email}" data-contact aria-haspopup="dialog">${tx('Hablemos')}</a>
   <div class="footer__row">
     <a class="footer__address" href="mailto:${site.email}">${site.email} ${arrow}</a>
     <ul class="footer__links">
       <li><a href="${site.behance}" rel="noopener" target="_blank">Behance ${arrow}</a></li>
       <li><a href="${site.linkedin}" rel="noopener" target="_blank">LinkedIn ${arrow}</a></li>
-      <li><a href="${site.cv}" rel="noopener" target="_blank">CV ${arrow}</a></li>
+      <li><a href="${cv().href}" rel="noopener" target="_blank">CV${cv().note} ${arrow}</a></li>
     </ul>
   </div>
   <div class="footer__base">
     <span>© ${new Date().getFullYear()} ${site.fullName}</span>
     <span>${site.city} · <time data-clock>--:--</time></span>
-    <a href="#contenido">Volver arriba</a>
+    <a href="#contenido">${tx('Volver arriba')}</a>
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite" data-toast></div>`;
 
 // Formulario de contacto en un modal. Netlify detecta el formulario en el HTML publicado (data-netlify),
-// guarda cada mensaje y avisa por correo; «email» queda como Reply-to y «subject» arma el asunto.
+// guarda cada mensaje y avisa por correo; "email" queda como Reply-to y "subject" arma el asunto.
+// Las dos versiones usan los mismos nombres de campo y valores, así llegan al mismo formulario de Netlify.
 const MOTIVOS = [
   ['Proyecto', 'Un proyecto', 'Cuéntame del proyecto: qué es, para quién y para cuándo lo necesitas.'],
   ['Vacante', 'Una vacante', 'Empresa, puesto y enlace a la oferta, si lo tienes.'],
@@ -93,57 +133,57 @@ const MOTIVOS = [
 ];
 const contact = () => `<dialog class="contact" data-contact-dialog aria-labelledby="contact-title" aria-describedby="contact-desc">
   <div class="contact__panel">
-    <button class="contact__close" type="button" data-contact-close aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="contact__close" type="button" data-contact-close aria-label="${tx('Cerrar')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <div class="contact__view" data-contact-form-view>
-      <p class="eyebrow">Contacto</p>
-      <h2 class="contact__title" id="contact-title" tabindex="-1">Hablemos</h2>
-      <p class="contact__desc" id="contact-desc">Cuéntame qué necesitas y te respondo a tu correo.</p>
+      <p class="eyebrow">${tx('Contacto')}</p>
+      <h2 class="contact__title" id="contact-title" tabindex="-1">${tx('Hablemos')}</h2>
+      <p class="contact__desc" id="contact-desc">${tx('Cuéntame qué necesitas y te respondo a tu correo.')}</p>
       <form class="contact__form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="contacto">
         <input type="hidden" name="subject" value="Portfolio · Nuevo mensaje" data-remove-prefix>
-        <p hidden><label>No llenar este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p hidden><label>${tx('No llenar este campo: ')}<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <fieldset class="contact__field">
-          <legend class="contact__label">¿Sobre qué quieres hablar?</legend>
-          <div class="contact__chips">${MOTIVOS.map(([v, t, ph]) => `<label class="contact__chip"><input type="radio" name="motivo" value="${esc(v)}" data-placeholder="${esc(ph)}"><span>${esc(t)}</span></label>`).join('')}</div>
+          <legend class="contact__label">${tx('¿Sobre qué quieres hablar?')}</legend>
+          <div class="contact__chips">${MOTIVOS.map(([v, t, ph]) => `<label class="contact__chip"><input type="radio" name="motivo" value="${esc(v)}" data-placeholder="${esc(tx(ph))}"><span>${esc(tx(t))}</span></label>`).join('')}</div>
         </fieldset>
         <div class="contact__pair">
           <div class="contact__field">
-            <label class="contact__label" for="c-nombre">Nombre</label>
+            <label class="contact__label" for="c-nombre">${tx('Nombre')}</label>
             <input class="contact__input" id="c-nombre" name="nombre" type="text" autocomplete="name" required maxlength="80" aria-describedby="c-nombre-e">
-            <p class="contact__error" id="c-nombre-e" data-msg="Escribe tu nombre."></p>
+            <p class="contact__error" id="c-nombre-e" data-msg="${tx('Escribe tu nombre.')}"></p>
           </div>
           <div class="contact__field">
-            <label class="contact__label" for="c-email">Correo</label>
+            <label class="contact__label" for="c-email">${tx('Correo')}</label>
             <input class="contact__input" id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="c-email-e">
-            <p class="contact__error" id="c-email-e" data-msg="Escribe un correo válido."></p>
+            <p class="contact__error" id="c-email-e" data-msg="${tx('Escribe un correo válido.')}"></p>
           </div>
         </div>
         <div class="contact__field">
-          <label class="contact__label" for="c-mensaje">Mensaje</label>
-          <textarea class="contact__input" id="c-mensaje" name="mensaje" rows="4" required minlength="10" maxlength="3000" placeholder="${esc(MOTIVOS[0][2])}" aria-describedby="c-mensaje-e"></textarea>
-          <p class="contact__error" id="c-mensaje-e" data-msg="Cuéntame un poco más (mínimo 10 caracteres)."></p>
+          <label class="contact__label" for="c-mensaje">${tx('Mensaje')}</label>
+          <textarea class="contact__input" id="c-mensaje" name="mensaje" rows="4" required minlength="10" maxlength="3000" placeholder="${esc(tx(MOTIVOS[0][2]))}" aria-describedby="c-mensaje-e"></textarea>
+          <p class="contact__error" id="c-mensaje-e" data-msg="${tx('Cuéntame un poco más (mínimo 10 caracteres).')}"></p>
         </div>
-        <button class="contact__submit" type="submit"><span data-label>Enviar mensaje</span> ${arrow}</button>
-        <p class="contact__note">Uso tus datos solo para responderte.</p>
+        <button class="contact__submit" type="submit"><span data-label>${tx('Enviar mensaje')}</span> ${arrow}</button>
+        <p class="contact__note">${tx('Uso tus datos solo para responderte.')}</p>
       </form>
-      <p class="contact__alt">¿Prefieres el correo? <a href="mailto:${site.email}">${site.email}</a> <button type="button" data-copy="${site.email}">Copiar</button></p>
+      <p class="contact__alt">${tx('¿Prefieres el correo?')} <a href="mailto:${site.email}">${site.email}</a> <button type="button" data-copy="${site.email}">${tx('Copiar')}</button></p>
     </div>
     <div class="contact__view contact__done" data-contact-done hidden>
       <span class="contact__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <h2 class="contact__title" tabindex="-1" data-done-title>¡Gracias!</h2>
-      <p class="contact__desc" data-done-text>Tu mensaje llegó. Te respondo a tu correo.</p>
-      <button class="contact__submit" type="button" data-contact-close>Cerrar</button>
+      <h2 class="contact__title" tabindex="-1" data-done-title>${tx('¡Gracias!')}</h2>
+      <p class="contact__desc" data-done-text>${tx('Tu mensaje llegó. Te respondo a tu correo.')}</p>
+      <button class="contact__submit" type="button" data-contact-close>${tx('Cerrar')}</button>
     </div>
     <div class="contact__view contact__done" data-contact-fail hidden>
-      <h2 class="contact__title" tabindex="-1">No se pudo enviar</h2>
-      <p class="contact__desc">Algo falló en la conexión. Tu mensaje sigue aquí: puedes reintentar o mandarlo desde tu correo.</p>
-      <div class="contact__actions"><a class="contact__submit" href="mailto:${site.email}" data-contact-mailto>Enviar por correo ${arrow}</a><button class="contact__ghost" type="button" data-contact-retry>Reintentar</button></div>
+      <h2 class="contact__title" tabindex="-1">${tx('No se pudo enviar')}</h2>
+      <p class="contact__desc">${tx('Algo falló en la conexión. Tu mensaje sigue aquí: puedes reintentar o mandarlo desde tu correo.')}</p>
+      <div class="contact__actions"><a class="contact__submit" href="mailto:${site.email}" data-contact-mailto>${tx('Enviar por correo')} ${arrow}</a><button class="contact__ghost" type="button" data-contact-retry>${tx('Reintentar')}</button></div>
     </div>
   </div>
 </dialog>`;
 
-const page = ({ title, desc, body, accent, on, soft, active, image, url, share = {} }) => `<!doctype html>
-<html lang="es"${active === 'home' ? ' class="is-home"' : ''}>
+const page = ({ title, desc, body, accent, on, soft, active, image, paths, share = {} }) => `<!doctype html>
+<html lang="${lang}"${active === 'home' ? ' class="is-home"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -152,8 +192,13 @@ const page = ({ title, desc, body, accent, on, soft, active, image, url, share =
 <meta property="og:title" content="${esc(share.title || title)}">
 <meta property="og:description" content="${esc(share.desc || desc)}">
 <meta property="og:type" content="website">
-${image && process.env.URL ? `<meta property="og:url" content="${esc(process.env.URL + url)}">
-<link rel="canonical" href="${esc(process.env.URL + url)}">
+${image && process.env.URL ? `<meta property="og:url" content="${esc(process.env.URL + paths[lang])}">
+<link rel="canonical" href="${esc(process.env.URL + paths[lang])}">
+<link rel="alternate" hreflang="es" href="${esc(process.env.URL + paths.es)}">
+<link rel="alternate" hreflang="en" href="${esc(process.env.URL + paths.en)}">
+<link rel="alternate" hreflang="x-default" href="${esc(process.env.URL + paths.es)}">
+<meta property="og:locale" content="${to().locale}">
+<meta property="og:locale:alternate" content="${LANGS[lang === 'es' ? 'en' : 'es'].locale}">
 <meta property="og:image" content="${esc(process.env.URL + image)}">
 <meta property="og:image:secure_url" content="${esc(process.env.URL + image)}">
 <meta property="og:image:alt" content="${esc(share.title || title)}">
@@ -171,15 +216,15 @@ ${accent ? `<style>:root{--accent:${accent};--on-accent:${on};--soft:${soft}}</s
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-${nav(active)}
+${nav(active, paths)}
 ${body}
 ${footer()}
 ${contact()}
-<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
-  <button class="lightbox__close" type="button" aria-label="Cerrar">Cerrar</button>
-  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Imagen anterior">←</button>
+<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="${tx('Imagen ampliada')}">
+  <button class="lightbox__close" type="button" aria-label="${tx('Cerrar')}">${tx('Cerrar')}</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="${tx('Imagen anterior')}">←</button>
   <img alt="">
-  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Imagen siguiente">→</button>
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="${tx('Imagen siguiente')}">→</button>
   <span class="lightbox__count mono" aria-live="polite"></span>
 </div>
 <div class="cursor" data-cursor aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
@@ -200,7 +245,7 @@ const vtStyle = (p) => `view-transition-name:cover-${p.slug}`;
 
 // Card: la portada ocupa todo el ancho, sin fondo de color; nombre y etiquetas debajo
 const card = (p) => `<li class="card" data-cats="${p.cats.join(' ')}" data-reveal>
-  <a href="/proyectos/${p.slug}/" data-case data-preview="${esc(p.cover.src)}">
+  <a href="${casePath(p.slug)}" data-case data-preview="${esc(p.cover.src)}">
     <div class="card__tile card__tile--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}${cropStyle(p)}">${img(p.cover, { sizes: '(max-width: 760px) 100vw, 50vw' })}</div>
     <div class="card__meta">
       <h3><span class="card__name">${esc(p.title)}</span><span class="card__kind">, ${esc(p.kind)}</span></h3>
@@ -212,8 +257,8 @@ const card = (p) => `<li class="card" data-cats="${p.cats.join(' ')}" data-revea
 const filters = (list) => {
   const counts = { all: list.length };
   Object.keys(CATS).forEach((c) => { counts[c] = list.filter((p) => p.cats.includes(c)).length; });
-  return `<div class="filters" role="group" aria-label="Filtrar proyectos por disciplina">
-      <button type="button" data-filter="all" aria-pressed="true">Todo<sup>${counts.all}</sup></button>
+  return `<div class="filters" role="group" aria-label="${tx('Filtrar proyectos por disciplina')}">
+      <button type="button" data-filter="all" aria-pressed="true">${tx('Todo')}<sup>${counts.all}</sup></button>
       ${Object.entries(CATS).filter(([k]) => counts[k]).map(([k, v]) => `<button type="button" data-filter="${k}" aria-pressed="false">${v}<sup>${counts[k]}</sup></button>`).join('')}
     </div>`;
 };
@@ -221,7 +266,7 @@ const filters = (list) => {
 // Portada: solo los 4 casos mejor documentados (2 de UX y 2 de diseño)
 const home = () => `<main id="contenido">
   <section class="intro">
-    <h1 class="intro__title" data-reveal>¡Hola!<br>Soy ${esc(site.name)}.</h1>
+    <h1 class="intro__title" data-reveal>${tx('¡Hola!')}<br>${tx('Soy')} ${esc(site.name)}.</h1>
     <div class="intro__row">
       <p class="intro__lede" data-reveal>${esc(site.pitch)}</p>
       <ul class="intro__now" data-reveal>${site.now.map((n) => `<li>${esc(n.text)} <b>@${esc(n.at)}</b></li>`).join('')}</ul>
@@ -230,15 +275,15 @@ const home = () => `<main id="contenido">
 
   <section class="work" id="trabajo">
     <ul class="cards">${projects.filter((p) => p.featured).map(card).join('')}</ul>
-    <a class="work__more" href="/proyectos/">Ver todos los proyectos ${arrow}</a>
+    <a class="work__more" href="${to().projects}">${tx('Ver todos los proyectos')} ${arrow}</a>
   </section>
 </main>`;
 
 // Todos los proyectos, con filtros
 const archive = () => `<main id="contenido">
   <section class="intro intro--compact">
-    <h1 class="intro__title" data-reveal>Proyectos</h1>
-    <p class="intro__lede" data-reveal>Interfaces, sitios web, identidad de marca y piezas gráficas, de ${projects.length} proyectos para equipos en Nicaragua y el extranjero.</p>
+    <h1 class="intro__title" data-reveal>${tx('Proyectos')}</h1>
+    <p class="intro__lede" data-reveal>${tx('Interfaces, sitios web, identidad de marca y piezas gráficas, de {n} proyectos para equipos en Nicaragua y el extranjero.').replace('{n}', projects.length)}</p>
   </section>
   <section class="work">
     ${filters(projects)}
@@ -249,43 +294,43 @@ const archive = () => `<main id="contenido">
 const about = () => `<main id="contenido" class="about-page">
   <section class="about about--intro" id="sobre-mi">
     <div class="about__intro">
-      <div class="about__photo" data-reveal>${img({ src: '/img/enoc.webp', w: 1090, h: 1280, alt: 'Retrato de Enoc Narváez' }, { sizes: '(max-width: 900px) 100vw, 35vw' })}</div>
+      <div class="about__photo" data-reveal>${img({ src: '/img/enoc.webp', w: 1090, h: 1280, alt: tx('Retrato de Enoc Narváez') }, { sizes: '(max-width: 900px) 100vw, 35vw' })}</div>
       <div class="about__text">
-        <h1 class="display" data-reveal>Sobre mí</h1>
-        <p class="lede" data-reveal>Ayudo a empresas a convertir ideas y procesos en productos digitales y marcas que la gente entiende, usa y recuerda.</p>
-        <p class="prose" data-reveal>Vengo de la informática educativa y enseñé diseño durante casi una década en la UNAN‑Managua. Por eso me importa tanto que una interfaz se entienda como que se vea bien. Hoy soy Diseñador UX/UI en Grupo LAFISE, donde diseño interfaces móviles de productos digitales aplicando Behavior Design y apoyándome en herramientas de IA.</p>
-        <div class="intro__cta" data-reveal><a class="pill pill--dark" href="${site.cv}" target="_blank" rel="noopener">Ver CV ${arrow}</a><a class="pill" href="mailto:${site.email}" data-contact aria-haspopup="dialog">Hablemos</a></div>
+        <h1 class="display" data-reveal>${tx('Sobre mí')}</h1>
+        <p class="lede" data-reveal>${tx('Ayudo a empresas a convertir ideas y procesos en productos digitales y marcas que la gente entiende, usa y recuerda.')}</p>
+        <p class="prose" data-reveal>${tx('Vengo de la informática educativa y enseñé diseño durante casi una década en la UNAN‑Managua. Por eso me importa tanto que una interfaz se entienda como que se vea bien. Hoy soy Diseñador UX/UI en Grupo LAFISE, donde diseño interfaces móviles de productos digitales aplicando Behavior Design y apoyándome en herramientas de IA.')}</p>
+        <div class="intro__cta" data-reveal><a class="pill pill--dark" href="${cv().href}" target="_blank" rel="noopener">${tx('Ver CV')}${cv().note} ${arrow}</a><a class="pill" href="mailto:${site.email}" data-contact aria-haspopup="dialog">${tx('Hablemos')}</a></div>
         <ul class="chips" data-reveal>${site.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
     </div>
   </section>
 
   <section class="impact" id="impacto">
-    <h2 class="display" data-reveal>Diseño que se nota en los números</h2>
+    <h2 class="display" data-reveal>${tx('Diseño que se nota en los números')}</h2>
     <ul class="impact__grid">
       ${site.impact.map((s, i) => {
         const inner = `<span class="impact__tag">${esc(s.tag)}</span><span class="impact__n" data-count="${s.n}" data-pre="${esc(s.pre)}" data-suf="${esc(s.suf)}">${esc(s.pre)}${s.n}${esc(s.suf)}</span><span class="impact__label">${esc(s.label)}</span><span class="impact__source">${esc(s.source)}${s.slug ? ' →' : ''}</span>`;
-        return `<li class="impact__card impact__card--${i + 1}" data-reveal>${s.slug ? `<a href="/proyectos/${s.slug}/">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+        return `<li class="impact__card impact__card--${i + 1}" data-reveal>${s.slug ? `<a href="${casePath(s.slug)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
       }).join('')}
     </ul>
   </section>
 
   <section class="process" id="proceso">
-    <h2 class="display" data-reveal>Cómo trabajo</h2>
+    <h2 class="display" data-reveal>${tx('Cómo trabajo')}</h2>
     <ol class="process__list" data-accordion-h>
       ${site.process.map((s, i) => `<li class="${i === 0 ? 'is-open' : ''}"><button type="button" aria-expanded="${i === 0}"><span class="mono">0${i + 1}</span><span class="process__title">${esc(s.title)}</span></button><div class="process__body"><p>${esc(s.body)}</p><ul>${s.tags.map((t) => `<li class="mono">${esc(t)}</li>`).join('')}</ul></div></li>`).join('')}
     </ol>
   </section>
 
   <section class="about about--more">
-    <div class="marquee" aria-label="Organizaciones con las que he trabajado"><div class="marquee__track">${[0, 1].map((n) => `<span${n ? ' aria-hidden="true"' : ''}>${site.clients.map((c) => `<b>${esc(c)}</b>`).join('<i>✦</i>')}<i>✦</i></span>`).join('')}</div></div>
+    <div class="marquee" aria-label="${esc(tx('Organizaciones con las que he trabajado'))}"><div class="marquee__track">${[0, 1].map((n) => `<span${n ? ' aria-hidden="true"' : ''}>${site.clients.map((c) => `<b>${esc(c)}</b>`).join('<i>✦</i>')}<i>✦</i></span>`).join('')}</div></div>
     <div class="about__cv">
       <div>
-        <h3 class="eyebrow">Experiencia</h3>
+        <h3 class="eyebrow">${tx('Experiencia')}</h3>
         <div class="exp">${site.experience.map((e) => `<details class="exp__item" name="exp"><summary><span class="exp__role">${esc(e.role)}</span><span class="exp__org">${esc(e.org)}</span><span class="mono">${esc(e.when)}</span></summary><ul>${e.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div>
       </div>
       <div>
-        <h3 class="eyebrow">Formación</h3>
+        <h3 class="eyebrow">${tx('Formación')}</h3>
         <ul class="edu">${site.education.map((e) => `<li><strong>${esc(e.title)}</strong><span>${esc(e.org)}</span><span class="mono">${esc(e.when)}</span></li>`).join('')}</ul>
       </div>
     </div>
@@ -297,19 +342,19 @@ const outro = (p) => {
   const o = p.outro;
   return `<section class="outro chapter" id="conclusiones" data-chapter>
     <div class="outro__head">
-      <p class="mono outro__n">0${p.sections.length + 1} / Conclusiones</p>
+      <p class="mono outro__n">0${p.sections.length + 1} / ${tx('Conclusiones')}</p>
       <h2 class="outro__statement" data-reveal>${esc(o.statement)}</h2>
       ${o.text ? `<p class="outro__text" data-reveal>${esc(o.text)}</p>` : ''}
     </div>
     ${o.stats ? `<ul class="outro__stats">${o.stats.map((s, i) => `<li data-reveal style="--d:${Math.min(i, 5) * 90}ms"><span class="outro__num" data-count="${s.n}" data-pre="${esc(s.pre || '')}" data-suf="${esc(s.suf)}">${esc(s.pre || '')}${s.n}${esc(s.suf)}</span><span class="outro__label">${esc(s.label)}</span></li>`).join('')}</ul>` : ''}
-    <div class="outro__lessons-head"><h3 class="eyebrow">Lecciones aprendidas</h3></div>
+    <div class="outro__lessons-head"><h3 class="eyebrow">${tx('Lecciones aprendidas')}</h3></div>
     <ol class="outro__lessons">${o.lessons.map(([t, txt], i) => `<li data-reveal style="--d:${Math.min(i, 5) * 90}ms"><span class="outro__ln">0${i + 1}</span><h4>${esc(t)}</h4><p>${esc(txt)}</p></li>`).join('')}</ol>
   </section>`;
 };
 
 // Ficha del proyecto: sin datos repetidos y con filas completas (5 en una fila, 6 en 3 + 3, 7 u 8 en filas de 4)
 const facts = (p) => {
-  const list = [['Año', p.year], ['Disciplina', catLabel(p)], ...p.facts].filter(([k], n, all) => all.findIndex(([x]) => x === k) === n);
+  const list = [[tx('Año'), p.year], [tx('Disciplina'), catLabel(p)], ...p.facts].filter(([k], n, all) => all.findIndex(([x]) => x === k) === n);
   const cols = list.length <= 5 ? list.length : list.length === 6 ? 3 : 4;
   return `<dl class="facts" style="--cols:${cols}">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 };
@@ -320,26 +365,26 @@ const caseBody = (p, i) => {
   return `<div class="progress" data-progress aria-hidden="true"></div>
 <main id="contenido" class="case">
   <section class="case__head">
-    <a class="mono case__back" href="/proyectos/">← Proyectos</a>
+    <a class="mono case__back" href="${to().projects}">← ${tx('Proyectos')}</a>
     <h1 class="case__title">${esc(p.title)}</h1>
     <p class="case__tag">${esc(p.tagline)}</p>
     ${facts(p)}
   </section>
   <div class="case__cover case__cover--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}">${img(p.cover, { eager: true })}</div>
   <div class="case__layout">
-    <nav class="rail" aria-label="Secciones del proyecto" data-rail><ol>${p.sections.map((s, n) => `<li><a href="#${s.id}"><span class="mono">0${n + 1}</span>${esc(s.label)}</a></li>`).join('')}${p.outro ? `<li><a href="#conclusiones"><span class="mono">0${p.sections.length + 1}</span>Conclusiones</a></li>` : ''}</ol></nav>
+    <nav class="rail" aria-label="${tx('Secciones del proyecto')}" data-rail><ol>${p.sections.map((s, n) => `<li><a href="#${s.id}"><span class="mono">0${n + 1}</span>${esc(s.label)}</a></li>`).join('')}${p.outro ? `<li><a href="#conclusiones"><span class="mono">0${p.sections.length + 1}</span>${tx('Conclusiones')}</a></li>` : ''}</ol></nav>
     <div class="case__content">
       ${p.sections.map((s, n) => `<section class="chapter" id="${s.id}" data-chapter>
         <p class="mono chapter__n">0${n + 1} / ${esc(s.label)}</p>
         <h2 data-reveal>${esc(s.title)}</h2>
         ${s.blocks.map((b) => blocks[b.type](b, ctx)).join('\n')}
       </section>`).join('\n')}
-      ${p.behance ? `<a class="behance" href="${p.behance}" rel="noopener" target="_blank">Ver la presentación completa en Behance ${arrow}</a>` : ''}
+      ${p.behance ? `<a class="behance" href="${p.behance}" rel="noopener" target="_blank">${tx('Ver la presentación completa en Behance')} ${arrow}</a>` : ''}
     </div>
   </div>
   ${p.outro ? outro(p) : ''}
   <section class="next">
-    <p class="mono">Siguientes proyectos</p>
+    <p class="mono">${tx('Siguientes proyectos')}</p>
     <ul class="cards">${[next, projects[(i + 2) % projects.length]].map(card).join('')}</ul>
   </section>
 </main>`;
@@ -370,37 +415,39 @@ write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -14 ${
 // Vista previa al compartir: logo y URL. Sube el número de v cuando cambie la imagen, para que las apps no muestren la que tenían guardada
 const OG_HOME = '/og/home.jpg?v=2';
 
-write('index.html', page({
-  url: '/',
-  title: `${site.name} · ${site.role}`,
-  desc: site.description,
-  body: home(),
-  active: 'home',
-  image: OG_HOME,
-  share: { title: site.name, desc: site.shareText },
-}));
+const both = (f) => ({ es: f('es'), en: f('en') });
+const publish = (paths, opts) => write(`${paths[lang].slice(1)}index.html`, page({ ...opts, paths }));
+let count = 0;
 
-write('proyectos/index.html', page({
-  url: '/proyectos/',
-  title: `Proyectos · ${site.name}`,
-  desc: `Todos los proyectos de ${site.name}: UX/UI, web, branding y diseño gráfico.`,
-  body: archive(),
-  active: 'work',
-  image: OG_HOME,
-}));
+Object.keys(LANGS).forEach((l) => {
+  useLang(l);
 
-write('sobre-mi/index.html', page({
-  url: '/sobre-mi/',
-  title: `Sobre mí · ${site.name}`,
-  desc: `${site.role} en ${site.city}. Experiencia, resultados y forma de trabajo.`,
-  body: about(),
-  active: 'about',
-  image: OG_HOME,
-}));
+  publish(both((x) => LANGS[x].home), {
+    title: `${site.name} · ${site.role}`,
+    desc: site.description,
+    body: home(),
+    active: 'home',
+    image: OG_HOME,
+    share: { title: site.name, desc: site.shareText },
+  });
 
-projects.forEach((p, i) => {
-  write(`proyectos/${p.slug}/index.html`, page({
-    url: `/proyectos/${p.slug}/`,
+  publish(both((x) => LANGS[x].projects), {
+    title: `${tx('Proyectos')} · ${site.name}`,
+    desc: tx('Todos los proyectos de {name}: UX/UI, web, branding y diseño gráfico.').replace('{name}', site.name),
+    body: archive(),
+    active: 'work',
+    image: OG_HOME,
+  });
+
+  publish(both((x) => LANGS[x].about), {
+    title: `${tx('Sobre mí')} · ${site.name}`,
+    desc: tx('{role} en {city}. Experiencia, resultados y forma de trabajo.').replace('{role}', site.role).replace('{city}', site.city),
+    body: about(),
+    active: 'about',
+    image: OG_HOME,
+  });
+
+  projects.forEach((p, i) => publish(both((x) => casePath(p.slug, x)), {
     title: `${p.title} · ${site.name}`,
     desc: `${p.kind}. ${p.tagline}`,
     body: caseBody(p, i),
@@ -408,12 +455,16 @@ projects.forEach((p, i) => {
     active: 'work',
     image: `/og/${p.slug}.jpg`,
   }));
+
+  // netlify.toml sirve la versión en inglés para las direcciones /en/ que no existen
+  write(`${to().home.slice(1)}404.html`, page({
+    paths: both((x) => LANGS[x].home),
+    title: `${tx('Página no encontrada')} · ${site.name}`,
+    desc: tx('Esta página no existe.'),
+    body: `<main id="contenido" class="notfound"><h1 class="display">${tx('Esta página no existe')}</h1><p class="prose">${tx('Puede que el enlace haya cambiado. El trabajo sigue en el mismo lugar.')}</p><a class="btn" href="${to().home}#trabajo">${tx('Ver proyectos')}</a></main>`,
+  }));
+  count += projects.length + 4;
 });
 
-write('404.html', page({
-  title: `Página no encontrada · ${site.name}`,
-  desc: 'Esta página no existe.',
-  body: `<main id="contenido" class="notfound"><h1 class="display">Esta página no existe</h1><p class="prose">Puede que el enlace haya cambiado. El trabajo sigue en el mismo lugar.</p><a class="btn" href="/#trabajo">Ver proyectos</a></main>`,
-}));
-
-console.log(`Listo: ${projects.length + 4} páginas en dist/`);
+console.log(`Listo: ${count} páginas en dist/ (español e inglés)`);
+if (missing.size) console.warn(`\nFalta la versión en inglés de ${missing.size} textos. Agrégala en src/en.js:\n${[...missing].map((s) => `  - ${s}`).join('\n')}`);

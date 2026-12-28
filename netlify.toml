@@ -12,3 +12,9 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Página de error en inglés para las direcciones /en/ que no existen
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404

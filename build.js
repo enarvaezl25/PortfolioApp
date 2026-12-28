@@ -142,7 +142,7 @@ const contact = () => `<dialog class="contact" data-contact-dialog aria-labelled
   </div>
 </dialog>`;
 
-const page = ({ title, desc, body, accent, on, soft, active, image, share = {} }) => `<!doctype html>
+const page = ({ title, desc, body, accent, on, soft, active, image, url, share = {} }) => `<!doctype html>
 <html lang="es"${active === 'home' ? ' class="is-home"' : ''}>
 <head>
 <meta charset="utf-8">
@@ -152,7 +152,11 @@ const page = ({ title, desc, body, accent, on, soft, active, image, share = {} }
 <meta property="og:title" content="${esc(share.title || title)}">
 <meta property="og:description" content="${esc(share.desc || desc)}">
 <meta property="og:type" content="website">
-${image && process.env.URL ? `<meta property="og:image" content="${esc(process.env.URL + image)}">
+${image && process.env.URL ? `<meta property="og:url" content="${esc(process.env.URL + url)}">
+<link rel="canonical" href="${esc(process.env.URL + url)}">
+<meta property="og:image" content="${esc(process.env.URL + image)}">
+<meta property="og:image:secure_url" content="${esc(process.env.URL + image)}">
+<meta property="og:image:alt" content="${esc(share.title || title)}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -367,6 +371,7 @@ write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -14 ${
 const OG_HOME = '/og/home.jpg?v=2';
 
 write('index.html', page({
+  url: '/',
   title: `${site.name} · ${site.role}`,
   desc: site.description,
   body: home(),
@@ -376,6 +381,7 @@ write('index.html', page({
 }));
 
 write('proyectos/index.html', page({
+  url: '/proyectos/',
   title: `Proyectos · ${site.name}`,
   desc: `Todos los proyectos de ${site.name}: UX/UI, web, branding y diseño gráfico.`,
   body: archive(),
@@ -384,6 +390,7 @@ write('proyectos/index.html', page({
 }));
 
 write('sobre-mi/index.html', page({
+  url: '/sobre-mi/',
   title: `Sobre mí · ${site.name}`,
   desc: `${site.role} en ${site.city}. Experiencia, resultados y forma de trabajo.`,
   body: about(),
@@ -393,6 +400,7 @@ write('sobre-mi/index.html', page({
 
 projects.forEach((p, i) => {
   write(`proyectos/${p.slug}/index.html`, page({
+    url: `/proyectos/${p.slug}/`,
     title: `${p.title} · ${site.name}`,
     desc: `${p.kind}. ${p.tagline}`,
     body: caseBody(p, i),

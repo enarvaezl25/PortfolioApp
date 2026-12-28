@@ -27,6 +27,8 @@ const blocks = {
   spacing: (b) => `<div class="spacing" data-reveal><h3>${esc(b.title)}</h3><div class="spacing__bars">${b.values.map((v) => `<div class="spacing__row"><span class="mono">${v}</span><span class="spacing__bar" style="--v:${v}"></span></div>`).join('')}</div><p>${esc(b.note)}</p></div>`,
   image: (b) => `<figure class="figure" data-reveal>${fig(b.image, { bg: b.bg })}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
   grid: (b) => `<figure class="figure" data-reveal><div class="grid grid--${b.cols}">${b.images.map((im) => fig(im, { bg: b.bg, sizes: `(max-width: 900px) 100vw, ${Math.round(70 / b.cols)}vw` })).join('')}</div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`,
+  // Publicaciones de una campaña: tres en fila en escritorio, carrusel deslizable en celular
+  posts: (b) => `<section class="posts" data-reveal><div class="posts__head"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div><div class="posts__row" tabindex="0" role="group" aria-label="Publicaciones: ${esc(b.title)}">${b.images.map((im) => fig(im, { sizes: '(max-width: 760px) 72vw, 24vw' })).join('')}</div></section>`,
   tabs: (b, ctx) => {
     const id = `${ctx.slug}-${b.id || 'tabs'}`;
     return `<div class="tabs" data-tabs data-reveal><div class="tabs__list" role="tablist" aria-label="Pantallas">${b.tabs.map(([n], i) => `<button role="tab" type="button" id="${id}-t${i}" aria-selected="${i === 0}" aria-controls="${id}-p${i}"${i ? ' tabindex="-1"' : ''}>${esc(n)}</button>`).join('')}</div><div class="tabs__stage">${b.tabs.map(([, im], i) => `<div role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}"${i ? ' hidden' : ''}>${fig(im)}</div>`).join('')}</div></div>`;

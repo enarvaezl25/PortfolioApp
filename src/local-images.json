@@ -543,5 +543,160 @@
 "w": 1600,
 "h": 1000,
 "alpha": false
+},
+"ibw-cover": {
+"w": 1600,
+"h": 1067,
+"alpha": false
+},
+"ibw-post-hogar-1": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-hogar-2": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-hogar-3": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-tv-1": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-tv-2": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-tv-3": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-pymes-1": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-pymes-2": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-pymes-3": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-promo-1": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-promo-2": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-post-promo-3": {
+"w": 1024,
+"h": 1280,
+"alpha": false
+},
+"ibw-impreso-hogar": {
+"w": 1600,
+"h": 1200,
+"alpha": false
+},
+"ibw-impreso-futbol": {
+"w": 1600,
+"h": 1200,
+"alpha": false
+},
+"feed-mama-1": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-mama-2": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-mama-3": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-papa-1": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-papa-2": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-papa-3": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-verano-1": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-verano-2": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-verano-3": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-marca-1": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-marca-2": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-marca-3": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-mensajes-1": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-mensajes-2": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-mensajes-3": {
+"w": 1080,
+"h": 1080,
+"alpha": false
+},
+"feed-cover": {
+"w": 2000,
+"h": 1333,
+"alpha": false
 }
 }

@@ -270,6 +270,13 @@ a:hover > .arrow { transform: translate(2px, -2px); }
 .shot--bg img { mix-blend-mode: multiply; }
 .grid { display: grid; gap: clamp(8px, 1vw, 14px); align-items: start; }
 .grid--2 { grid-template-columns: 1fr 1fr; }
+.posts { display: grid; gap: clamp(16px, 1.6vw, 22px); min-width: 0; }
+.posts + .posts { margin-top: clamp(12px, 2vw, 28px); }
+.posts__head { display: grid; gap: 4px; }
+.posts__head h3 { font: var(--h3); color: var(--ink); }
+.posts__head p { color: var(--ink-2); }
+.posts__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
+.posts__row .shot { border-radius: 12px; }
 .grid--3 { grid-template-columns: repeat(3, 1fr); }
 .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .swatch { display: grid; gap: 2px; text-align: left; }
@@ -481,6 +488,9 @@ textarea.contact__input { min-height: 116px; resize: vertical; }
   .grid--3 { grid-template-columns: 1fr 1fr; }
   .attrs > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .grid--pair { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .posts__row { display: flex; gap: 12px; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; }
+  .posts__row::-webkit-scrollbar { display: none; }
+  .posts__row .shot { flex: 0 0 72%; scroll-snap-align: start; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .intro__row { grid-template-columns: minmax(0, 1fr); }
   .exp__item summary { grid-template-columns: minmax(0, 1fr); }

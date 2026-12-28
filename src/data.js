@@ -21,7 +21,7 @@ const site = {
   linkedin: 'https://www.linkedin.com/in/enarvaezl',
   cv: '/cv/Enoc-Narvaez-CV.pdf',
   // Presentación comercial de la portada y lo que hace hoy, al estilo de la referencia
-  pitch: 'Diseñador UX/UI que transforma procesos complejos en productos digitales claros y fáciles de usar, que conectan con las personas y mueven los resultados del negocio.',
+  pitch: 'Diseñador SSr UX/UI | Diseñador gráfico que transforma procesos complejos en productos digitales claros y fáciles de usar, que conectan con las personas y mueven los resultados del negocio.',
   now: [
     { text: 'Diseñador de producto / AI Engineer', at: 'Grupo LAFISE' },
   ],
@@ -767,16 +767,27 @@ const projects = [
     kind: 'Campañas digitales e impresas',
     tagline: 'Publicidad para internet residencial y empresarial, en pantalla y en papel.',
     accent: '#0C2A6E', on: '#FFFFFF', soft: '#E4E9F4',
-    cover: l('ibw-3', 'Piezas publicitarias de IBW Nicaragua'), fit: 'contain',
+    cover: l('ibw-cover', 'Publicaciones de IBW Nicaragua en formato de Instagram sobre fondo azul'), fit: 'cover',
     facts: [['Rol', 'Diseñador gráfico'], ['Periodo', 'Sep. 2025 – Jun. 2026'], ['Modalidad', 'Remoto']],
     sections: [
       { id: 'campanas', label: 'Campañas', title: 'Del concepto a la entrega para pauta', blocks: [
         { type: 'lede', text: 'Desarrollé campañas digitales completas, desde el concepto y el layout hasta la adaptación multiformato, y preparé el material impreso del equipo de ventas.' },
         { type: 'stats', items: [{ n: 4, pre: '+', suf: '%', label: 'En ventas, con publicidad y materiales gráficos' }] },
-        { type: 'grid', cols: 2, bg: true, images: [l('ibw-1', 'Publicaciones para redes sociales'), l('ibw-2', 'Piezas para internet empresarial'), l('ibw-3', 'Tarjetas publicitarias'), l('ibw-4', 'Campañas para internet hogar')] },
+        { type: 'posts', title: 'Internet para el hogar', text: 'Una situación cotidiana como gancho y el beneficio en grande.', images: [
+          l('ibw-post-hogar-1', 'Publicación de IBW: Decile adiós a la lentitud'), l('ibw-post-hogar-2', 'Publicación de IBW: Internet confiable para todo lo que haces en casa'), l('ibw-post-hogar-3', 'Publicación de IBW: Tu hogar merece un Internet que sí responda'),
+        ] },
+        { type: 'posts', title: 'Televisión IPTV', text: 'Humor y entretenimiento, para mostrar la experiencia antes que el plan.', images: [
+          l('ibw-post-tv-1', 'Publicación de IBW: Series, deportes y programación para toda la familia'), l('ibw-post-tv-2', 'Publicación de IBW: ¿Cansado de la TV que se congela?'), l('ibw-post-tv-3', 'Publicación de IBW: Dale un upgrade a tu forma de ver televisión'),
+        ] },
+        { type: 'posts', title: 'Internet para empresas', text: 'Un tono más sobrio: fondo oscuro, una sola imagen y un mensaje corto.', images: [
+          l('ibw-post-pymes-1', 'Publicación de IBW Pymes: Internet estable para empresas que avanzan'), l('ibw-post-pymes-2', 'Publicación de IBW Pymes: ¿Tu negocio pierde tiempo por mal Internet?'), l('ibw-post-pymes-3', 'Publicación de IBW Pymes: Más estabilidad, más confianza para tu empresa'),
+        ] },
+        { type: 'posts', title: 'Promociones y servicios', text: 'Más información por pieza, ordenada para que la oferta se lea primero.', images: [
+          l('ibw-post-promo-1', 'Publicación de IBW: promoción VIP con más velocidad'), l('ibw-post-promo-2', 'Publicación de IBW: Televisión IPTV con canales, películas y series'), l('ibw-post-promo-3', 'Publicación de IBW: Conectividad empresarial con fibra oscura'),
+        ] },
       ] },
       { id: 'impreso', label: 'Impreso', title: 'Material para el equipo de ventas', blocks: [
-        { type: 'grid', cols: 2, bg: true, images: [l('ibw-5', 'Volante de internet hogar por ambas caras'), l('ibw-6', 'Volantes de la campaña de fútbol')] },
+        { type: 'grid', cols: 2, images: [l('ibw-impreso-hogar', 'Volante de internet hogar por ambas caras'), l('ibw-impreso-futbol', 'Volantes de la campaña de fútbol')] },
       ] },
     ],
   },
@@ -785,17 +796,44 @@ const projects = [
     kind: 'Contenido para redes sociales',
     tagline: 'Publicaciones, historias y anuncios con una idea clara en cada pieza.',
     accent: '#00077A', on: '#FFFFFF', soft: '#E4E5F5',
-    cover: b('fs_webp/4ac0fb232490677.689d51af5ae7a.png', 1400, 1035, 'Portada Feeds Design con una persona diseñando en su escritorio'), fit: 'cover',
+    cover: l('feed-cover', 'Publicaciones de Best Brand Pacas, Tecnocomp y Tecnomessages junto a un teléfono con Instagram'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/232490677/Social-Media-Design-Brand-Post',
     facts: [['Marcas', 'Best Brand Pacas, Tecnocomp, Tecnomessages'], ['Herramientas', 'Photoshop, Illustrator, Figma']],
     sections: [
       { id: 'best', label: 'Best Brand Pacas', title: 'Promociones que se entienden al instante', blocks: [
         { type: 'text', text: 'Publicaciones, historias, portadas y anuncios para potenciar la presencia en redes de Best Brand Pacas.' },
-        { type: 'image', image: b('fs_webp/23f7e6232490677.689d51af5d037.png', 1400, 1200, 'Publicaciones de Best Brand Pacas junto a un teléfono con Instagram') },
-        { type: 'grid', cols: 3, images: ['best-post-1', 'best-post-2', 'best-post-4', 'best-post-5', 'best-post-7', 'best-post-8'].map((n) => l(n, 'Publicación de Best Brand Pacas')) },
+        { type: 'posts', title: 'Mes de mamá', text: 'Producto en grande y descuento a la vista, con un mismo sistema gráfico.', images: [
+          l('feed-mama-1', 'Publicación de Best Brand Pacas: Porque mamá también merece mimarse, 20% de descuento en sofás'),
+          l('feed-mama-2', 'Publicación de Best Brand Pacas: Tostadas crujientes, mañanas felices, 50% de descuento'),
+          l('feed-mama-3', 'Publicación de Best Brand Pacas: Sabor y tecnología en un solo lugar, 50% de descuento'),
+        ] },
+        { type: 'posts', title: 'Mes de papá', text: 'Del saludo a la oferta y la transmisión en vivo.', images: [
+          l('feed-papa-1', 'Publicación de Best Brand Pacas: Este mes celebramos a papá y sus pequeños'),
+          l('feed-papa-2', 'Publicación de Best Brand Pacas: Mitad de precio, doble de cariño para papá, 50% en toda la tienda'),
+          l('feed-papa-3', 'Publicación de Best Brand Pacas: transmisión en vivo de pacas a las 3:00 p.m.'),
+        ] },
+        { type: 'posts', title: 'Verano y descuentos', text: 'Colores intensos y un solo protagonista por pieza.', images: [
+          l('feed-verano-1', 'Publicación de Best Brand Pacas: Siente el sol, vive el verano'),
+          l('feed-verano-2', 'Publicación de Best Brand Pacas: Lady Dresses, renueva tu estilo este verano'),
+          l('feed-verano-3', 'Publicación de Best Brand Pacas: juego de sofás con 30% de descuento'),
+        ] },
+        { type: 'posts', title: 'Producto, servicio y evento', text: 'El mismo lenguaje de marca para vender, informar e invitar.', images: [
+          l('feed-marca-1', 'Publicación de Best Brand Pacas: máquina Arcade con 50% de descuento'),
+          l('feed-marca-2', 'Publicación de Best Brand Pacas: Delivery gratis, te lo llevamos hasta donde estés'),
+          l('feed-marca-3', 'Publicación de Best Brand Pacas: invitación a la ceremonia de pesaje'),
+        ] },
       ] },
       { id: 'tecnologia', label: 'Tecnología', title: 'Servicios técnicos en mensajes simples', blocks: [
-        { type: 'grid', cols: 3, images: ['tecno-post-1', 'tecno-post-2', 'tecno-post-3', 'msg-post-1', 'msg-post-2', 'msg-post-5'].map((n) => l(n, 'Publicación de Tecnocomp o Tecnomessages')) },
+        { type: 'posts', title: 'Tecnocomp', text: 'Un servicio por pieza, con fondo claro y una sola idea.', images: [
+          l('tecno-post-1', 'Publicación de Tecnocomp: Brinda un perfil profesional a tu negocio, correos corporativos'),
+          l('tecno-post-2', 'Publicación de Tecnocomp: ¿Qué prefieres?, hosting o registro de dominio'),
+          l('tecno-post-3', 'Publicación de Tecnocomp: Protege la seguridad de tu sitio web con certificados SSL'),
+        ] },
+        { type: 'posts', title: 'Tecnomessages', text: 'El software en pantalla y el beneficio en el titular.', images: [
+          l('feed-mensajes-1', 'Publicación de Tecnomessages: Sector educativo, potencia tu comunicación en WhatsApp'),
+          l('feed-mensajes-2', 'Publicación de Tecnomessages: El futuro de tu marketing digital, oferta de lanzamiento'),
+          l('feed-mensajes-3', 'Publicación de Tecnomessages: No pierdas tiempo, envío de mensajes masivos desde WhatsApp'),
+        ] },
       ] },
     ],
   },

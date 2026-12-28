@@ -142,15 +142,15 @@ const contact = () => `<dialog class="contact" data-contact-dialog aria-labelled
   </div>
 </dialog>`;
 
-const page = ({ title, desc, body, accent, on, soft, active, image }) => `<!doctype html>
+const page = ({ title, desc, body, accent, on, soft, active, image, share = {} }) => `<!doctype html>
 <html lang="es"${active === 'home' ? ' class="is-home"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(share.title || title)}">
+<meta property="og:description" content="${esc(share.desc || desc)}">
 <meta property="og:type" content="website">
 ${image && process.env.URL ? `<meta property="og:image" content="${esc(process.env.URL + image)}">
 <meta property="og:image:type" content="image/jpeg">
@@ -363,12 +363,16 @@ fs.copyFileSync(path.join(__dirname, 'src/styles.css'), path.join(DIST, 'styles.
 fs.copyFileSync(path.join(__dirname, 'src/main.js'), path.join(DIST, 'main.js'));
 write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -14 ${logo.w + 16} ${logo.w + 16}"><path fill="#${logo.fill.map((c) => c.toString(16).padStart(2, '0')).join('')}" fill-rule="evenodd" d="${logo.d}"/></svg>`);
 
+// Vista previa al compartir: logo y URL. Sube el número de v cuando cambie la imagen, para que las apps no muestren la que tenían guardada
+const OG_HOME = '/og/home.jpg?v=2';
+
 write('index.html', page({
   title: `${site.name} · ${site.role}`,
   desc: site.description,
   body: home(),
   active: 'home',
-  image: '/og/home.jpg',
+  image: OG_HOME,
+  share: { title: site.name, desc: site.shareText },
 }));
 
 write('proyectos/index.html', page({
@@ -376,7 +380,7 @@ write('proyectos/index.html', page({
   desc: `Todos los proyectos de ${site.name}: UX/UI, web, branding y diseño gráfico.`,
   body: archive(),
   active: 'work',
-  image: '/og/home.jpg',
+  image: OG_HOME,
 }));
 
 write('sobre-mi/index.html', page({
@@ -384,7 +388,7 @@ write('sobre-mi/index.html', page({
   desc: `${site.role} en ${site.city}. Experiencia, resultados y forma de trabajo.`,
   body: about(),
   active: 'about',
-  image: '/og/home.jpg',
+  image: OG_HOME,
 }));
 
 projects.forEach((p, i) => {

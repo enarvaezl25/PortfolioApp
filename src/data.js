@@ -22,6 +22,8 @@ const site = {
   cv: '/cv/Enoc-Narvaez-CV.pdf',
   // Presentación comercial de la portada y lo que hace hoy, al estilo de la referencia
   pitch: 'Diseñador SSr UX/UI | Diseñador gráfico que transforma procesos complejos en productos digitales claros y fáciles de usar, que conectan con las personas y mueven los resultados del negocio.',
+  // Texto corto que las apps ponen debajo de la imagen al compartir el sitio
+  shareText: 'Diseñador SSr UX/UI | Diseñador gráfico',
   now: [
     { text: 'Diseñador Semi Senior UX/UI', at: 'Grupo LAFISE' },
   ],

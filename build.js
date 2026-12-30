@@ -4,6 +4,10 @@ const path = require('path');
 const data = require('./src/data');
 const { en, same } = require('./src/en');
 const logo = require('./src/logo.json');
+const liveLogos = require('./src/logos');
+const livePosts = require('./src/posts');
+// im.live: nombre de la microanimación que va encima de la imagen
+const liveArt = (k) => (liveLogos[k] || livePosts[k])();
 
 // Idiomas: el español vive en la raíz y el inglés en /en/. Todo se escribe en español (data.js y este archivo)
 // y src/en.js tiene su versión en inglés; tx() traduce un texto y localize() todo el contenido de data.js.
@@ -13,7 +17,7 @@ const LANGS = {
 };
 // Direcciones en inglés de los proyectos cuyo nombre está en español
 const EN_SLUGS = { 'biblioteca-unan': 'unan-library', 'revistas-unan': 'unan-journals', 'sitios-corporativos': 'corporate-websites', 'congreso-cientifico': 'scientific-congress' };
-const NOT_TEXT = new Set(['src', 'slug', 'id', 'type', 'fit', 'cats', 'accent', 'on', 'soft', 'coverBg', 'email', 'behance', 'linkedin', 'cv', 'cvEn', 'analyticsToken', 'pre', 'suf']);
+const NOT_TEXT = new Set(['src', 'slug', 'id', 'type', 'live', 'fit', 'cats', 'accent', 'on', 'soft', 'coverBg', 'email', 'behance', 'linkedin', 'cv', 'cvEn', 'analyticsToken', 'pre', 'suf']);
 const missing = new Set();
 let lang = 'es';
 let { site, projects, CATS } = data;
@@ -47,7 +51,7 @@ const img = (im, { cls = '', eager = false, sizes = '100vw', zoom = false } = {}
 
 const statBlock = (s) => `<div class="stat"><div class="stat__n" data-count="${s.n}" data-pre="${esc(s.pre || '')}" data-suf="${esc(s.suf)}">${esc(s.pre || '')}${s.n}${esc(s.suf)}</div><p>${esc(s.label)}</p></div>`;
 
-const fig = (im, opts = {}) => `<button class="shot${opts.bg ? ' shot--bg' : ''}" type="button" aria-label="${tx('Ampliar: ')}${esc(im.alt)}">${img(im, { zoom: true, sizes: opts.sizes || '(max-width: 900px) 100vw, 70vw' })}</button>`;
+const fig = (im, opts = {}) => `<button class="shot${opts.bg ? ' shot--bg' : ''}" type="button" aria-label="${tx('Ampliar: ')}${esc(im.alt)}"${im.live ? ` data-live="${liveLogos[im.live] ? 'logo' : 'post'}"` : ''}>${img(im, { zoom: true, sizes: opts.sizes || '(max-width: 900px) 100vw, 70vw' })}${im.live ? liveArt(im.live) : ''}</button>`;
 
 const blocks = {
   lede: (b) => `<p class="lede" data-reveal>${esc(b.text)}</p>`,

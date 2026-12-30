@@ -748,19 +748,20 @@ const projects = [
     facts: [['Entregable', 'Logotipos'], ['Sectores', 'Empresa, educación, salud, turismo, deporte']],
     sections: [
       { id: 'coleccion', label: 'Colección', title: 'Selección de marcas', blocks: [
+        // live: logo animado sobre su lámina (src/logos.js)
         { type: 'grid', cols: 3, images: [
-          b('fs_webp/11f580231532101.688ac527cf8e5.png', 1400, 1200, 'Logotipo de Tecnocomp'),
-          b('fs_webp/d6a42c231532101.688ac527cff40.png', 1400, 1200, 'Logotipo del Congreso Científico'),
-          b('fs_webp/65d7ea231532101.688ac527d0de6.png', 1400, 1200, 'Logotipo de Colibrí Express'),
-          b('fs_webp/0fe24a231532101.688ac527ce806.png', 1400, 1200, 'Logotipo de Best Brand Pacas'),
-          b('fs_webp/41aa27231532101.688ac527d1cdb.png', 1400, 1200, 'Logotipo de ONDS'),
-          b('fs_webp/448731231532101.688ac527cc09c.png', 1400, 1200, 'Logotipo de Peach Metals'),
-          b('fs_webp/f686ff231532101.688ac527cf159.png', 1400, 1200, 'Logotipo de Hotel Walkiria'),
-          b('fs_webp/be0ec7231532101.688ac527d086a.png', 1400, 1200, 'Logotipo del Foro de Robótica Educativa'),
-          b('fs_webp/cfd83d231532101.688ac527cc942.png', 1400, 1200, 'Logotipo de Sport City Club'),
-          b('fs_webp/24d031231532101.688ac527d1580.png', 1400, 1200, 'Logotipo de Diseño Gráfico y Multimedia'),
-          b('fs_webp/a6f20d231532101.688ac527cdc89.png', 1400, 1200, 'Logotipo de CNIA'),
-          b('fs_webp/fce7f0231532101.688ac527d2495.png', 1400, 1200, 'Logotipo de Opto Médico'),
+          { ...l('logo-tecnocomp', 'Logotipo de Tecnocomp'), live: 'tecnocomp' },
+          { ...b('fs_webp/d6a42c231532101.688ac527cff40.png', 1400, 1200, 'Logotipo del Congreso Científico'), live: 'congreso' },
+          { ...b('fs_webp/65d7ea231532101.688ac527d0de6.png', 1400, 1200, 'Logotipo de Colibrí Express'), live: 'colibri' },
+          { ...b('fs_webp/0fe24a231532101.688ac527ce806.png', 1400, 1200, 'Logotipo de Best Brand Pacas'), live: 'best' },
+          { ...b('fs_webp/41aa27231532101.688ac527d1cdb.png', 1400, 1200, 'Logotipo de ONDS'), live: 'onds' },
+          { ...b('fs_webp/448731231532101.688ac527cc09c.png', 1400, 1200, 'Logotipo de Peach Metals'), live: 'peach' },
+          { ...b('fs_webp/f686ff231532101.688ac527cf159.png', 1400, 1200, 'Logotipo de Hotel Walkiria'), live: 'walkiria' },
+          { ...l('logo-foro', 'Logotipo del Foro de Robótica Educativa'), live: 'foro' },
+          { ...b('fs_webp/cfd83d231532101.688ac527cc942.png', 1400, 1200, 'Logotipo de Sport City Club'), live: 'sport' },
+          { ...b('fs_webp/24d031231532101.688ac527d1580.png', 1400, 1200, 'Logotipo de Diseño Gráfico y Multimedia'), live: 'diseno' },
+          { ...b('fs_webp/a6f20d231532101.688ac527cdc89.png', 1400, 1200, 'Logotipo de CNIA'), live: 'cnia' },
+          { ...l('logo-opto', 'Logotipo de Opto Médico'), live: 'opto' },
         ] },
       ] },
     ],
@@ -777,16 +778,16 @@ const projects = [
         { type: 'lede', text: 'Desarrollé campañas digitales completas, desde el concepto y el layout hasta la adaptación multiformato, y preparé el material impreso del equipo de ventas.' },
         { type: 'stats', items: [{ n: 4, pre: '+', suf: '%', label: 'En ventas, con publicidad y materiales gráficos' }] },
         { type: 'posts', title: 'Internet para el hogar', text: 'Una situación cotidiana como gancho y el beneficio en grande.', images: [
-          l('ibw-post-hogar-1', 'Publicación de IBW: Decile adiós a la lentitud'), l('ibw-post-hogar-2', 'Publicación de IBW: Internet confiable para todo lo que haces en casa'), l('ibw-post-hogar-3', 'Publicación de IBW: Tu hogar merece un Internet que sí responda'),
+          l('ibw-post-hogar-1', 'Publicación de IBW: Decile adiós a la lentitud'), l('ibw-post-hogar-2', 'Publicación de IBW: Internet confiable para todo lo que haces en casa'), { ...l('ibw-post-hogar-3', 'Publicación de IBW: Tu hogar merece un Internet que sí responda'), live: 'hogar' },
         ] },
         { type: 'posts', title: 'Televisión IPTV', text: 'Humor y entretenimiento, para mostrar la experiencia antes que el plan.', images: [
-          l('ibw-post-tv-1', 'Publicación de IBW: Series, deportes y programación para toda la familia'), l('ibw-post-tv-2', 'Publicación de IBW: ¿Cansado de la TV que se congela?'), l('ibw-post-tv-3', 'Publicación de IBW: Dale un upgrade a tu forma de ver televisión'),
+          l('ibw-post-tv-1', 'Publicación de IBW: Series, deportes y programación para toda la familia'), { ...l('ibw-post-tv-2', 'Publicación de IBW: ¿Cansado de la TV que se congela?'), live: 'tv' }, l('ibw-post-tv-3', 'Publicación de IBW: Dale un upgrade a tu forma de ver televisión'),
         ] },
         { type: 'posts', title: 'Internet para empresas', text: 'Un tono más sobrio: fondo oscuro, una sola imagen y un mensaje corto.', images: [
-          l('ibw-post-pymes-1', 'Publicación de IBW Pymes: Internet estable para empresas que avanzan'), l('ibw-post-pymes-2', 'Publicación de IBW Pymes: ¿Tu negocio pierde tiempo por mal Internet?'), l('ibw-post-pymes-3', 'Publicación de IBW Pymes: Más estabilidad, más confianza para tu empresa'),
+          l('ibw-post-pymes-1', 'Publicación de IBW Pymes: Internet estable para empresas que avanzan'), { ...l('ibw-post-pymes-2', 'Publicación de IBW Pymes: ¿Tu negocio pierde tiempo por mal Internet?'), live: 'arena' }, l('ibw-post-pymes-3', 'Publicación de IBW Pymes: Más estabilidad, más confianza para tu empresa'),
         ] },
         { type: 'posts', title: 'Promociones y servicios', text: 'Más información por pieza, ordenada para que la oferta se lea primero.', images: [
-          l('ibw-post-promo-1', 'Publicación de IBW: promoción VIP con más velocidad'), l('ibw-post-promo-2', 'Publicación de IBW: Televisión IPTV con canales, películas y series'), l('ibw-post-promo-3', 'Publicación de IBW: Conectividad empresarial con fibra oscura'),
+          { ...l('ibw-post-promo-1', 'Publicación de IBW: promoción VIP con más velocidad'), live: 'vip' }, l('ibw-post-promo-2', 'Publicación de IBW: Televisión IPTV con canales, películas y series'), l('ibw-post-promo-3', 'Publicación de IBW: Conectividad empresarial con fibra oscura'),
         ] },
       ] },
       { id: 'impreso', label: 'Impreso', title: 'Material para el equipo de ventas', blocks: [
@@ -807,22 +808,22 @@ const projects = [
         { type: 'text', text: 'Publicaciones, historias, portadas y anuncios para potenciar la presencia en redes de Best Brand Pacas.' },
         { type: 'posts', title: 'Mes de mamá', text: 'Producto en grande y descuento a la vista, con un mismo sistema gráfico.', images: [
           l('feed-mama-1', 'Publicación de Best Brand Pacas: Porque mamá también merece mimarse, 20% de descuento en sofás'),
-          l('feed-mama-2', 'Publicación de Best Brand Pacas: Tostadas crujientes, mañanas felices, 50% de descuento'),
+          { ...l('feed-mama-2', 'Publicación de Best Brand Pacas: Tostadas crujientes, mañanas felices, 50% de descuento'), live: 'tostada' },
           l('feed-mama-3', 'Publicación de Best Brand Pacas: Sabor y tecnología en un solo lugar, 50% de descuento'),
         ] },
         { type: 'posts', title: 'Mes de papá', text: 'Del saludo a la oferta y la transmisión en vivo.', images: [
           l('feed-papa-1', 'Publicación de Best Brand Pacas: Este mes celebramos a papá y sus pequeños'),
           l('feed-papa-2', 'Publicación de Best Brand Pacas: Mitad de precio, doble de cariño para papá, 50% en toda la tienda'),
-          l('feed-papa-3', 'Publicación de Best Brand Pacas: transmisión en vivo de pacas a las 3:00 p.m.'),
+          { ...l('feed-papa-3', 'Publicación de Best Brand Pacas: transmisión en vivo de pacas a las 3:00 p.m.'), live: 'vivo' },
         ] },
         { type: 'posts', title: 'Verano y descuentos', text: 'Colores intensos y un solo protagonista por pieza.', images: [
-          l('feed-verano-1', 'Publicación de Best Brand Pacas: Siente el sol, vive el verano'),
+          { ...l('feed-verano-1', 'Publicación de Best Brand Pacas: Siente el sol, vive el verano'), live: 'balon' },
           l('feed-verano-2', 'Publicación de Best Brand Pacas: Lady Dresses, renueva tu estilo este verano'),
           l('feed-verano-3', 'Publicación de Best Brand Pacas: juego de sofás con 30% de descuento'),
         ] },
         { type: 'posts', title: 'Producto, servicio y evento', text: 'El mismo lenguaje de marca para vender, informar e invitar.', images: [
           l('feed-marca-1', 'Publicación de Best Brand Pacas: máquina Arcade con 50% de descuento'),
-          l('feed-marca-2', 'Publicación de Best Brand Pacas: Delivery gratis, te lo llevamos hasta donde estés'),
+          { ...l('feed-marca-2', 'Publicación de Best Brand Pacas: Delivery gratis, te lo llevamos hasta donde estés'), live: 'delivery' },
           l('feed-marca-3', 'Publicación de Best Brand Pacas: invitación a la ceremonia de pesaje'),
         ] },
       ] },

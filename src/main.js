@@ -107,6 +107,34 @@
   }, { rootMargin: '0px 0px -8% 0px' });
   $$('[data-reveal]').forEach((el) => revealIO.observe(el));
 
+  /* Microanimaciones (logos y posts): se reproducen al llegar al centro de la pantalla o al pasar el cursor */
+  if (!reduced) {
+    const busy = new WeakSet();
+    const play = async (el) => {
+      if (busy.has(el)) return;
+      busy.add(el);
+      // Los posts mueven capas de imagen: se espera a que estén listas para que no parpadeen
+      await Promise.all($$('.live__art img', el).map((im) => { im.loading = 'eager'; return im.decode().catch(() => {}); }));
+      el.classList.remove('is-playing', 'is-waiting');
+      void el.offsetWidth;
+      el.classList.add('is-playing');
+      // Al terminar se quita la animación: el logo queda con los bordes nítidos y el post vuelve al arte original
+      await Promise.allSettled(el.getAnimations({ subtree: true }).filter((a) => a.animationName).map((a) => a.finished));
+      el.classList.remove('is-playing');
+      busy.delete(el);
+    };
+    // Las de una misma fila arrancan una tras otra. Los logos empiezan antes, para que no se vean láminas vacías al bajar
+    const watch = (margin) => new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, i) => setTimeout(() => play(e.target), i * 220));
+    }, { rootMargin: `${margin} -20% ${margin} -20%` });
+    const liveIO = { logo: watch('-15%'), post: watch('-32%') };
+    $$('[data-live]').forEach((el) => {
+      if (el.dataset.live === 'logo') el.classList.add('is-playing', 'is-waiting'); // esperan en su primer cuadro
+      liveIO[el.dataset.live].observe(el);
+      if (finePointer) el.addEventListener('mouseenter', () => play(el));
+    });
+  }
+
   /* Contadores */
   const countIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {

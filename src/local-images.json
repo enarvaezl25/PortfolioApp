@@ -698,5 +698,20 @@
 "w": 2000,
 "h": 1333,
 "alpha": false
+},
+"logo-tecnocomp": {
+"w": 1400,
+"h": 1200,
+"alpha": false
+},
+"logo-foro": {
+"w": 1400,
+"h": 1200,
+"alpha": false
+},
+"logo-opto": {
+"w": 1400,
+"h": 1200,
+"alpha": false
 }
 }

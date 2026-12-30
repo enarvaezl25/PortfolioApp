@@ -290,6 +290,229 @@ a:hover > .arrow { transform: translate(2px, -2px); }
 .posts__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
 .posts__row .shot { border-radius: 12px; }
 .grid--3 { grid-template-columns: repeat(3, 1fr); }
+/* Microanimaciones. Logos: el SVG de cada logo (src/logos.js) va encima de su lámina. main.js pone is-playing al llegar a ella;
+   is-waiting la deja en su primer cuadro. Sin JS o con movimiento reducido se ve el logo terminado */
+[data-live] { position: relative; }
+[data-live]:hover img { transform: none; }
+.live__svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.is-waiting * { animation-play-state: paused !important; }
+
+/* Piezas comunes: --t inicio, --i orden, --g separación entre piezas */
+.is-playing .lv-up { animation: lv-up .7s calc(var(--t) + var(--i, 0) * var(--g, 0ms)) var(--ease) both; }
+.is-playing .lv-side { animation: lv-side .7s calc(var(--t) + var(--i, 0) * var(--g, 0ms)) var(--ease) both; }
+.lv-pop { transform-box: fill-box; transform-origin: center; }
+.is-playing .lv-pop { animation: lv-pop .55s calc(var(--t) + var(--i, 0) * var(--g, 0ms)) var(--ease) both; }
+@keyframes lv-up { from { opacity: 0; transform: translateY(26px); } }
+@keyframes lv-side { from { opacity: 0; transform: translateX(-34px); } }
+@keyframes lv-pop { from { opacity: 0; transform: scale(.2) rotate(-40deg); } 60% { opacity: 1; transform: scale(1.12) rotate(4deg); } }
+
+/* Tecnocomp: encaja y escribe */
+.tc-i { transform-origin: 290px 557px; }
+.is-playing .tc-i { animation: tc-lock .5s 1.12s var(--ease-in-out) both; }
+.is-playing .tc-p { animation: tc-in .8s calc(.25s + var(--i) * 80ms) var(--ease) both; }
+.is-playing .tc-w { animation: lv-side .7s calc(1.05s + var(--i) * 45ms) var(--ease) both; }
+.is-playing .tc-t { animation: tc-type 1ms calc(1.955s + var(--i) * 55ms) linear both; }
+.is-playing .tc-c { animation: tc-move 1.1s 1.9s steps(20) both, tc-blink 2.3s 1.55s linear both; }
+@keyframes tc-in { from { opacity: 0; transform: translate(var(--x), var(--y)); } 35% { opacity: 1; } }
+@keyframes tc-lock { 45% { transform: scale(1.045); } }
+@keyframes tc-type { from { opacity: 0; } }
+@keyframes tc-move { to { transform: translateX(664px); } }
+@keyframes tc-blink { 0% { opacity: 0; } .1%, 72% { opacity: 1; } 72.1%, 80% { opacity: 0; } 80.1%, 90% { opacity: 1; } 90.1%, 100% { opacity: 0; } }
+
+/* Congreso Científico: la lupa busca y encuentra */
+.cg-atom { transform-origin: 499.5px 562px; }
+.is-playing .cg-head { animation: lv-up .8s .15s var(--ease) both; }
+.is-playing .cg-lens { animation: cg-lens 1.35s .4s var(--ease-in-out) both; }
+.is-playing .cg-atom { animation: cg-atom 1.7s .7s var(--ease) both; }
+@keyframes cg-lens { 0% { opacity: 0; transform: translate(190px, 70px); } 25% { opacity: 1; } 45% { transform: translate(34px, -52px); } 72% { transform: translate(-22px, 12px); } 100% { transform: none; } }
+@keyframes cg-atom { from { transform: rotate(-270deg) scale(.4); } }
+
+/* Colibrí Express: vuela, se sostiene y se posa */
+.cb-wing { transform-origin: 370px 156px; }
+.cb-back { transform-origin: 376px 164px; }
+.is-playing .cb-fly { animation: cb-fly 1.9s .25s both; }
+.is-playing .cb-air { animation: cb-air 1.5s 1.45s var(--ease-in-out) both; }
+.is-playing .cb-wing { animation: cb-wing 2.7s .25s linear both; }
+.is-playing .cb-back { animation: cb-back 2.7s .25s linear both; }
+.is-playing .cb-l { animation: cb-rise .8s calc(1.55s + var(--i) * 28ms) var(--ease) both; }
+@keyframes cb-fly {
+  0% { transform: translate(-960px, 210px) rotate(-10deg); animation-timing-function: cubic-bezier(.3, .5, .3, 1); }
+  62% { transform: translate(26px, -20px) rotate(-3deg); animation-timing-function: var(--ease-in-out); }
+  100% { transform: none; }
+}
+@keyframes cb-air { 0%, 100% { transform: none; } 38% { transform: translateY(9px); } 72% { transform: translateY(-5px); } }
+@keyframes cb-rise { from { transform: translateY(76px); } }
+@keyframes cb-wing{0.0%{transform:rotate(16.0deg) scaleY(0.96)}2.9%{transform:rotate(-58.0deg) scaleY(0.72)}5.8%{transform:rotate(16.0deg) scaleY(0.96)}8.7%{transform:rotate(-58.0deg) scaleY(0.72)}11.6%{transform:rotate(16.0deg) scaleY(0.96)}14.4%{transform:rotate(-58.0deg) scaleY(0.72)}17.3%{transform:rotate(16.0deg) scaleY(0.96)}20.2%{transform:rotate(-58.0deg) scaleY(0.72)}23.1%{transform:rotate(16.0deg) scaleY(0.96)}26.0%{transform:rotate(-58.0deg) scaleY(0.72)}28.9%{transform:rotate(16.0deg) scaleY(0.96)}31.8%{transform:rotate(-58.0deg) scaleY(0.72)}34.7%{transform:rotate(16.0deg) scaleY(0.96)}37.6%{transform:rotate(-58.0deg) scaleY(0.72)}40.4%{transform:rotate(16.0deg) scaleY(0.96)}43.3%{transform:rotate(-58.0deg) scaleY(0.72)}46.2%{transform:rotate(16.0deg) scaleY(0.96)}49.1%{transform:rotate(-56.6deg) scaleY(0.73)}52.0%{transform:rotate(14.5deg) scaleY(0.96)}55.5%{transform:rotate(-47.6deg) scaleY(0.77)}58.9%{transform:rotate(11.8deg) scaleY(0.97)}63.1%{transform:rotate(-36.7deg) scaleY(0.82)}67.3%{transform:rotate(8.5deg) scaleY(0.98)}72.2%{transform:rotate(-23.7deg) scaleY(0.89)}100%{transform:none}}
+@keyframes cb-back{0.0%{transform:rotate(-20.0deg) scaleY(0.90)}2.9%{transform:rotate(44.0deg) scaleY(0.74)}5.8%{transform:rotate(-20.0deg) scaleY(0.90)}8.7%{transform:rotate(44.0deg) scaleY(0.74)}11.6%{transform:rotate(-20.0deg) scaleY(0.90)}14.4%{transform:rotate(44.0deg) scaleY(0.74)}17.3%{transform:rotate(-20.0deg) scaleY(0.90)}20.2%{transform:rotate(44.0deg) scaleY(0.74)}23.1%{transform:rotate(-20.0deg) scaleY(0.90)}26.0%{transform:rotate(44.0deg) scaleY(0.74)}28.9%{transform:rotate(-20.0deg) scaleY(0.90)}31.8%{transform:rotate(44.0deg) scaleY(0.74)}34.7%{transform:rotate(-20.0deg) scaleY(0.90)}37.6%{transform:rotate(44.0deg) scaleY(0.74)}40.4%{transform:rotate(-20.0deg) scaleY(0.90)}43.3%{transform:rotate(44.0deg) scaleY(0.74)}46.2%{transform:rotate(-20.0deg) scaleY(0.90)}49.1%{transform:rotate(43.0deg) scaleY(0.75)}52.0%{transform:rotate(-18.1deg) scaleY(0.91)}55.5%{transform:rotate(36.1deg) scaleY(0.79)}58.9%{transform:rotate(-14.7deg) scaleY(0.93)}63.1%{transform:rotate(27.9deg) scaleY(0.84)}67.3%{transform:rotate(-10.6deg) scaleY(0.95)}72.2%{transform:rotate(18.0deg) scaleY(0.89)}100%{transform:none}}
+
+/* Best Brand Pacas: letras que caen con peso y franja que se desenrolla */
+.bb-drop { transform-box: fill-box; transform-origin: 50% 100%; }
+.bb-band { transform-origin: 445px 711px; }
+.is-playing .bb-drop { animation: bb-drop .6s calc(var(--t) + var(--i) * var(--g)) both; }
+.is-playing .bb-band { animation: bb-band .7s 1.25s var(--ease) both; }
+@keyframes bb-drop { 0% { opacity: 0; transform: translateY(-190px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 20% { opacity: 1; } 58% { transform: none; animation-timing-function: var(--ease); } 74% { transform: scale(1.03, .93); } 100% { transform: none; } }
+@keyframes bb-band { from { transform: scaleX(0); } }
+
+/* ONDS: los anillos giran hasta alinearse */
+.od-ring, .od-core { transform-origin: 425px 600px; }
+.od-bar { transform-origin: 537px 600px; }
+.is-playing .od-ring { animation: od-ring 1.5s calc(.2s + var(--i) * 70ms) var(--ease) both; }
+.is-playing .od-core { animation: od-core .9s var(--t) var(--ease) both; }
+.is-playing .od-bar { animation: od-bar .6s .75s var(--ease) both; }
+@keyframes od-ring { from { opacity: 0; transform: rotate(var(--a)); } 30% { opacity: 1; } }
+@keyframes od-core { from { opacity: 0; transform: scale(0); } }
+@keyframes od-bar { from { transform: scaleY(0); } }
+
+/* Peach Metals: se levanta el techo y se coloca la chimenea */
+.pm-roof { transform-origin: 698px 614px; }
+.is-playing .pm-roof { animation: pm-roof .95s .2s var(--ease) both; }
+.is-playing .pm-top { animation: pm-top .6s .75s both; }
+@keyframes pm-roof { from { opacity: 0; transform: scale(1.12, 0); } 25% { opacity: 1; } }
+@keyframes pm-top { 0% { opacity: 0; transform: translateY(-120px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 25% { opacity: 1; } 60% { transform: none; animation-timing-function: var(--ease); } 78% { transform: translateY(-9px); } 100% { transform: none; } }
+
+/* Hotel Walkiria: la W se pinta de arriba abajo */
+.is-playing .wk-c { animation: wk-c .65s var(--t) var(--ease-in-out) both; }
+.is-playing .wk-c--2 { animation-duration: .8s; }
+@keyframes wk-c { from { opacity: 1; } 99% { opacity: 1; } to { opacity: 0; transform: translateY(272px); } }
+
+/* Foro de Robótica: el lápiz traza y crecen los circuitos */
+.fr-tip { transform-origin: 647px 639px; }
+.fr-base { transform-origin: 651px 635px; }
+.is-playing .fr-tip { animation: fr-tip .8s .15s var(--ease) both; }
+.is-playing .fr-base { animation: bb-band .8s .4s var(--ease) both; }
+.is-playing .fr-c { animation: fr-c 1.1s .5s var(--ease-in-out) both; }
+@keyframes fr-tip { from { opacity: 0; transform: translate(150px, -150px); } 40% { opacity: 1; } }
+@keyframes fr-c { from { opacity: 1; } 99% { opacity: 1; } to { opacity: 0; transform: translate(240px, -240px); } }
+
+/* Sport City Club: la S entra girando */
+.sp-b { transform-origin: 670.5px 535px; }
+.is-playing .sp-b { animation: sp-b 1.1s .2s var(--ease) both; }
+.is-playing .sp-b--2 { animation-delay: .28s; }
+@keyframes sp-b { from { opacity: 0; transform: rotate(-200deg) scale(.55); } 35% { opacity: 1; } }
+
+/* Diseño Gráfico y Multimedia: las curvas arman la D y la plumilla se posa */
+.dg-d { transform-origin: 535px 730px; }
+.dg-arc { transform-origin: 700px 590px; }
+.dg-wave { transform-origin: 732px 506px; }
+.is-playing .dg-d { animation: dg-d .9s .2s var(--ease) both; }
+.is-playing .dg-arc { animation: dg-arc 1s .45s var(--ease) both; }
+.is-playing .dg-wave { animation: dg-wave .9s .7s var(--ease) both; }
+.is-playing .dg-nib { animation: dg-nib 1.2s .75s var(--ease-in-out) both; }
+@keyframes dg-d { from { opacity: 0; transform: scale(.72); } }
+@keyframes dg-arc { from { opacity: 0; transform: rotate(-70deg); } }
+@keyframes dg-wave { from { opacity: 0; transform: rotate(48deg) scale(.7); } }
+@keyframes dg-nib { 0% { opacity: 0; transform: translate(-300px, -285px); } 20% { opacity: 1; } 55% { transform: translate(14px, -190px); } 100% { transform: none; } }
+
+/* CNIA: se enciende el bombillo */
+.cn-bulb { transform-origin: 693px 552px; }
+.cn-bar { transform-origin: 880px 632px; }
+.is-playing .cn-bulb { animation: cn-bulb 1s .75s linear both; }
+.is-playing .cn-bar { animation: od-bar .6s .95s var(--ease) both; }
+@keyframes cn-bulb { 0% { opacity: 0; transform: translateY(10px) scale(.7); } 22% { opacity: .22; transform: none; } 45% { opacity: .22; } 48%, 54% { opacity: 1; } 57%, 66% { opacity: .3; } 69%, 100% { opacity: 1; } }
+
+/* Opto Médico: se traza, parpadea y enfoca */
+.om-eye { transform-origin: 720.9px 512.9px; }
+.is-playing .om-l { stroke-dasharray: 1.01 1.02; animation: om-draw 1.15s .25s var(--ease-in-out) both; }
+.is-playing .om-l--mid { animation-duration: .85s; animation-delay: .5s; }
+.is-playing .om-eye { animation: om-blink 1.15s 1.6s var(--ease-in-out) both; }
+.is-playing .om-name { animation: om-focus 1.95s 1.15s linear both; }
+@keyframes om-draw { 0% { stroke-dashoffset: 1.015; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; } }
+@keyframes om-blink { 0% { transform: none; } 11% { transform: scaleY(.06); } 26%, 58% { transform: none; } 69% { transform: scaleY(.06); } 88%, 100% { transform: none; } }
+@keyframes om-focus { 0% { opacity: 0; filter: blur(9px); } 26%, 29% { opacity: .75; filter: blur(6px); } 38%, 62% { opacity: .9; filter: blur(2.5px); } 74%, 100% { opacity: 1; filter: none; } }
+
+/* Posts en movimiento: las capas (src/posts.js) solo se ven mientras se mueven; empiezan y terminan sobre el arte original */
+.live__art { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; container-type: inline-size; }
+.is-playing .live__art { visibility: visible; }
+.live__art img, .live__art svg { position: absolute; max-width: none; height: auto; transition: none; }
+.live__art svg { inset: 0; width: 100%; height: 100%; }
+
+/* IBW, fibra: la luz recorre los hilos y llega al Wi-Fi */
+.pv-light { -webkit-mask: linear-gradient(195deg, #0000 38%, #000 49%, #000 51%, #0000 62%) 0 100% / 100% 300% no-repeat; mask: linear-gradient(195deg, #0000 38%, #000 49%, #000 51%, #0000 62%) 0 100% / 100% 300% no-repeat; }
+.is-playing .pv-light { animation: pv-light 2.1s .1s cubic-bezier(.45, .1, .55, .9) 2 both; }
+.is-playing .pv-wifi { animation: pv-beat .8s 1.15s var(--ease) both, pv-beat .8s 3.25s var(--ease); }
+@keyframes pv-light { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes pv-beat { 0%, 100% { transform: none; } 35% { transform: scale(1.22); } }
+
+/* IBW, emojis: carcajada */
+.is-playing .pv-laugh { animation: pv-laugh 1.9s calc(.1s + var(--t)) var(--ease-in-out) both; }
+@keyframes pv-laugh {
+  0%, 100% { transform: none; }
+  9%, 29%, 49% { transform: translateY(-1.5cqw) rotate(-4deg); }
+  19%, 39% { transform: translateY(.4cqw) rotate(2.5deg); }
+  59% { transform: translateY(.3cqw) rotate(1.6deg); }
+  70% { transform: translateY(-.8cqw) rotate(-2deg); }
+  82% { transform: rotate(1deg); }
+}
+
+/* IBW, reloj: los granos caen acelerando y salpican */
+.is-playing .pv-grain { animation: pv-grain .95s calc(.1s + var(--t)) linear 4 both; }
+.is-playing .pv-slide { animation: pv-slide 1.6s var(--t) linear 2 both; }
+.is-playing .pv-splash { animation: pv-splash .7s var(--t) var(--ease) 4 both; }
+@keyframes pv-grain { 0% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.4, 0, .9, .7); } 12% { opacity: 1; } 100% { opacity: .55; transform: translate(var(--x), 214px); } }
+@keyframes pv-slide { 0% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 20% { opacity: .85; } 85% { opacity: .85; } 100% { opacity: 0; transform: translate(var(--x), 136px); } }
+@keyframes pv-splash { 0% { opacity: 0; transform: none; } 15% { opacity: .9; } 55% { transform: translate(calc(var(--x) * .6), var(--y)); } 100% { opacity: 0; transform: translate(var(--x), 4px); } }
+
+/* IBW, VIP: brillo y destellos */
+.pv-shine { -webkit-mask: linear-gradient(105deg, #0000 42%, #000c 50%, #0000 58%) 100% 0 / 300% 100% no-repeat; mask: linear-gradient(105deg, #0000 42%, #000c 50%, #0000 58%) 100% 0 / 300% 100% no-repeat; }
+.pv-star { transform-box: fill-box; transform-origin: center; }
+.is-playing .pv-shine { animation: pv-shine 1.3s .15s var(--ease-in-out) 2 both; }
+.is-playing .pv-star { animation: pv-star .8s var(--t) var(--ease) both, pv-star .8s calc(var(--t) + 1.3s) var(--ease); }
+@keyframes pv-shine { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes pv-star { 0%, 100% { opacity: 0; transform: scale(0); } 40% { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+/* Best Brand Pacas, tostadora: la ranura recorta la tostada cuando baja */
+.pv-slot { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 36.4%, 64.3% 30.75%, 55.6% 29.35%, 47.8% 28.1%, 0 21%); }
+.pv-toast { transform-origin: 50% 90%; }
+.is-playing .pv-toast { animation: pv-toast 2.5s .1s both; }
+.is-playing .pv-steam { animation: pv-steam 2.2s var(--t) linear both; }
+@keyframes pv-toast {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  13%, 44% { transform: translateY(98%); animation-timing-function: cubic-bezier(.1, .7, .3, 1); }
+  58% { transform: translateY(-50%) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  71% { transform: translateY(7%) rotate(1deg); animation-timing-function: var(--ease); }
+  82% { transform: translateY(-7%); animation-timing-function: var(--ease-in-out); }
+  100% { transform: none; }
+}
+@keyframes pv-steam { 0% { opacity: 0; transform: translateY(14%) scale(var(--f), .8); } 35% { opacity: .8; } 100% { opacity: 0; transform: translateY(-24%) scale(calc(var(--f) * 1.25), 1.1); } }
+
+/* Best Brand Pacas, en vivo: los íconos flotan y LIVE late */
+.is-playing .pv-float { animation: pv-float 2.6s var(--t) var(--ease-in-out) both; }
+.is-playing .pv-float--2 { animation-name: pv-float-2; }
+.is-playing .pv-pulse { animation: pv-pulse .85s .15s var(--ease-in-out) 3 both; }
+@keyframes pv-float { 0%, 100% { transform: none; } 25% { transform: translateY(-2.6cqw) rotate(-9deg); } 55% { transform: translateY(1.3cqw) rotate(6deg); } 80% { transform: translateY(-.7cqw) rotate(-2deg); } }
+@keyframes pv-float-2 { 0%, 100% { transform: none; } 14% { transform: translateY(-1.6cqw) scale(1.16); } 26% { transform: translateY(-1.8cqw) scale(1.02); } 38% { transform: translateY(-1.6cqw) scale(1.16); } 66% { transform: translateY(1.2cqw) rotate(-6deg); } }
+@keyframes pv-pulse { 0%, 100% { transform: none; } 45% { transform: scale(1.09); } }
+
+/* Best Brand Pacas, balón: salta girando y se aplasta al caer */
+.pv-ball { transform-origin: 50% 50%; }
+.is-playing .pv-ball { animation: pv-ball 2s .1s both; }
+@keyframes pv-ball {
+  0% { transform: none; animation-timing-function: var(--ease-in-out); }
+  10% { transform: translateY(1.2cqw) scale(1.07, .9) rotate(0deg); animation-timing-function: cubic-bezier(.15, .6, .45, 1); }
+  42% { transform: translateY(-24cqw) scale(1) rotate(190deg); animation-timing-function: cubic-bezier(.55, 0, .85, .4); }
+  70% { transform: translateY(1.2cqw) scale(1.07, .9) rotate(360deg); animation-timing-function: cubic-bezier(.15, .6, .45, 1); }
+  84% { transform: translateY(-3.6cqw) scale(1) rotate(360deg); animation-timing-function: cubic-bezier(.55, 0, .85, .4); }
+  100% { transform: translateY(0) scale(1) rotate(360deg); }
+}
+
+/* Best Brand Pacas, delivery: la moto toma impulso y el marcador cae */
+.pv-pin { transform-origin: 58% 100%; }
+.pv-moto { transform-origin: 60% 90%; }
+.pv-ring { transform-box: fill-box; transform-origin: center; }
+.is-playing .pv-moto { animation: pv-moto 1.1s .1s var(--ease-in-out) both; }
+.is-playing .pv-pin { animation: pv-pin 1.5s .55s both; }
+.is-playing .pv-ring { animation: pv-ring 1.1s var(--t) var(--ease) both; }
+@keyframes pv-moto { 0%, 100% { transform: none; } 28% { transform: translate(-1.5cqw, -.5cqw) rotate(1.6deg); } 58% { transform: translate(1cqw, .35cqw) rotate(-1.8deg); } 80% { transform: translate(-.2cqw, 0) rotate(.6deg); } }
+@keyframes pv-pin {
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  27% { transform: translateY(-9.4cqw); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  46% { transform: none; animation-timing-function: var(--ease); }
+  53% { transform: scale(1.09, .9); animation-timing-function: var(--ease); }
+  69% { transform: translateY(-2.2cqw) scale(.98, 1.03); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  84%, 100% { transform: none; }
+}
+@keyframes pv-ring { 0% { opacity: 0; transform: scale(.1); } 25% { opacity: .95; } 100% { opacity: 0; transform: scale(1.5); } }
+
 .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .swatch { display: grid; gap: 2px; text-align: left; }
 .swatch__chip { display: block; height: clamp(64px, 8vw, 116px); border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(6 32 47 / .12); margin-bottom: 6px; transition: transform var(--t-base) var(--ease); }

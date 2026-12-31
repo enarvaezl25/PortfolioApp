@@ -19,7 +19,7 @@ const LANGS = {
 };
 // Direcciones en inglés de los proyectos cuyo nombre está en español
 const EN_SLUGS = { 'biblioteca-unan': 'unan-library', 'revistas-unan': 'unan-journals', 'sitios-corporativos': 'corporate-websites', 'congreso-cientifico': 'scientific-congress' };
-const NOT_TEXT = new Set(['src', 'slug', 'id', 'type', 'live', 'fit', 'cats', 'accent', 'on', 'soft', 'coverBg', 'email', 'behance', 'linkedin', 'cv', 'cvEn', 'analyticsToken', 'pre', 'suf']);
+const NOT_TEXT = new Set(['src', 'slug', 'id', 'type', 'live', 'fit', 'cats', 'accent', 'on', 'soft', 'coverBg', 'email', 'behance', 'linkedin', 'cv', 'cvEn', 'analyticsToken', 'googleVerification', 'pre', 'suf']);
 const missing = new Set();
 let lang = 'es';
 let { site, projects, CATS } = data;
@@ -220,7 +220,8 @@ ${image && process.env.URL ? `<meta property="og:url" content="${esc(process.env
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">` : ''}
 ${ld ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : '<meta name="robots" content="noindex">'}
-<meta name="theme-color" content="${accent || '#ECEFF1'}">
+${active === 'home' && site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">
+` : ''}<meta name="theme-color" content="${accent || '#ECEFF1'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

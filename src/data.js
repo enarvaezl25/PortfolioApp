@@ -30,6 +30,8 @@ const site = {
   ],
   // Cloudflare Web Analytics: el token es público, va visible en cada página
   analyticsToken: '4c850b0926734289b17713874fc85c66',
+  // Google Search Console, método "Etiqueta HTML": solo el valor de content
+  googleVerification: 'lXoQ3rB8Z2Ccd3YnFtfoDViRFa9cAJliq_bGPrBhwcQ',
   description: 'Portfolio de Enoc Narváez, diseñador UX/UI y diseñador gráfico en Managua, Nicaragua. Interfaces, sitios web, identidad de marca y diseño editorial.',
   bio: 'Diseño interfaces, marcas y piezas gráficas con más de 5 años de experiencia en proyectos institucionales, educativos y comerciales, en Nicaragua y a nivel internacional.',
   clients: ['Grupo LAFISE', 'IBW Nicaragua', 'TK Analytic', 'UNAN‑Managua', 'All Florida Marketing', 'Tecnocomp', 'INATEC', 'Best Brand Pacas', 'INCODEGSA', 'Children Believe'],

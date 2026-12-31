@@ -47,9 +47,16 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const catLabel = (p) => p.cats.map((c) => CATS[c]).join(' · ');
 
 const logoSvg = (cls = '') => `<svg class="${cls}" viewBox="0 0 ${logo.w} ${logo.h}" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${logo.d}"/></svg>`;
+// Dirección pública del sitio, para el mapa del sitio y los datos estructurados
+const ORIGIN = process.env.URL || 'https://enarvaezdesigner.netlify.app';
+// Flechas dibujadas: como texto obligaban a descargar otra parte de la tipografía
+const arrowTo = (d) => `<svg class="arrow-h" viewBox="0 0 24 24" aria-hidden="true"><path d="${d === 'left' ? 'M20 12H4M10 6l-6 6 6 6' : 'M4 12h16M14 6l6 6-6 6'}" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
 const arrow = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
-const img = (im, { cls = '', eager = false, sizes = '100vw', zoom = false } = {}) => `<img class="${cls}" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" sizes="${sizes}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${zoom ? ' data-zoom' : ''}>`;
+// Versión de 800 px de cada imagen (public/img/m/, la genera scripts/imagenes/variantes.py): el navegador elige la que necesita
+const small = (src) => { const s = src.replace(/^\/img\//, '/img/m/'); return s !== src && fs.existsSync(path.join(__dirname, 'public', s)) ? s : ''; };
+const srcset = (im) => { const s = small(im.src); return s ? ` srcset="${esc(s)} 800w, ${esc(im.src)} ${im.w}w"` : ''; };
+const img = (im, { cls = '', eager = false, sizes = '100vw', zoom = false } = {}) => `<img class="${cls}" src="${esc(im.src)}"${srcset(im)} alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" sizes="${sizes}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${zoom ? ' data-zoom' : ''}>`;
 
 const statBlock = (s) => `<div class="stat"><div class="stat__n" data-count="${s.n}" data-pre="${esc(s.pre || '')}" data-suf="${esc(s.suf)}">${esc(s.pre || '')}${s.n}${esc(s.suf)}</div><p>${esc(s.label)}</p></div>`;
 
@@ -188,7 +195,7 @@ const contact = () => `<dialog class="contact" data-contact-dialog aria-labelled
   </div>
 </dialog>`;
 
-const page = ({ title, desc, body, accent, on, soft, active, image, paths, share = {} }) => `<!doctype html>
+const page = ({ title, desc, body, accent, on, soft, active, image, paths, share = {}, ld }) => `<!doctype html>
 <html lang="${lang}"${active === 'home' ? ' class="is-home"' : ''}>
 <head>
 <meta charset="utf-8">
@@ -212,6 +219,7 @@ ${image && process.env.URL ? `<meta property="og:url" content="${esc(process.env
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">` : ''}
+${ld ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : '<meta name="robots" content="noindex">'}
 <meta name="theme-color" content="${accent || '#ECEFF1'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -228,9 +236,9 @@ ${footer()}
 ${contact()}
 <div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="${tx('Imagen ampliada')}">
   <button class="lightbox__close" type="button" aria-label="${tx('Cerrar')}">${tx('Cerrar')}</button>
-  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="${tx('Imagen anterior')}">←</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="${tx('Imagen anterior')}">${arrowTo('left')}</button>
   <img alt="">
-  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="${tx('Imagen siguiente')}">→</button>
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="${tx('Imagen siguiente')}">${arrowTo('right')}</button>
   <span class="lightbox__count mono" aria-live="polite"></span>
 </div>
 <div class="cursor" data-cursor aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
@@ -250,9 +258,9 @@ const cropStyle = (p) => (p.coverCrop ? `;--img-h:${100 + p.coverCrop}%;--img-y:
 const vtStyle = (p) => `view-transition-name:cover-${p.slug}`;
 
 // Card: la portada ocupa todo el ancho, sin fondo de color; nombre y etiquetas debajo
-const card = (p) => `<li class="card" data-cats="${p.cats.join(' ')}" data-card>
+const card = (p, i, list, first = false) => `<li class="card" data-cats="${p.cats.join(' ')}" data-card>
   <a href="${casePath(p.slug)}" data-case data-preview="${esc(p.cover.src)}">
-    <div class="card__tile card__tile--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}${cropStyle(p)}">${img(p.cover, { sizes: '(max-width: 760px) 100vw, 50vw' })}${liveCovers[p.slug] ? liveCovers[p.slug]() : ''}</div>
+    <div class="card__tile card__tile--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}${cropStyle(p)}">${img(p.cover, { eager: first, sizes: '(max-width: 760px) 100vw, 50vw' })}${liveCovers[p.slug] ? liveCovers[p.slug]() : ''}</div>
     <div class="card__meta">
       <h3><span class="card__name">${esc(p.title)}</span><span class="card__kind">, ${esc(p.kind)}</span></h3>
       <ul class="tags">${p.cats.map((c) => `<li>${CATS[c]}</li>`).join('')}${p.chip ? `<li class="tag--hi">${esc(p.chip)}</li>` : ''}<li>${esc(p.year)}</li></ul>
@@ -283,7 +291,8 @@ const home = () => `<main id="contenido">
   </section>
 
   <section class="work" id="trabajo">
-    <ul class="cards">${projects.filter((p) => p.featured).sort((x, y) => x.featured - y.featured).map(card).join('')}</ul>
+    <h2 class="vh">${tx('Proyectos destacados')}</h2>
+    <ul class="cards">${projects.filter((p) => p.featured).sort((x, y) => x.featured - y.featured).map((p, i, l) => card(p, i, l, i === 0)).join('')}</ul>
     <a class="work__more" href="${to().projects}">${tx('Ver todos los proyectos')} ${arrow}</a>
   </section>
 </main>`;
@@ -295,8 +304,9 @@ const archive = () => `<main id="contenido">
     <p class="intro__lede" data-words style="--d:.2s">${tx('Interfaces, sitios web, identidad de marca y piezas gráficas, de {n} proyectos para equipos en Nicaragua y el extranjero.').replace('{n}', projects.length)}</p>
   </section>
   <section class="work">
+    <h2 class="vh">${tx('Todos los proyectos')}</h2>
     ${filters(projects)}
-    <ul class="cards" data-cards>${projects.map(card).join('')}</ul>
+    <ul class="cards" data-cards>${projects.map((p, i, l) => card(p, i, l, i === 0)).join('')}</ul>
   </section>
 </main>`;
 
@@ -318,7 +328,7 @@ const about = () => `<main id="contenido" class="about-page">
     <h2 class="display" data-reveal>${tx('Diseño que se nota en los números')}</h2>
     <ul class="impact__grid">
       ${site.impact.map((s, i) => {
-        const inner = `<span class="impact__tag">${esc(s.tag)}</span><span class="impact__n" data-count="${s.n}" data-pre="${esc(s.pre)}" data-suf="${esc(s.suf)}">${esc(s.pre)}${s.n}${esc(s.suf)}</span><span class="impact__label">${esc(s.label)}</span><span class="impact__source">${esc(s.source)}${s.slug ? ' →' : ''}</span>`;
+        const inner = `<span class="impact__tag">${esc(s.tag)}</span><span class="impact__n" data-count="${s.n}" data-pre="${esc(s.pre)}" data-suf="${esc(s.suf)}">${esc(s.pre)}${s.n}${esc(s.suf)}</span><span class="impact__label">${esc(s.label)}</span><span class="impact__source">${esc(s.source)}${s.slug ? ` ${arrowTo('right')}` : ''}</span>`;
         return `<li class="impact__card impact__card--${i + 1}" data-reveal>${s.slug ? `<a href="${casePath(s.slug)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
       }).join('')}
     </ul>
@@ -393,7 +403,7 @@ const caseBody = (p, i) => {
   return `<div class="progress" data-progress aria-hidden="true"></div>
 <main id="contenido" class="case">
   <section class="case__head">
-    <a class="mono case__back" href="${to().projects}">← ${tx('Proyectos')}</a>
+    <a class="mono case__back" href="${to().projects}">${arrowTo('left')} ${tx('Proyectos')}</a>
     <h1 class="case__title">${esc(p.title)}</h1>
     <p class="case__tag">${esc(p.tagline)}</p>
     ${facts(p)}
@@ -412,7 +422,7 @@ const caseBody = (p, i) => {
   </div>
   ${p.outro ? outro(p) : ''}
   <section class="next">
-    <p class="mono">${tx('Siguientes proyectos')}</p>
+    <h2 class="mono next__t">${tx('Siguientes proyectos')}</h2>
     <ul class="cards">${[next, projects[(i + 2) % projects.length]].map(card).join('')}</ul>
   </section>
 </main>`;
@@ -443,6 +453,13 @@ write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -14 ${
 // Vista previa al compartir: logo y URL. Sube el número de v cuando cambie la imagen, para que las apps no muestren la que tenían guardada
 const OG_HOME = '/og/home.jpg?v=2';
 
+// Datos estructurados (schema.org): quién es, qué hace y qué es cada página. Todo sale de data.js
+const abs = (p) => ORIGIN + p;
+const person = () => ({ '@type': 'Person', '@id': `${ORIGIN}/#enoc`, name: site.name, url: abs(to().home), image: abs('/img/enoc.webp'), jobTitle: site.role, description: site.pitch, worksFor: { '@type': 'Organization', name: site.now[0].at }, address: { '@type': 'PostalAddress', addressLocality: 'Managua', addressCountry: 'NI' }, knowsAbout: ['UX/UI', ...site.tools], sameAs: [site.behance, site.linkedin] });
+const website = () => ({ '@type': 'WebSite', '@id': `${ORIGIN}/#sitio`, name: site.name, url: `${ORIGIN}/`, inLanguage: ['es', 'en'], publisher: { '@id': `${ORIGIN}/#enoc` } });
+const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })) });
+const work = (p) => ({ '@type': 'CreativeWork', '@id': `${abs(casePath(p.slug))}#proyecto`, name: p.title, headline: p.kind, description: p.tagline, url: abs(casePath(p.slug)), image: abs(p.cover.src), inLanguage: lang, genre: p.cats.map((c) => CATS[c]), author: { '@type': 'Person', '@id': `${ORIGIN}/#enoc`, name: site.name }, ...(/^\d{4}$/.test(p.year) ? { dateCreated: p.year } : { temporalCoverage: p.year.replace(/\s*–\s*/, '/') }) });
+
 const both = (f) => ({ es: f('es'), en: f('en') });
 const publish = (paths, opts) => write(`${paths[lang].slice(1)}index.html`, page({ ...opts, paths }));
 let count = 0;
@@ -451,7 +468,8 @@ Object.keys(LANGS).forEach((l) => {
   useLang(l);
 
   publish(both((x) => LANGS[x].home), {
-    title: `${site.name} · ${site.role}`,
+    title: `${site.name} · ${tx('Diseñador UX/UI y gráfico en Nicaragua')}`,
+    ld: [website(), person()],
     desc: site.description,
     body: home(),
     active: 'home',
@@ -460,7 +478,9 @@ Object.keys(LANGS).forEach((l) => {
   });
 
   publish(both((x) => LANGS[x].projects), {
-    title: `${tx('Proyectos')} · ${site.name}`,
+    title: `${tx('Proyectos de UX/UI, web y branding')} · ${site.name}`,
+    share: { title: `${tx('Proyectos')} · ${site.name}` },
+    ld: [{ '@type': 'CollectionPage', name: tx('Proyectos'), url: abs(to().projects), inLanguage: lang, isPartOf: { '@id': `${ORIGIN}/#sitio` }, mainEntity: { '@type': 'ItemList', itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: abs(casePath(p.slug)) })) } }, crumbs([[site.name, to().home], [tx('Proyectos'), to().projects]])],
     desc: tx('Todos los proyectos de {name}: UX/UI, web, branding y diseño gráfico.').replace('{name}', site.name),
     body: archive(),
     active: 'work',
@@ -468,7 +488,9 @@ Object.keys(LANGS).forEach((l) => {
   });
 
   publish(both((x) => LANGS[x].about), {
-    title: `${tx('Sobre mí')} · ${site.name}`,
+    title: `${tx('Sobre mí: diseñador UX/UI en Managua')} · ${site.name}`,
+    share: { title: `${tx('Sobre mí')} · ${site.name}` },
+    ld: [{ '@type': 'ProfilePage', url: abs(to().about), inLanguage: lang, mainEntity: person() }, crumbs([[site.name, to().home], [tx('Sobre mí'), to().about]])],
     desc: tx('{role} en {city}. Experiencia, resultados y forma de trabajo.').replace('{role}', site.role).replace('{city}', site.city),
     body: about(),
     active: 'about',
@@ -476,7 +498,9 @@ Object.keys(LANGS).forEach((l) => {
   });
 
   projects.forEach((p, i) => publish(both((x) => casePath(p.slug, x)), {
-    title: `${p.title} · ${site.name}`,
+    title: `${p.title}: ${p.seo} · ${site.name}`,
+    share: { title: `${p.title} · ${site.name}` },
+    ld: [work(p), crumbs([[site.name, to().home], [tx('Proyectos'), to().projects], [p.title, casePath(p.slug)]])],
     desc: `${p.kind}. ${p.tagline}`,
     body: caseBody(p, i),
     accent: p.accent, on: p.on, soft: p.soft,
@@ -493,6 +517,15 @@ Object.keys(LANGS).forEach((l) => {
   }));
   count += projects.length + 4;
 });
+
+// Mapa del sitio con las dos versiones de cada página, y robots.txt para que los buscadores lo encuentren
+const urls = [...['home', 'projects', 'about'].map((k) => both((x) => LANGS[x][k])), ...data.projects.map((p) => both((x) => casePath(p.slug, x)))];
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.flatMap((u) => ['es', 'en'].map((l) => `<url><loc>${ORIGIN}${u[l]}</loc><xhtml:link rel="alternate" hreflang="es" href="${ORIGIN}${u.es}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${u.en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${u.es}"/></url>`)).join('\n')}
+</urlset>
+`);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 
 console.log(`Listo: ${count} páginas en dist/ (español e inglés)`);
 if (missing.size) console.warn(`\nFalta la versión en inglés de ${missing.size} textos. Agrégala en src/en.js:\n${[...missing].map((s) => `  - ${s}`).join('\n')}`);

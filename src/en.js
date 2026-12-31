@@ -97,11 +97,11 @@ const en = {
   "Portal actual": "Current portal",
 
   // Contenido
-  "Diseñador visual y UX/UI": "Visual & UX/UI Designer",
+  "Diseñador UX/UI y diseñador gráfico": "UX/UI and Graphic Designer",
   "Diseñador SSr UX/UI | Diseñador gráfico que transforma procesos complejos en productos digitales claros y fáciles de usar, que conectan con las personas y mueven los resultados del negocio.": "Mid-level UX/UI Designer | Graphic designer who turns complex processes into clear, easy-to-use digital products that connect with people and move the business forward.",
   "Diseñador SSr UX/UI | Diseñador gráfico": "Mid-level UX/UI Designer | Graphic Designer",
   "Diseñador Semi Senior UX/UI": "Mid-level UX/UI Designer",
-  "Portfolio de Enoc Narváez, diseñador visual y UX/UI en Managua, Nicaragua. Interfaces, sitios web, identidad de marca y diseño editorial.": "Portfolio of Enoc Narváez, a visual and UX/UI designer based in Managua, Nicaragua. Interfaces, websites, brand identity and editorial design.",
+  "Portfolio de Enoc Narváez, diseñador UX/UI y diseñador gráfico en Managua, Nicaragua. Interfaces, sitios web, identidad de marca y diseño editorial.": "Portfolio of Enoc Narváez, a UX/UI and graphic designer based in Managua, Nicaragua. Interfaces, websites, brand identity and editorial design.",
   "Diseño interfaces, marcas y piezas gráficas con más de 5 años de experiencia en proyectos institucionales, educativos y comerciales, en Nicaragua y a nivel internacional.": "I design interfaces, brands and graphic pieces, with 5+ years of experience on institutional, educational and commercial projects in Nicaragua and abroad.",
   "Tráfico web": "Web traffic",
   "de visitas frente al sitio anterior": "in visits over the previous site",
@@ -931,6 +931,29 @@ const en = {
   "Boletín Biblioteca Informa": "Biblioteca Informa newsletter",
   "Diseño y diagramación del boletín de la Biblioteca Central de la UNAN‑Managua, para fortalecer su comunicación interna y externa.": "Design and layout of the UNAN‑Managua Central Library newsletter, to strengthen its internal and external communication.",
   "Boletín Biblioteca Informa abierto en las páginas 12 y 13": "Biblioteca Informa newsletter open on pages 12 and 13",
+
+  // Títulos para buscadores (la pestaña y los resultados de Google)
+  "Proyectos destacados": "Featured projects",
+  "Todos los proyectos": "All projects",
+  "Diseñador UX/UI y gráfico en Nicaragua": "UX/UI & Graphic Designer in Nicaragua",
+  "Proyectos de UX/UI, web y branding": "UX/UI, web and branding projects",
+  "Sobre mí: diseñador UX/UI en Managua": "About: UX/UI designer in Managua",
+  "UX/UI de un CRM": "CRM UX/UI design",
+  "UX/UI de plataforma de eventos": "event platform UX/UI design",
+  "UX/UI de plataforma de RR. HH.": "HR platform UX/UI design",
+  "diseño web y UI para restaurantes": "restaurant web and UI design",
+  "e-commerce y rebranding": "e-commerce and rebranding",
+  "diseño web inmobiliario": "real estate website design",
+  "diseño web y UX": "web and UX design",
+  "diseño web académico": "academic website design",
+  "diseño web para empresas": "web design for companies",
+  "diseño de manual de marca": "brand guidelines design",
+  "rediseño de marca": "brand redesign",
+  "identidad visual de evento": "event visual identity",
+  "diseño de logotipos": "logo design",
+  "diseño de campañas digitales": "digital campaign design",
+  "diseño para redes sociales": "content and post design",
+  "diseño de informes y catálogos": "report and catalog design",
 
   // Encabezado de cada proyecto
   "Pausar la animación": "Pause the animation",

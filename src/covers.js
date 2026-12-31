@@ -1,8 +1,9 @@
 // Portadas animadas de los proyectos destacados: capas de la misma portada (public/img/vivos/pt-*) que terminan en su sitio exacto.
 // --z: cuánto se mueve cada capa con el puntero; --t: cuándo entra. El movimiento está en styles.css.
+// Se descargan cuando la card se acerca a la pantalla (main.js), para que no frenen la carga.
 // Las capas y su posición (src/covers-vivos.json) salen de scripts/portadas-vivas/capas.py
 const P = require('./covers-vivos.json');
-const layer = (name, cls = '', style = '') => { const q = P[name]; return `<img class="pt${cls && ` ${cls}`}" src="/img/vivos/pt-${name}.webp" width="${q.pw}" height="${q.ph}" alt="" loading="lazy" decoding="async" style="left:${q.x}%;top:${q.y}%;width:${q.w}%${style && `;${style}`}">`; };
+const layer = (name, cls = '', style = '') => { const q = P[name]; return `<img class="pt${cls && ` ${cls}`}" data-src="/img/vivos/pt-${name}.webp" width="${q.pw}" height="${q.ph}" alt="" decoding="async" style="left:${q.x}%;top:${q.y}%;width:${q.w}%${style && `;${style}`}">`; };
 const back = (name) => layer(`${name}-fondo`, 'pt-back');
 const art = (w, h, body) => `<span class="pt-art" style="--r:${(w / h).toFixed(4)}" aria-hidden="true">${body}</span>`;
 const devices = (k) => art(1600, 1040, back(k) + layer(`${k}-laptop`, 'pt-rise', '--z:.5;--t:.1s') + layer(`${k}-celular`, 'pt-phone', '--z:1.3;--t:.38s'));

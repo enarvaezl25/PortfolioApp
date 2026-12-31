@@ -14,7 +14,7 @@ const flow = (id, label, wfAlt, alt, caption) => ({ type: 'compare', id, pos: 35
 const site = {
   name: 'Enoc Narváez',
   fullName: 'Enoc Narváez López',
-  role: 'Diseñador visual y UX/UI',
+  role: 'Diseñador UX/UI y diseñador gráfico',
   city: 'Managua, Nicaragua',
   email: 'enocnarvaez@gmail.com',
   behance: 'https://www.behance.net/israelnarvaez',
@@ -30,7 +30,7 @@ const site = {
   ],
   // Cloudflare Web Analytics: el token es público, va visible en cada página
   analyticsToken: '4c850b0926734289b17713874fc85c66',
-  description: 'Portfolio de Enoc Narváez, diseñador visual y UX/UI en Managua, Nicaragua. Interfaces, sitios web, identidad de marca y diseño editorial.',
+  description: 'Portfolio de Enoc Narváez, diseñador UX/UI y diseñador gráfico en Managua, Nicaragua. Interfaces, sitios web, identidad de marca y diseño editorial.',
   bio: 'Diseño interfaces, marcas y piezas gráficas con más de 5 años de experiencia en proyectos institucionales, educativos y comerciales, en Nicaragua y a nivel internacional.',
   clients: ['Grupo LAFISE', 'IBW Nicaragua', 'TK Analytic', 'UNAN‑Managua', 'All Florida Marketing', 'Tecnocomp', 'INATEC', 'Best Brand Pacas', 'INCODEGSA', 'Children Believe'],
   // Tarjetas de cifras: tag es la categoría, label el resultado y source el proyecto
@@ -77,7 +77,7 @@ const CATS = { ux: 'UX/UI', web: 'Web', marca: 'Branding', grafico: 'Gráfico' }
 // fit: 'cover' llena la tarjeta; 'contain' deja flotar los mockups con fondo transparente sobre el color del proyecto
 const projects = [
   {
-    slug: 'trust-correduria', title: 'Trust Correduría de Seguros', cats: ['ux', 'web'], year: '2026', featured: 1, chip: 'CRM + design system',
+    slug: 'trust-correduria', seo: 'UX/UI de un CRM', title: 'Trust Correduría de Seguros', cats: ['ux', 'web'], year: '2026', featured: 1, chip: 'CRM + design system',
     kind: 'CRM, design system y sitio web',
     tagline: 'De un sistema de modales a un CRM con dashboard operativo, portal del cliente y un design system en Figma y en código.',
     accent: '#207C46', on: '#FFFFFF', soft: '#E7F5EE',
@@ -185,7 +185,7 @@ const projects = [
     ],
   },
   {
-    slug: 'hootver', title: 'Hootver', cats: ['ux'], year: '2025', featured: 2, chip: 'Lead UI/UX',
+    slug: 'hootver', seo: 'UX/UI de plataforma de eventos', title: 'Hootver', cats: ['ux'], year: '2025', featured: 2, chip: 'Lead UI/UX',
     kind: 'Plataforma de gestión de eventos',
     tagline: 'Un solo panel para crear eventos, vender entradas y entender el negocio.',
     accent: '#6427C4', on: '#FFFFFF', soft: '#EFE8FB',
@@ -257,7 +257,7 @@ const projects = [
     ],
   },
   {
-    slug: 'kronoswork', title: 'KronosWork', cats: ['ux', 'web'], year: '2025', featured: 5, chip: 'Lead UI',
+    slug: 'kronoswork', seo: 'UX/UI de plataforma de RR. HH.', title: 'KronosWork', cats: ['ux', 'web'], year: '2025', featured: 5, chip: 'Lead UI',
     kind: 'Plataforma de Recursos Humanos',
     tagline: 'Fichar, pedir un permiso o revisar la nómina desde una misma plataforma, con un sitio que la explica y una app para usarla cada día.',
     accent: '#1A3584', on: '#FFFFFF', soft: '#E3EAFF',
@@ -327,7 +327,7 @@ const projects = [
     ],
   },
   {
-    slug: 'exum', title: 'EXUM', cats: ['web', 'ux'], year: '2025', featured: 6, chip: 'Lead UI',
+    slug: 'exum', seo: 'diseño web y UI para restaurantes', title: 'EXUM', cats: ['web', 'ux'], year: '2025', featured: 6, chip: 'Lead UI',
     kind: 'Sitio web y plataforma para restaurantes',
     tagline: 'Un sitio que explica una plataforma completa para restaurantes: portada, dos landings y una página por módulo.',
     accent: '#0F6D74', on: '#FFFFFF', soft: '#EAF5F6',
@@ -403,7 +403,7 @@ const projects = [
     ],
   },
   {
-    slug: 'best-brand-pacas', title: 'Best Brand Pacas', cats: ['ux', 'web'], year: '2025', chip: '+15 % conversiones',
+    slug: 'best-brand-pacas', seo: 'e-commerce y rebranding', title: 'Best Brand Pacas', cats: ['ux', 'web'], year: '2025', chip: '+15 % conversiones',
     kind: 'E-commerce y rebranding',
     tagline: 'Una tienda en línea clara para explorar productos y comprar sin fricción.',
     accent: '#1A3CB8', on: '#FFFFFF', soft: '#E6EBFA',
@@ -457,7 +457,7 @@ const projects = [
     ],
   },
   {
-    slug: 'incodegsa', title: 'INCODEGSA', cats: ['ux', 'web'], year: '2025', chip: '8 semanas',
+    slug: 'incodegsa', seo: 'diseño web inmobiliario', title: 'INCODEGSA', cats: ['ux', 'web'], year: '2025', chip: '8 semanas',
     kind: 'Sitio inmobiliario con dashboard',
     tagline: 'Un sitio que le sirve al cliente que busca y al agente que publica.',
     accent: '#10131C', on: '#FFFFFF', soft: '#FBE9E7',
@@ -512,7 +512,7 @@ const projects = [
     ],
   },
   {
-    slug: 'biblioteca-unan', title: 'Biblioteca UNAN‑Managua', cats: ['web', 'ux'], year: '2024',
+    slug: 'biblioteca-unan', seo: 'diseño web y UX', title: 'Biblioteca UNAN‑Managua', cats: ['web', 'ux'], year: '2024',
     kind: 'Sitio web institucional',
     tagline: 'Más visibilidad para los servicios y la actividad académica de la biblioteca.',
     accent: '#12305A', on: '#FFFFFF', soft: '#E7ECF3',
@@ -558,7 +558,7 @@ const projects = [
     ],
   },
   {
-    slug: 'revistas-unan', title: 'Portal de Revistas', cats: ['web', 'ux'], year: '2024',
+    slug: 'revistas-unan', seo: 'diseño web académico', title: 'Portal de Revistas', cats: ['web', 'ux'], year: '2024',
     kind: 'Portal académico, UNAN‑Managua',
     tagline: 'Las 10 revistas académicas de la universidad en un solo lugar.',
     accent: '#E9B949', on: '#14202E', soft: '#FBF3DD',
@@ -606,7 +606,7 @@ const projects = [
     ],
   },
   {
-    slug: 'sitios-corporativos', title: 'Sitios corporativos', cats: ['web'], year: '2020 – 2023',
+    slug: 'sitios-corporativos', seo: 'diseño web para empresas', title: 'Sitios corporativos', cats: ['web'], year: '2020 – 2023',
     kind: 'Cuatro sitios, cuatro sectores',
     tagline: 'Impresión, construcción, software y turismo, con foco en la presencia comercial.',
     accent: '#1F6F5C', on: '#FFFFFF', soft: '#E5F0ED',
@@ -625,7 +625,7 @@ const projects = [
     ],
   },
   {
-    slug: 'sport-city-club', title: 'Sport City Club', cats: ['marca'], year: '2025', chip: 'Manual de identidad',
+    slug: 'sport-city-club', seo: 'diseño de manual de marca', title: 'Sport City Club', cats: ['marca'], year: '2025', chip: 'Manual de identidad',
     kind: 'Manual de marca',
     tagline: 'Una identidad para un club donde conviven deporte, recreación y bienestar.',
     accent: '#1D1B5E', on: '#FFFFFF', soft: '#F1E9FB',
@@ -660,7 +660,7 @@ const projects = [
     ],
   },
   {
-    slug: 'bravium', title: 'Agencia Bravium', cats: ['marca'], year: '2025', chip: 'Naming e identidad',
+    slug: 'bravium', seo: 'diseño de manual de marca', title: 'Agencia Bravium', cats: ['marca'], year: '2025', chip: 'Naming e identidad',
     kind: 'Manual de marca',
     tagline: 'Ideas que trascienden: identidad para una agencia con visión latinoamericana.',
     accent: '#F2B93B', on: '#2B2170', soft: '#FBF1D8',
@@ -695,7 +695,7 @@ const projects = [
     ],
   },
   {
-    slug: 'tecnocomp', title: 'Tecnocomp Nicaragua', cats: ['marca'], year: '2025',
+    slug: 'tecnocomp', seo: 'rediseño de marca', title: 'Tecnocomp Nicaragua', cats: ['marca'], year: '2025',
     kind: 'Rediseño de marca',
     tagline: 'Innovación, confiabilidad y cercanía para un socio tecnológico.',
     accent: '#E25B2B', on: '#FFFFFF', soft: '#FBE9E1',
@@ -725,7 +725,7 @@ const projects = [
     ],
   },
   {
-    slug: 'congreso-cientifico', title: 'Congreso Científico', cats: ['marca'], year: '2023',
+    slug: 'congreso-cientifico', seo: 'identidad visual de evento', title: 'Congreso Científico', cats: ['marca'], year: '2023',
     kind: 'Identidad de evento, UNAN‑Managua',
     tagline: 'Una identidad para el congreso, de la papelería a los materiales del asistente.',
     accent: '#B71C2E', on: '#FFFFFF', soft: '#F8E7E9',
@@ -739,7 +739,7 @@ const projects = [
     ],
   },
   {
-    slug: 'logofolio', title: 'Logofolio', cats: ['marca', 'grafico'], year: '2025', featured: 3,
+    slug: 'logofolio', seo: 'diseño de logotipos', title: 'Logofolio', cats: ['marca', 'grafico'], year: '2025', featured: 3,
     kind: 'Colección de logotipos',
     tagline: 'Doce marcas, de hoteles y clínicas a congresos y proyectos universitarios.',
     accent: '#0A0A0A', on: '#FFFFFF', soft: '#EBEBEB',
@@ -767,7 +767,7 @@ const projects = [
     ],
   },
   {
-    slug: 'ibw-nicaragua', title: 'IBW Nicaragua', cats: ['grafico'], year: '2025 – 2026', featured: 4,
+    slug: 'ibw-nicaragua', seo: 'diseño de campañas digitales', title: 'IBW Nicaragua', cats: ['grafico'], year: '2025 – 2026', featured: 4,
     kind: 'Campañas digitales e impresas',
     tagline: 'Publicidad para internet residencial y empresarial, en pantalla y en papel.',
     accent: '#0C2A6E', on: '#FFFFFF', soft: '#E4E9F4',
@@ -796,7 +796,7 @@ const projects = [
     ],
   },
   {
-    slug: 'social-media', title: 'Social Media', cats: ['grafico'], year: '2025',
+    slug: 'social-media', seo: 'diseño para redes sociales', title: 'Social Media', cats: ['grafico'], year: '2025',
     kind: 'Contenido para redes sociales',
     tagline: 'Publicaciones, historias y anuncios con una idea clara en cada pieza.',
     accent: '#00077A', on: '#FFFFFF', soft: '#E4E5F5',
@@ -842,7 +842,7 @@ const projects = [
     ],
   },
   {
-    slug: 'editorial', title: 'Editorial', cats: ['grafico'], year: '2024 – 2025',
+    slug: 'editorial', seo: 'diseño de informes y catálogos', title: 'Editorial', cats: ['grafico'], year: '2024 – 2025',
     kind: 'Informes, boletines y catálogos',
     tagline: 'Publicaciones institucionales y comerciales más claras y más rápidas de producir.',
     accent: '#0E7CC9', on: '#FFFFFF', soft: '#E2F0F9',

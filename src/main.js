@@ -145,16 +145,16 @@
   /* Microanimaciones (logos y posts): se reproducen al llegar al centro de la pantalla o al pasar el cursor */
   if (!reduced) {
     const busy = new WeakSet();
-    // Si la conexión es lenta y las capas no llegan en 3 s, se queda la imagen fija
-    const ready = (el) => Promise.race([
-      Promise.all($$('.live__art img, .pt-art img', el).map((im) => { im.loading = 'eager'; return im.decode(); })).then(() => true, () => false),
-      new Promise((r) => setTimeout(r, 3000, false)),
+    // Las capas de las portadas se piden solo cuando hacen falta. Si la conexión es lenta y no llegan a tiempo, se queda la imagen fija
+    const ready = (el, limit = 3000) => Promise.race([
+      Promise.all($$('.live__art img, .pt-art img', el).map((im) => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } im.loading = 'eager'; return im.decode(); })).then(() => true, () => false),
+      new Promise((r) => setTimeout(r, limit, false)),
     ]);
-    const play = async (el) => {
+    const play = async (el, limit) => {
       if (busy.has(el)) return;
       busy.add(el);
       // Los posts mueven capas de imagen: se espera a que estén listas para que no parpadeen
-      if (!await ready(el)) { el.classList.remove('is-playing', 'is-waiting'); busy.delete(el); return; }
+      if (!await ready(el, limit)) { el.classList.remove('is-playing', 'is-waiting'); busy.delete(el); return; }
       el.classList.remove('is-playing', 'is-waiting');
       void el.offsetWidth;
       el.classList.add('is-playing');
@@ -183,10 +183,17 @@
           e.target.classList.add('is-in');
           const tile = $('.card__tile', e.target);
           if (back()) tile.classList.remove('is-playing', 'is-waiting');
-          else if (tile.classList.contains('is-waiting')) play(tile);
+          else if (tile.classList.contains('is-waiting')) play(tile, 900);
         }, i * 130);
       });
     }, { threshold: 0.18 });
+    // Las siguientes cards preparan sus capas un poco antes de llegar
+    const nextIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      nextIO.unobserve(e.target); ready(e.target);
+    }), { rootMargin: '0px 0px 70% 0px' });
+    const near = () => $$('[data-card]').forEach((card) => { if ($('.pt-art', card)) nextIO.observe(card); });
+    if (document.readyState === 'complete') near(); else addEventListener('load', near, { once: true });
     $$('[data-card]').forEach((card) => {
       const tile = $('.card__tile', card);
       const layers = $('.pt-art', tile);
@@ -541,7 +548,7 @@
       at = (i + list.length) % list.length;
       const im = $('img', list[at]);
       if (!box.hidden && !reduced) view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.25, 1, .5, 1)' });
-      view.src = im.currentSrc || im.src;
+      view.src = im.src; // siempre la versión grande
       view.alt = im.alt;
       count.textContent = `${at + 1} / ${list.length}`;
     };

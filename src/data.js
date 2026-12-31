@@ -82,8 +82,7 @@ const projects = [
     tagline: 'De un sistema de modales a un CRM con dashboard operativo, portal del cliente y un design system en Figma y en código.',
     accent: '#207C46', on: '#FFFFFF', soft: '#E7F5EE',
     cover: l('trust-cover', 'Dashboard del CRM de Trust en una laptop y el portal del cliente en un celular, sobre fondo verde'), fit: 'cover',
-    tags: ['CRM', 'Portal del cliente'],
-    facts: [['Rol', 'Lead Designer y Design System'], ['Duración', '4 meses, 2026'], ['Metodología', 'Scrum'], ['Herramientas', 'Figma, Storybook, HTML y CSS']],
+    facts: [['Rol', ['Lead Designer', 'Design System']], ['Duración', ['4 meses', '2026']], ['Metodología', ['Scrum']], ['Herramientas', ['Figma', 'Storybook', 'HTML', 'CSS'], 'chips']],
     outro: {
       statement: 'Ordenar la operación de una correduría también es diseñar confianza.',
       text: 'Trust pasó de un sistema basado en modales a una plataforma con dashboard operativo, fichas como páginas, permisos por perfil y un portal para sus asegurados, todo sobre un design system que comparten el CRM y el sitio web.',
@@ -192,8 +191,7 @@ const projects = [
     accent: '#6427C4', on: '#FFFFFF', soft: '#EFE8FB',
     cover: b('fs_webp/439c7a249338503.6a056b5d9f228.png', 1400, 913, 'Pantalla de bienvenida de Hootver con su mascota, un búho morado'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/249338503/Hootver-UXUI',
-    tags: ['Dashboard'],
-    facts: [['Rol', 'Lead UI/UX Designer'], ['Duración', '2 meses, 2025'], ['Equipo', '1 diseñador'], ['Herramientas', 'Figma, Adobe CC']],
+    facts: [['Rol', ['Lead UI/UX Designer']], ['Duración', ['2 meses', '2025']], ['Equipo', ['1 diseñador']], ['Herramientas', ['Figma', 'Adobe CC'], 'chips']],
     outro: {
       statement: 'Una plataforma robusta no tiene por qué sentirse compleja.',
       text: 'El diseño dejó la base de una plataforma escalable que integra los procesos operativos en un solo sistema, con más control de asistentes, entradas y pedidos, y mejor trazabilidad en promociones y balance financiero.',
@@ -264,8 +262,7 @@ const projects = [
     tagline: 'Fichar, pedir un permiso o revisar la nómina desde una misma plataforma, con un sitio que la explica y una app para usarla cada día.',
     accent: '#1A3584', on: '#FFFFFF', soft: '#E3EAFF',
     cover: l('kronos-cover', 'Portada del sitio de KronosWork en una laptop y pantalla de inicio de la app en un celular'), fit: 'cover',
-    tags: ['App móvil'],
-    facts: [['Rol', 'Lead UI Designer'], ['Sector', 'Recursos Humanos, España'], ['Año', '2025'], ['Herramientas', 'Figma']],
+    facts: [['Rol', ['Lead UI Designer']], ['Año', ['2025']], ['Sector', ['Recursos Humanos', 'España']], ['Herramientas', ['Figma'], 'chips']],
     outro: {
       statement: 'Lo que se hace todos los días tiene que sentirse fácil.',
       text: 'KronosWork quedó con una sola identidad para el sitio, el panel y la app: el sitio explica qué resuelve cada módulo y la app deja a mano lo que una persona necesita durante su jornada.',
@@ -335,8 +332,7 @@ const projects = [
     tagline: 'Un sitio que explica una plataforma completa para restaurantes: portada, dos landings y una página por módulo.',
     accent: '#0F6D74', on: '#FFFFFF', soft: '#EAF5F6',
     cover: l('exum-cover', 'Portada del sitio de EXUM en una laptop, con el mensaje “Tu restaurante, en piloto automático”'), fit: 'cover',
-    tags: ['Landing pages'],
-    facts: [['Rol', 'Lead UI Designer'], ['Sector', 'Restaurantes, España'], ['Año', '2025'], ['Herramientas', 'Figma']],
+    facts: [['Rol', ['Lead UI Designer']], ['Año', ['2025']], ['Sector', ['Restaurantes', 'España']], ['Herramientas', ['Figma'], 'chips']],
     outro: {
       statement: 'Un producto con muchas funciones se entiende mejor una pantalla a la vez.',
       text: 'EXUM quedó con un sitio que va de lo general a lo específico: una portada con el beneficio principal, landings para profundizar y una página propia para cada módulo, con la misma identidad que la plataforma.',
@@ -413,8 +409,7 @@ const projects = [
     accent: '#1A3CB8', on: '#FFFFFF', soft: '#E6EBFA',
     cover: b('max_3840_webp/5f034b233352713.68adefcfc6a33.png', 2160, 1560, 'Sitio de Best Brand Pacas en un monitor sobre fondo oscuro'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/233352713/Web-Design-UXUI',
-    tags: ['Tienda en línea'],
-    facts: [['Rol', 'Diseño UX/UI e implementación'], ['Duración', 'Menos de 2 meses, 2025'], ['Ubicación', 'Nicaragua'], ['Herramientas', 'Figma']],
+    facts: [['Rol', ['Diseño UX/UI', 'Implementación']], ['Duración', ['Menos de 2 meses', '2025']], ['Ubicación', ['Nicaragua']], ['Herramientas', ['Figma'], 'chips']],
     outro: {
       statement: 'La confianza también se diseña: estructura clara, compra simple y una marca coherente.',
       stats: [
@@ -468,7 +463,7 @@ const projects = [
     accent: '#10131C', on: '#FFFFFF', soft: '#FBE9E7',
     cover: b('fs_webp/55a264234783823.68ca4f7473f1d.png', 1500, 1125, 'Sitio de INCODEGSA en una laptop bajo un foco de luz'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/234783823/Real-State-Web-Design',
-    facts: [['Rol', 'Diseño UI/UX y desarrollo'], ['Duración', '8 semanas, 2025'], ['Sector', 'Bienes raíces'], ['Herramientas', 'Figma, WordPress, Elementor Pro']],
+    facts: [['Rol', ['Diseño UI/UX', 'Desarrollo']], ['Duración', ['8 semanas', '2025']], ['Sector', ['Bienes raíces']], ['Herramientas', ['Figma', 'WordPress', 'Elementor Pro'], 'chips']],
     outro: {
       statement: 'Un buen sitio inmobiliario sirve a quien busca casa y a quien la vende.',
       stats: [
@@ -522,7 +517,7 @@ const projects = [
     tagline: 'Más visibilidad para los servicios y la actividad académica de la biblioteca.',
     accent: '#12305A', on: '#FFFFFF', soft: '#E7ECF3',
     cover: l('web-biblioteca', 'Sitio del Sistema Bibliotecario de la UNAN‑Managua en una laptop'), fit: 'contain',
-    facts: [['Rol', 'Diseñador gráfico y web, webmaster'], ['Periodo', 'Abr. – Dic. 2024'], ['Institución', 'UNAN‑Managua']],
+    facts: [['Rol', ['Diseñador gráfico y web', 'Webmaster']], ['Periodo', ['Abr. – Dic. 2024']], ['Institución', ['UNAN‑Managua']], ['Disciplina', ['@web', '@ux'], 'chips']],
     outro: {
       statement: 'Ordenar la información también es abrir el acceso al conocimiento.',
       stats: [
@@ -568,7 +563,7 @@ const projects = [
     tagline: 'Las 10 revistas académicas de la universidad en un solo lugar.',
     accent: '#E9B949', on: '#14202E', soft: '#FBF3DD',
     cover: l('web-revistas', 'Portal de Revistas Académicas de la UNAN‑Managua en una laptop'), fit: 'contain',
-    facts: [['Rol', 'Diseño y desarrollo web'], ['Año', '2024'], ['Institución', 'UNAN‑Managua'], ['Tecnología', 'HTML5, CSS3, JavaScript']],
+    facts: [['Rol', ['Diseño y desarrollo web']], ['Año', ['2024']], ['Institución', ['UNAN‑Managua']], ['Tecnología', ['HTML5', 'CSS3', 'JavaScript'], 'chips']],
     outro: {
       statement: 'Una identidad común hizo que 10 revistas se leyeran como un solo portal.',
       stats: [
@@ -616,7 +611,7 @@ const projects = [
     tagline: 'Impresión, construcción, software y turismo, con foco en la presencia comercial.',
     accent: '#1F6F5C', on: '#FFFFFF', soft: '#E5F0ED',
     cover: l('web-tecnomessages', 'Sitio de Tecnomessages Software en un monitor y un teléfono'), fit: 'contain', coverBg: '#E5F0ED',
-    facts: [['Rol', 'Diseñador UI/UX y web'], ['Periodo', '2020 – 2023'], ['Herramientas', 'WordPress, HTML, CSS, JS, PHP']],
+    facts: [['Rol', ['Diseñador UI/UX y web']], ['Periodo', ['2020 – 2023']], ['Sectores', ['Impresión y construcción', 'Software y turismo']], ['Herramientas', ['WordPress', 'HTML', 'CSS', 'JS', 'PHP'], 'chips']],
     sections: [
       { id: 'enfoque', label: 'Enfoque', title: 'Interfaces limpias con objetivos comerciales', blocks: [
         { type: 'lede', text: 'Diseñé y desarrollé sitios para empresas nacionales e internacionales con versiones adaptadas a móvil y escritorio, navegación intuitiva y coherencia visual alineada a cada marca.' },
@@ -636,7 +631,7 @@ const projects = [
     accent: '#1D1B5E', on: '#FFFFFF', soft: '#F1E9FB',
     cover: b('1400_webp/3a7234232001949.6893901b219fd.jpg', 1400, 788, 'Papelería y credenciales de Sport City Club'), fit: 'cover', coverCrop: 24,
     behance: 'https://www.behance.net/gallery/232001949/Manual-de-Marca-Sport-City-Club',
-    facts: [['Entregable', 'Manual de identidad visual'], ['Sector', 'Deporte y bienestar'], ['Año', '2025'], ['Herramientas', 'Illustrator, Photoshop, Figma']],
+    facts: [['Entregable', ['Manual de identidad visual']], ['Año', ['2025']], ['Sector', ['Deporte y bienestar']], ['Herramientas', ['Illustrator', 'Photoshop', 'Figma'], 'chips']],
     sections: [
       { id: 'proposito', label: 'Propósito', title: 'Coherencia en cada punto de contacto', blocks: [
         { type: 'lede', text: 'El manual garantiza la coherencia de la marca, refleja sus valores y personalidad, refuerza su identidad y la diferencia de otras marcas del sector.' },
@@ -671,7 +666,7 @@ const projects = [
     accent: '#F2B93B', on: '#2B2170', soft: '#FBF1D8',
     cover: b('2800_webp/78e4c0236195893.68e6a7df96313.png', 2800, 1852, 'Portada del manual de marca de Bravium'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/236195893/Manual-de-Marca-Agencia-Bravium',
-    facts: [['Entregable', 'Naming, identidad y manual'], ['Sector', 'Publicidad'], ['Año', '2025'], ['Herramientas', 'Illustrator, Photoshop']],
+    facts: [['Entregable', ['Naming, identidad y manual']], ['Año', ['2025']], ['Sector', ['Publicidad']], ['Herramientas', ['Illustrator', 'Photoshop'], 'chips']],
     sections: [
       { id: 'marca', label: 'La marca', title: 'Un nombre con energía y proyección', blocks: [
         { type: 'lede', text: 'Bravium nace de “Bravi”, que evoca energía creativa y valentía, y del sufijo “-ium”, común en elementos como titanium o helium, que transmite una sensación tecnológica y moderna.' },
@@ -706,7 +701,7 @@ const projects = [
     accent: '#E25B2B', on: '#FFFFFF', soft: '#FBE9E1',
     cover: b('fs_webp/818438230607671.68799f39c2c72.png', 1400, 953, 'Símbolo de Tecnocomp sobre fondo naranja'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/230607671/Manual-de-Marca-Tecnocomp-Nicaragua',
-    facts: [['Entregable', 'Rediseño y guía de marca'], ['Sector', 'Tecnología'], ['Año', '2025'], ['Herramientas', 'Illustrator, Photoshop, Figma']],
+    facts: [['Entregable', ['Rediseño y guía de marca']], ['Año', ['2025']], ['Sector', ['Tecnología']], ['Herramientas', ['Illustrator', 'Photoshop', 'Figma'], 'chips']],
     sections: [
       { id: 'objetivo', label: 'Objetivo', title: 'Reflejar a un socio estratégico', blocks: [
         { type: 'lede', text: 'Tecnocomp se especializa en soluciones digitales para negocios, emprendedores y organizaciones. El rediseño buscó alinear la identidad gráfica con los valores que la caracterizan: innovación, confiabilidad y cercanía.' },
@@ -735,8 +730,7 @@ const projects = [
     tagline: 'Una identidad para el congreso, de la papelería a los materiales del asistente.',
     accent: '#B71C2E', on: '#FFFFFF', soft: '#F8E7E9',
     cover: l('congreso-1', 'Carpeta, papelería y tarjetas del Congreso Científico'), fit: 'cover',
-    tags: ['Papelería'],
-    facts: [['Entregable', 'Logo, papelería y merchandising'], ['Institución', 'UNAN‑Managua'], ['Año', '2023']],
+    facts: [['Disciplina', ['@marca']], ['Año', ['2023']], ['Institución', ['UNAN‑Managua']], ['Entregables', ['Logo', 'Papelería', 'Merchandising'], 'chips']],
     sections: [
       { id: 'aplicaciones', label: 'Aplicaciones', title: 'Un sistema para todo el evento', blocks: [
         { type: 'image', image: l('congreso-1', 'Carpeta institucional, tarjetas y papelería') },
@@ -751,7 +745,7 @@ const projects = [
     accent: '#0A0A0A', on: '#FFFFFF', soft: '#EBEBEB',
     cover: l('logofolio-cover', 'Portada de la colección Logofolio'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/231532101/Logofolio-Logotype-Logo-design',
-    facts: [['Entregable', '12 logotipos'], ['Año', '2025'], ['Sectores', 'Empresa, educación, salud, turismo, deporte']],
+    facts: [['Entregable', ['12 logotipos']], ['Año', ['2025']], ['Disciplina', ['@marca']], ['Sectores', ['Empresa', 'Educación', 'Salud', 'Turismo', 'Deporte'], 'chips']],
     sections: [
       { id: 'coleccion', label: 'Colección', title: 'Selección de marcas', blocks: [
         // live: logo animado sobre su lámina (src/logos.js)
@@ -778,8 +772,7 @@ const projects = [
     tagline: 'Publicidad para internet residencial y empresarial, en pantalla y en papel.',
     accent: '#0C2A6E', on: '#FFFFFF', soft: '#E4E9F4',
     cover: l('ibw-cover', 'Publicaciones de IBW Nicaragua en formato de Instagram sobre fondo azul'), fit: 'cover',
-    tags: ['Redes sociales', 'Impresos'],
-    facts: [['Rol', 'Diseñador gráfico'], ['Periodo', 'Sep. 2025 – Jun. 2026'], ['Modalidad', 'Remoto']],
+    facts: [['Rol', ['Diseñador gráfico']], ['Periodo', ['Sep. 2025 – Jun. 2026']], ['Modalidad', ['Remoto']], ['Piezas', ['Redes sociales', 'Impresos'], 'chips']],
     sections: [
       { id: 'campanas', label: 'Campañas', title: 'Del concepto a la entrega para pauta', blocks: [
         { type: 'lede', text: 'Desarrollé campañas digitales completas, desde el concepto y el layout hasta la adaptación multiformato, y preparé el material impreso del equipo de ventas.' },
@@ -809,7 +802,7 @@ const projects = [
     accent: '#00077A', on: '#FFFFFF', soft: '#E4E5F5',
     cover: l('feed-cover', 'Publicaciones de Best Brand Pacas, Tecnocomp y Tecnomessages junto a un teléfono con Instagram'), fit: 'cover',
     behance: 'https://www.behance.net/gallery/232490677/Social-Media-Design-Brand-Post',
-    facts: [['Marcas', 'Best Brand Pacas, Tecnocomp, Tecnomessages'], ['Año', '2025'], ['Herramientas', 'Photoshop, Illustrator, Figma']],
+    facts: [['Marcas', ['Best Brand Pacas', 'Tecnocomp', 'Tecnomessages']], ['Año', ['2025']], ['Disciplina', ['@grafico']], ['Herramientas', ['Photoshop', 'Illustrator', 'Figma'], 'chips']],
     sections: [
       { id: 'best', label: 'Best Brand Pacas', title: 'Promociones que se entienden al instante', blocks: [
         { type: 'text', text: 'Publicaciones, historias, portadas y anuncios para potenciar la presencia en redes de Best Brand Pacas.' },
@@ -854,7 +847,7 @@ const projects = [
     tagline: 'Publicaciones institucionales y comerciales más claras y más rápidas de producir.',
     accent: '#0E7CC9', on: '#FFFFFF', soft: '#E2F0F9',
     cover: l('editorial-cover', 'Boletín Biblioteca Informa abierto en una doble página, junto a su portada, sobre fondo amarillo'), fit: 'cover',
-    facts: [['Piezas', 'Boletín institucional y catálogos'], ['Año', '2024 – 2025'], ['Herramientas', 'InDesign, Illustrator, Photoshop']],
+    facts: [['Piezas', ['Boletín institucional', 'Catálogos']], ['Año', ['2024 – 2025']], ['Disciplina', ['@grafico']], ['Herramientas', ['InDesign', 'Illustrator', 'Photoshop'], 'chips']],
     sections: [
       { id: 'catalogo', label: 'Catálogo', title: 'Catálogo de productos', blocks: [
         { type: 'lede', text: 'Publicaciones que combinan calidad visual con procesos de maquetación optimizados, reduciendo los tiempos de entrega hasta en un 40%.' },

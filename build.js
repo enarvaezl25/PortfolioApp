@@ -6,6 +6,8 @@ const { en, same } = require('./src/en');
 const logo = require('./src/logo.json');
 const liveLogos = require('./src/logos');
 const livePosts = require('./src/posts');
+const liveCovers = require('./src/covers');
+const cine = require('./src/cine');
 // im.live: nombre de la microanimación que va encima de la imagen
 const liveArt = (k) => (liveLogos[k] || livePosts[k])();
 
@@ -22,7 +24,7 @@ const missing = new Set();
 let lang = 'es';
 let { site, projects, CATS } = data;
 const tx = (s) => {
-  if (lang === 'es' || !s) return s;
+  if (lang === 'es' || !s || s[0] === '@' || s === 'chips') return s; // '@web' y 'chips' son marcas de la ficha, no texto
   if (en[s] !== undefined) return en[s];
   if (!same.has(s) && /\p{L}/u.test(s) && !/^(#[0-9a-f]{3,8}|[\w-]+(\.[\w-]+)+(\/\S*)?)$/i.test(s)) missing.add(s);
   return s;
@@ -217,7 +219,7 @@ ${image && process.env.URL ? `<meta property="og:url" content="${esc(process.env
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 ${accent ? `<style>:root{--accent:${accent};--on-accent:${on};--soft:${soft};${headColors(accent)}}</style>` : ''}
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');addEventListener('pagereveal',(e)=>{const c=(u)=>/\\/(proyectos|projects)\\/[^/]+\\//.test(u||'');if(e.viewTransition&&(c(location.pathname)||c(self.navigation&&navigation.activation&&navigation.activation.from&&navigation.activation.from.url)))document.documentElement.classList.add('vt')})</script>
 </head>
 <body${accent ? ' class="has-head"' : ''}>
 ${nav(active, paths)}
@@ -248,9 +250,9 @@ const cropStyle = (p) => (p.coverCrop ? `;--img-h:${100 + p.coverCrop}%;--img-y:
 const vtStyle = (p) => `view-transition-name:cover-${p.slug}`;
 
 // Card: la portada ocupa todo el ancho, sin fondo de color; nombre y etiquetas debajo
-const card = (p) => `<li class="card" data-cats="${p.cats.join(' ')}" data-reveal>
+const card = (p) => `<li class="card" data-cats="${p.cats.join(' ')}" data-card>
   <a href="${casePath(p.slug)}" data-case data-preview="${esc(p.cover.src)}">
-    <div class="card__tile card__tile--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}${cropStyle(p)}">${img(p.cover, { sizes: '(max-width: 760px) 100vw, 50vw' })}</div>
+    <div class="card__tile card__tile--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}${cropStyle(p)}">${img(p.cover, { sizes: '(max-width: 760px) 100vw, 50vw' })}${liveCovers[p.slug] ? liveCovers[p.slug]() : ''}</div>
     <div class="card__meta">
       <h3><span class="card__name">${esc(p.title)}</span><span class="card__kind">, ${esc(p.kind)}</span></h3>
       <ul class="tags">${p.cats.map((c) => `<li>${CATS[c]}</li>`).join('')}${p.chip ? `<li class="tag--hi">${esc(p.chip)}</li>` : ''}<li>${esc(p.year)}</li></ul>
@@ -267,13 +269,16 @@ const filters = (list) => {
     </div>`;
 };
 
+// Línea de un titular que sube desde su propia caja
+const line = (t) => `<span class="line"><span>${t}</span></span>`;
+
 // Portada: los proyectos destacados, en el orden que marca `featured` en data.js
 const home = () => `<main id="contenido">
   <section class="intro">
-    <h1 class="intro__title" data-reveal>${tx('¡Hola!')}<br>${tx('Soy')} ${esc(site.name)}.</h1>
+    <h1 class="intro__title" data-lines>${line(tx('¡Hola!'))} ${line(`${tx('Soy')} ${esc(site.name)}.`)}</h1>
     <div class="intro__row">
-      <p class="intro__lede" data-reveal>${esc(site.pitch)}</p>
-      <ul class="intro__now" data-reveal>${site.now.map((n) => `<li>${esc(n.text)} <b>@${esc(n.at)}</b></li>`).join('')}</ul>
+      <p class="intro__lede" data-words style="--d:.25s">${esc(site.pitch)}</p>
+      <ul class="intro__now" data-words style="--d:.7s">${site.now.map((n) => `<li>${esc(n.text)} <b>@${esc(n.at)}</b></li>`).join('')}</ul>
     </div>
   </section>
 
@@ -286,8 +291,8 @@ const home = () => `<main id="contenido">
 // Todos los proyectos, con filtros
 const archive = () => `<main id="contenido">
   <section class="intro intro--compact">
-    <h1 class="intro__title" data-reveal>${tx('Proyectos')}</h1>
-    <p class="intro__lede" data-reveal>${tx('Interfaces, sitios web, identidad de marca y piezas gráficas, de {n} proyectos para equipos en Nicaragua y el extranjero.').replace('{n}', projects.length)}</p>
+    <h1 class="intro__title" data-lines>${line(tx('Proyectos'))}</h1>
+    <p class="intro__lede" data-words style="--d:.2s">${tx('Interfaces, sitios web, identidad de marca y piezas gráficas, de {n} proyectos para equipos en Nicaragua y el extranjero.').replace('{n}', projects.length)}</p>
   </section>
   <section class="work">
     ${filters(projects)}
@@ -370,17 +375,17 @@ const pastel = (c, l) => {
   const a = (d < 0.07 ? 0.2 : 0.42) * Math.min(l, 1 - l);
   return hex([0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }));
 };
-// Encabezado del proyecto: fondo en un tono claro de su color; la etiqueta usa el color pleno,
-// con texto oscuro si el color es claro (amarillo, naranja)
+// Encabezado del proyecto: fondo en un tono claro de su color y, un paso más intenso, el de las fichas
 const headColors = (c) => {
   const head = pastel(c, 0.92);
-  const light = contrast(c, '#FFFFFF') < 4.5 && contrast(c, '#06202F') >= 4.5;
-  return `--head:${head};--head-line:${pastel(c, 0.8)};--head-soft:${darkenTo('#4B5F6C', head, 5)};--tag:${light ? c : darkenTo(c, '#FFFFFF', 4.5)};--tag-on:${light ? '#06202F' : '#FFFFFF'}`;
+  return `--head:${head};--chip:${pastel(c, 0.83)};--head-soft:${darkenTo('#4B5F6C', head, 5)}`;
 };
 
-// Encabezado del caso: dos o tres etiquetas sobre el título y, debajo, cuatro datos como máximo
-const caseTags = (p) => `<ul class="case__tags" aria-label="${tx('Disciplina')}">${[...p.cats.map((c) => CATS[c]), ...(p.tags || [])].slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
-const facts = (p) => `<dl class="facts" style="--n:${p.facts.length}">${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+// Ficha del caso: cuatro datos [rótulo, valores, 'chips'?], uno por línea; las herramientas van como fichas. '@web' toma el nombre de la disciplina
+const facts = (p) => `<dl class="facts">${p.facts.map(([k, vals, chips]) => {
+  const v = vals.map((x) => esc(x[0] === '@' ? CATS[x.slice(1)] : x));
+  return `<div><dt>${esc(k)}</dt>${chips ? `<dd><ul class="facts__chips">${v.map((x) => `<li>${x}</li>`).join('')}</ul></dd>` : v.map((x) => `<dd>${x}</dd>`).join('')}</div>`;
+}).join('')}</dl>`;
 
 const caseBody = (p, i) => {
   const next = projects[(i + 1) % projects.length];
@@ -389,12 +394,11 @@ const caseBody = (p, i) => {
 <main id="contenido" class="case">
   <section class="case__head">
     <a class="mono case__back" href="${to().projects}">← ${tx('Proyectos')}</a>
-    ${caseTags(p)}
     <h1 class="case__title">${esc(p.title)}</h1>
     <p class="case__tag">${esc(p.tagline)}</p>
     ${facts(p)}
   </section>
-  <div class="case__cover case__cover--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}">${img(p.cover, { eager: true })}</div>
+  <div class="case__cover case__cover--${p.fit}${p.coverBg ? ' is-soft' : ''}" style="${coverStyle(p)};${vtStyle(p)}">${img(p.cover, { eager: true })}${cine.has(p.slug) ? cine.scene(p.slug, { pause: tx('Pausar la animación'), play: tx('Reproducir la animación') }) : ''}</div>
   <div class="case__layout">
     <nav class="rail" aria-label="${tx('Secciones del proyecto')}" data-rail><ol>${p.sections.map((s, n) => `<li><a href="#${s.id}"><span class="mono">0${n + 1}</span>${esc(s.label)}</a></li>`).join('')}${p.outro ? `<li><a href="#conclusiones"><span class="mono">0${p.sections.length + 1}</span>${tx('Conclusiones')}</a></li>` : ''}</ol></nav>
     <div class="case__content">

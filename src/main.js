@@ -105,16 +105,56 @@
       if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); }
     });
   }, { rootMargin: '0px 0px -8% 0px' });
-  $$('[data-reveal]').forEach((el) => revealIO.observe(el));
+  // La descripción se parte en palabras: el texto no cambia para lectores de pantalla ni al copiarlo
+  if (!reduced) $$('[data-words]').forEach((el) => {
+    let i = 0;
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walk.nextNode()) texts.push(walk.currentNode);
+    texts.forEach((t) => t.replaceWith(...t.data.split(/(\s+)/).filter(Boolean).map((w) => {
+      if (!w.trim()) return w;
+      const s = document.createElement('span');
+      s.className = 'word'; s.style.setProperty('--i', i++); s.textContent = w;
+      return s;
+    })));
+    el.classList.add('is-split');
+  });
+  $$('[data-reveal], [data-lines], [data-words]').forEach((el) => revealIO.observe(el));
+
+  // Profundidad: lleva la posición del puntero a --mx y --my con inercia y vuelve al centro al salir
+  const depth = (box, load) => {
+    const to = { x: 0, y: 0 }, at = { x: 0, y: 0 };
+    let over = false, raf = 0;
+    const step = () => {
+      at.x += (to.x - at.x) * 0.09; at.y += (to.y - at.y) * 0.09;
+      const still = Math.abs(to.x - at.x) + Math.abs(to.y - at.y) < 0.002;
+      box.style.setProperty('--mx', at.x.toFixed(4)); box.style.setProperty('--my', at.y.toFixed(4));
+      raf = still ? 0 : requestAnimationFrame(step);
+      if (still && !over) box.classList.remove('is-deep');
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    if (load) box.addEventListener('pointerenter', async () => { over = true; if (await load() && over) box.classList.add('is-deep'); });
+    box.addEventListener('pointermove', (e) => {
+      const b = box.getBoundingClientRect();
+      to.x = clamp((e.clientX - b.left) / b.width * 2 - 1, -1, 1); to.y = clamp((e.clientY - b.top) / b.height * 2 - 1, -1, 1);
+      go();
+    }, { passive: true });
+    box.addEventListener('pointerleave', () => { over = false; to.x = to.y = 0; go(); });
+  };
 
   /* Microanimaciones (logos y posts): se reproducen al llegar al centro de la pantalla o al pasar el cursor */
   if (!reduced) {
     const busy = new WeakSet();
+    // Si la conexión es lenta y las capas no llegan en 3 s, se queda la imagen fija
+    const ready = (el) => Promise.race([
+      Promise.all($$('.live__art img, .pt-art img', el).map((im) => { im.loading = 'eager'; return im.decode(); })).then(() => true, () => false),
+      new Promise((r) => setTimeout(r, 3000, false)),
+    ]);
     const play = async (el) => {
       if (busy.has(el)) return;
       busy.add(el);
       // Los posts mueven capas de imagen: se espera a que estén listas para que no parpadeen
-      await Promise.all($$('.live__art img', el).map((im) => { im.loading = 'eager'; return im.decode().catch(() => {}); }));
+      if (!await ready(el)) { el.classList.remove('is-playing', 'is-waiting'); busy.delete(el); return; }
       el.classList.remove('is-playing', 'is-waiting');
       void el.offsetWidth;
       el.classList.add('is-playing');
@@ -133,6 +173,65 @@
       liveIO[el.dataset.live].observe(el);
       if (finePointer) el.addEventListener('mouseenter', () => play(el));
     });
+
+    /* Portadas: al llegar a la card se abre el marco y entran las capas */
+    const back = () => document.documentElement.classList.contains('vt'); // se vuelve de un proyecto: ya están puestas
+    const cardIO = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        cardIO.unobserve(e.target);
+        setTimeout(() => {
+          e.target.classList.add('is-in');
+          const tile = $('.card__tile', e.target);
+          if (back()) tile.classList.remove('is-playing', 'is-waiting');
+          else if (tile.classList.contains('is-waiting')) play(tile);
+        }, i * 130);
+      });
+    }, { threshold: 0.18 });
+    $$('[data-card]').forEach((card) => {
+      const tile = $('.card__tile', card);
+      const layers = $('.pt-art', tile);
+      if (layers && !back()) tile.classList.add('is-playing', 'is-waiting');
+      cardIO.observe(card);
+      if (!finePointer) return;
+      depth(tile, layers && (() => ready(tile)));
+    });
+  }
+
+  /* Secuencia de la portada del proyecto: primero la portada y luego sus tomas. Se detiene fuera de pantalla */
+  const cine = $('[data-cine]');
+  if (cine && !reduced && !(navigator.connection && navigator.connection.saveData)) {
+    const box = cine.parentElement, btn = $('[data-cine-toggle]', box), shots = $$('.take', cine);
+    const LEN = [2600, ...shots.map((s) => +s.dataset.len)]; // el primero es la portada
+    let step = -1, left = 0, since = 0, timer = 0, paused = false, seen = false, running = false;
+    const show = (n) => {
+      step = n % LEN.length; left = LEN[step];
+      cine.classList.toggle('is-on', step > 0);
+      box.classList.toggle('is-rolling', step === 0);
+      shots.forEach((s, i) => {
+        s.classList.toggle('is-on', i === step - 1);
+        // el plano que sale sigue moviéndose mientras se desvanece
+        if (i === step - 1) { s.classList.remove('is-live'); void s.offsetWidth; s.classList.add('is-live'); }
+      });
+    };
+    const run = () => { running = true; since = performance.now(); timer = setTimeout(() => { show(step + 1); run(); }, left); };
+    const sync = () => {
+      const go = seen && !paused && !document.hidden;
+      box.classList.toggle('is-paused', !go);
+      if (go && !running) run();
+      else if (!go && running) { clearTimeout(timer); running = false; left = Math.max(400, left - (performance.now() - since)); }
+    };
+    const load = () => Promise.all($$('img[data-src]', cine).map((im) => { im.src = im.dataset.src; return im.decode(); }));
+    const start = async () => {
+      try { await load(); } catch { return; } // si algo no carga, se queda la portada
+      btn.hidden = false; show(0); sync();
+    };
+    if (finePointer) depth(box);
+    btn.addEventListener('click', () => {
+      paused = !paused; btn.setAttribute('aria-label', paused ? btn.dataset.play : btn.dataset.pause); sync();
+    });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (step >= 0) sync(); }, { threshold: 0.25 }).observe(box);
+    document.addEventListener('visibilitychange', () => { if (step >= 0) sync(); });
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
   }
 
   /* Contadores */

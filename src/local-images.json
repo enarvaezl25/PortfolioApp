@@ -19,21 +19,6 @@
 "h": 544,
 "alpha": false
 },
-"informe-1": {
-"w": 666,
-"h": 947,
-"alpha": true
-},
-"informe-2": {
-"w": 1189,
-"h": 697,
-"alpha": true
-},
-"catalogo-1": {
-"w": 1763,
-"h": 1174,
-"alpha": true
-},
 "tecno-post-1": {
 "w": 505,
 "h": 505,
@@ -712,6 +697,31 @@
 "logo-opto": {
 "w": 1400,
 "h": 1200,
+"alpha": false
+},
+"logofolio-cover": {
+"w": 1400,
+"h": 933,
+"alpha": false
+},
+"editorial-cover": {
+"w": 2000,
+"h": 1333,
+"alpha": false
+},
+"editorial-catalogo": {
+"w": 2000,
+"h": 1240,
+"alpha": false
+},
+"editorial-portadas": {
+"w": 2000,
+"h": 925,
+"alpha": false
+},
+"editorial-boletin": {
+"w": 2000,
+"h": 1250,
 "alpha": false
 }
 }

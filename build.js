@@ -214,12 +214,12 @@ ${image && process.env.URL ? `<meta property="og:url" content="${esc(process.env
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Open+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-${accent ? `<style>:root{--accent:${accent};--on-accent:${on};--soft:${soft}}</style>` : ''}
+${accent ? `<style>:root{--accent:${accent};--on-accent:${on};--soft:${soft};${headColors(accent)}}</style>` : ''}
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body${accent ? ' class="has-head"' : ''}>
 ${nav(active, paths)}
 ${body}
 ${footer()}
@@ -267,7 +267,7 @@ const filters = (list) => {
     </div>`;
 };
 
-// Portada: solo los 4 casos mejor documentados (2 de UX y 2 de diseño)
+// Portada: los proyectos destacados, en el orden que marca `featured` en data.js
 const home = () => `<main id="contenido">
   <section class="intro">
     <h1 class="intro__title" data-reveal>${tx('¡Hola!')}<br>${tx('Soy')} ${esc(site.name)}.</h1>
@@ -278,7 +278,7 @@ const home = () => `<main id="contenido">
   </section>
 
   <section class="work" id="trabajo">
-    <ul class="cards">${projects.filter((p) => p.featured).map(card).join('')}</ul>
+    <ul class="cards">${projects.filter((p) => p.featured).sort((x, y) => x.featured - y.featured).map(card).join('')}</ul>
     <a class="work__more" href="${to().projects}">${tx('Ver todos los proyectos')} ${arrow}</a>
   </section>
 </main>`;
@@ -356,12 +356,31 @@ const outro = (p) => {
   </section>`;
 };
 
-// Ficha del proyecto: sin datos repetidos y con filas completas (5 en una fila, 6 en 3 + 3, 7 u 8 en filas de 4)
-const facts = (p) => {
-  const list = [[tx('Año'), p.year], [tx('Disciplina'), catLabel(p)], ...p.facts].filter(([k], n, all) => all.findIndex(([x]) => x === k) === n);
-  const cols = list.length <= 5 ? list.length : list.length === 6 ? 3 : 4;
-  return `<dl class="facts" style="--cols:${cols}">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+// Colores de las etiquetas: salen del color de cada proyecto y se oscurecen lo necesario para cumplir el contraste
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const hex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+const mix = (a, b, k) => rgb(a).map((v, i) => v * (1 - k) + rgb(b)[i] * k);
+const lum = (h) => rgb(h).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+const darkenTo = (c, bg, min) => { let k = 0; let out = c; while (contrast(out, bg) < min && k < 1) { k += 0.04; out = hex(mix(c, '#06202F', k)); } return out; };
+// Mismo tono que el color dado, en claro y sin agrisarse; los negros pasan al gris azulado del sitio
+const pastel = (c, l) => {
+  const [r, g, b] = rgb(c).map((v) => v / 255); const max = Math.max(r, g, b); const d = max - Math.min(r, g, b);
+  const h = d < 0.07 ? 205 : 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  const a = (d < 0.07 ? 0.2 : 0.42) * Math.min(l, 1 - l);
+  return hex([0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }));
 };
+// Encabezado del proyecto: fondo en un tono claro de su color; la etiqueta usa el color pleno,
+// con texto oscuro si el color es claro (amarillo, naranja)
+const headColors = (c) => {
+  const head = pastel(c, 0.92);
+  const light = contrast(c, '#FFFFFF') < 4.5 && contrast(c, '#06202F') >= 4.5;
+  return `--head:${head};--head-line:${pastel(c, 0.8)};--head-soft:${darkenTo('#4B5F6C', head, 5)};--tag:${light ? c : darkenTo(c, '#FFFFFF', 4.5)};--tag-on:${light ? '#06202F' : '#FFFFFF'}`;
+};
+
+// Encabezado del caso: dos o tres etiquetas sobre el título y, debajo, cuatro datos como máximo
+const caseTags = (p) => `<ul class="case__tags" aria-label="${tx('Disciplina')}">${[...p.cats.map((c) => CATS[c]), ...(p.tags || [])].slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+const facts = (p) => `<dl class="facts" style="--n:${p.facts.length}">${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 
 const caseBody = (p, i) => {
   const next = projects[(i + 1) % projects.length];
@@ -370,6 +389,7 @@ const caseBody = (p, i) => {
 <main id="contenido" class="case">
   <section class="case__head">
     <a class="mono case__back" href="${to().projects}">← ${tx('Proyectos')}</a>
+    ${caseTags(p)}
     <h1 class="case__title">${esc(p.title)}</h1>
     <p class="case__tag">${esc(p.tagline)}</p>
     ${facts(p)}
